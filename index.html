@@ -135,8 +135,11 @@
             <div id="active-user-name" class="text-xs font-semibold text-stone-900 max-w-[100px] truncate">Guest</div>
             <div id="active-user-role" class="text-[10px] text-stone-500">Groom</div>
           </div>
-          <button type="button" id="btn-switch-profile" title="Switch or Edit Profile" class="text-stone-500 hover:text-terracotta-700 p-0.5">
-            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+          <button type="button" id="btn-switch-profile" title="Edit My Profile" class="text-stone-500 hover:text-terracotta-700 p-0.5">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" id="btn-logout-profile" title="Logout" class="text-stone-500 hover:text-rose-600 p-0.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           </button>
         </div>
 
@@ -144,9 +147,13 @@
           <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
           <span id="cloud-sync-text">Connecting...</span>
         </span>
+        <button type="button" id="header-login-btn" class="px-3 py-2 rounded-full border border-terracotta-200 bg-white hover:bg-terracotta-50 text-terracotta-800 text-xs sm:text-sm font-semibold transition-colors shadow-sm flex items-center gap-1.5">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span>Login</span>
+        </button>
         <button type="button" id="header-create-btn" class="px-3.5 py-2 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs sm:text-sm font-medium transition-colors shadow-sm flex items-center gap-1.5">
           <i data-lucide="user-plus" class="w-4 h-4"></i>
-          <span>Create Profile</span>
+          <span>Create</span>
         </button>
 
         <!-- Admin Control Button -->
@@ -559,6 +566,25 @@
                   <option value="Chat Only">Share Only When I Chat</option>
                   <option value="Private">Keep Private</option>
                 </select>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-700"></i>
+                    Cross-Device Login Password / PIN
+                  </span>
+                  <span id="password-mode-hint" class="text-[11px] text-amber-800">Use same mobile number &amp; password on any phone or browser</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-password" class="block text-xs font-medium text-stone-700 mb-1">Password or 4-6 digit PIN <span id="password-req-star" class="text-rose-600">*</span></label>
+                    <input id="input-password" type="password" autocomplete="new-password" minlength="4" placeholder="Min 4 characters (e.g., 1234 or mypass)" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm" />
+                  </div>
+                  <div>
+                    <label for="input-password-confirm" class="block text-xs font-medium text-stone-700 mb-1">Confirm Password / PIN <span id="password-confirm-req-star" class="text-rose-600">*</span></label>
+                    <input id="input-password-confirm" type="password" autocomplete="new-password" minlength="4" placeholder="Re-enter your password or PIN" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm" />
+                  </div>
+                </div>
               </div>
               <div>
                 <label for="input-age" class="block text-xs font-medium text-stone-700 mb-1.5">Age *</label>
@@ -1025,7 +1051,13 @@
           </div>
 
           <!-- Message Input -->
-          <form id="chat-form" class="p-3.5 bg-white border-t border-stone-100 flex items-center gap-2">
+          <div id="chat-login-banner" class="hidden mx-3 mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 flex items-center justify-between gap-3">
+                <div class="text-xs text-amber-900 font-medium">
+                  <strong>Login required to chat:</strong> Sign in with your mobile number &amp; password so your replies stay synced on every phone.
+                </div>
+                <button type="button" id="chat-banner-login-btn" class="shrink-0 px-3 py-1.5 rounded-lg bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs font-semibold">Login</button>
+              </div>
+              <form id="chat-form" class="p-3.5 bg-white border-t border-stone-100 flex items-center gap-2">
             <input id="chat-input" type="text" placeholder="Type your message, share your thoughts..." disabled class="flex-1 px-4 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm disabled:bg-stone-100 disabled:text-stone-400" />
             <button type="submit" id="chat-send-btn" disabled class="px-4 py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 disabled:bg-stone-300 text-white font-semibold text-sm transition-colors flex items-center gap-1.5">
               <i data-lucide="send" class="w-4 h-4"></i>
@@ -1701,11 +1733,15 @@
         const user = getActiveUser();
         const pill = document.getElementById('active-user-pill');
         const headerCreateBtn = document.getElementById('header-create-btn');
+        const headerLoginBtn = document.getElementById('header-login-btn');
+        const chatBanner = document.getElementById('chat-login-banner');
 
         if (user) {
           pill.classList.remove('hidden');
           pill.classList.add('flex');
           headerCreateBtn.classList.add('hidden');
+          if (headerLoginBtn) headerLoginBtn.classList.add('hidden');
+          if (chatBanner) chatBanner.classList.add('hidden');
           const av = document.getElementById('active-user-avatar');
           if (user.photo) {
             av.innerHTML = `<img src="${escapeHtml(user.photo)}" alt="${escapeHtml(user.name)}" class="w-full h-full object-cover" />`;
@@ -1718,6 +1754,8 @@
           pill.classList.add('hidden');
           pill.classList.remove('flex');
           headerCreateBtn.classList.remove('hidden');
+          if (headerLoginBtn) headerLoginBtn.classList.remove('hidden');
+          if (chatBanner) chatBanner.classList.remove('hidden');
         }
 
         const allMembers = getAllMembers();
@@ -2446,6 +2484,7 @@
       }
 
       function renderChatView() {
+        const _cb = document.getElementById('chat-login-banner'); if (_cb) _cb.classList.toggle('hidden', !!getActiveUser());
         const pool = getCandidatePool();
         const onlineList = pool.filter(p => p.online);
 
@@ -2641,6 +2680,12 @@
       function sendChatMessage(payload, kind = 'text') {
         const partner = findAnyProfileById(state.activeChatPartnerId);
         if (!partner) return;
+        const loggedUser = getActiveUser();
+        if (!loggedUser) {
+          showToast('Please login with your mobile number & password to send live messages.', 'info');
+          openLoginModal();
+          return;
+        }
 
         const msgs = getOrInitMessages(partner);
         if (kind === 'profile_card') {
@@ -2902,6 +2947,166 @@
           img.onerror = () => resolve('');
           img.src = dataUrl;
         });
+      }
+
+
+      function normalizePhoneKey(phone) {
+        const digits = String(phone || '').replace(/\D/g, '');
+        if (digits.length >= 10) return digits.slice(-10);
+        return digits;
+      }
+
+      async function hashAccountPassword(phoneKey, password) {
+        const input = 'khatikconnect:v1:' + String(phoneKey || '') + ':' + String(password || '');
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const data = new TextEncoder().encode(input);
+            const buf = await window.crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (_) {}
+        // Lightweight fallback hash for older WebViews without SubtleCrypto
+        let h1 = 0xdeadbeef ^ input.length, h2 = 0x41c6ce57 ^ input.length;
+        for (let i = 0, ch; i < input.length; i++) {
+          ch = input.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return ('00000000' + (h2 >>> 0).toString(16)).slice(-8) + ('00000000' + (h1 >>> 0).toString(16)).slice(-8);
+      }
+
+      function openLoginModal() {
+        const m = document.getElementById('login-modal');
+        const err = document.getElementById('login-error-box');
+        if (err) err.classList.add('hidden');
+        if (m) {
+          m.classList.remove('hidden');
+          const ph = document.getElementById('login-phone');
+          if (ph) setTimeout(() => ph.focus(), 60);
+        }
+      }
+
+      function closeLoginModal() {
+        const m = document.getElementById('login-modal');
+        if (m) m.classList.add('hidden');
+      }
+
+      function logoutCurrentUser() {
+        if (state.inboxUnsub) {
+          try { state.inboxUnsub(); } catch (_) {}
+          state.inboxUnsub = null;
+        }
+        if (state.activeChatUnsub) {
+          try { state.activeChatUnsub(); } catch (_) {}
+          state.activeChatUnsub = null;
+        }
+        state.subscribedChatRoomId = null;
+        state.activeUserId = null;
+        saveState();
+        updateHeaderChrome();
+        if (state.currentView === 'create') {
+          document.getElementById('profile-form').reset();
+          renderPhotoPreview('');
+          renderCreateView();
+        } else if (state.currentView === 'chat') {
+          renderChatView();
+        } else if (state.currentView === 'matches') {
+          renderMatchesView();
+        }
+        showToast('Logged out successfully. You can login on any phone anytime.', 'info');
+      }
+
+      async function findProfileByPhoneKey(phoneKey) {
+        if (!phoneKey) return null;
+        // 1. Check live Firestore first so cross-device accounts always match
+        if (db) {
+          try {
+            const snap = await db.collection('profiles').where('authPhoneKey', '==', phoneKey).limit(1).get();
+            if (!snap.empty) {
+              const doc = snap.docs[0];
+              return { id: doc.id, ...doc.data() };
+            }
+          } catch (err) {
+            console.warn('Firestore login lookup fallback:', err && err.message);
+          }
+        }
+        // 2. Fallback to already-synced profiles in memory
+        const allLocal = [...(state.userProfiles || []), ...(state.cloudProfiles || [])];
+        return allLocal.find(p => normalizePhoneKey(p.authPhoneKey || p.phone) === phoneKey) || null;
+      }
+
+      async function handleMemberLogin(e) {
+        e.preventDefault();
+        const phoneRaw = document.getElementById('login-phone').value.trim();
+        const pw = document.getElementById('login-password').value;
+        const errBox = document.getElementById('login-error-box');
+        const btn = document.getElementById('login-submit-btn');
+
+        const phoneKey = normalizePhoneKey(phoneRaw);
+        if (phoneKey.length !== 10) {
+          errBox.textContent = 'Please enter a valid 10-digit registered mobile number.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!pw || pw.length < 4) {
+          errBox.textContent = 'Please enter your password or PIN (at least 4 characters).';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const origBtnHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span>Checking account...</span>';
+        errBox.classList.add('hidden');
+
+        try {
+          const matched = await findProfileByPhoneKey(phoneKey);
+          if (!matched) {
+            errBox.textContent = 'No account found with this mobile number. Please create a free profile first.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          if (!matched.passwordHash) {
+            errBox.textContent = 'This older profile does not have a password set yet. Please contact Admin (+91 91197 94337) or re-save it from the original browser.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          const enteredHash = await hashAccountPassword(phoneKey, pw);
+          if (enteredHash !== matched.passwordHash) {
+            errBox.textContent = 'Incorrect password or PIN. Please try again.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          // Merge into state.userProfiles & activate
+          const idx = state.userProfiles.findIndex(p => p.id === matched.id);
+          if (idx >= 0) state.userProfiles[idx] = { ...state.userProfiles[idx], ...matched };
+          else state.userProfiles.push(matched);
+
+          state.activeUserId = matched.id;
+          state.subscribedChatRoomId = null;
+          state.unreadPartnerIds = {};
+          saveState();
+          updateHeaderChrome();
+          subscribeToMyInbox();
+          closeLoginModal();
+          document.getElementById('login-form').reset();
+
+          showToast(`Welcome back, ${matched.name}! Your profile & chats are synced.`, 'success');
+          if (state.currentView === 'chat') {
+            renderChatView();
+          } else if (state.currentView === 'create') {
+            populateFormWithProfile(matched);
+            renderCreateView();
+          } else {
+            switchView('matches');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origBtnHtml;
+        }
       }
 
       function getMyChatId() {
@@ -3458,6 +3663,23 @@
           document.getElementById('mobile-nav').classList.toggle('hidden');
         });
         document.getElementById('header-create-btn').addEventListener('click', () => switchView('create'));
+        document.getElementById('header-login-btn')?.addEventListener('click', openLoginModal);
+        document.getElementById('btn-logout-profile')?.addEventListener('click', logoutCurrentUser);
+        document.getElementById('chat-banner-login-btn')?.addEventListener('click', openLoginModal);
+        document.getElementById('login-modal-close')?.addEventListener('click', closeLoginModal);
+        document.getElementById('login-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'login-modal') closeLoginModal();
+        });
+        document.getElementById('login-form')?.addEventListener('submit', handleMemberLogin);
+        document.getElementById('login-go-create-btn')?.addEventListener('click', () => {
+          closeLoginModal();
+          switchView('create');
+        });
+        document.getElementById('login-toggle-pw')?.addEventListener('click', () => {
+          const inp = document.getElementById('login-password');
+          if (!inp) return;
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
         document.getElementById('btn-switch-profile').addEventListener('click', () => switchView('create'));
 
         // Hero Create Buttons & Home CTAs
@@ -3553,7 +3775,7 @@
         });
 
         // Profile Form Submit
-        document.getElementById('profile-form').addEventListener('submit', (e) => {
+        document.getElementById('profile-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const role = document.getElementById('input-role').value || 'Groom';
           const name = document.getElementById('input-name').value.trim();
@@ -3588,11 +3810,52 @@
           if (alertEl) alertEl.classList.add('hidden');
 
           const existing = getActiveUser();
+          const authPhoneKey = normalizePhoneKey(safetyCheck.cleanPhone || phone);
+          const pwVal = (document.getElementById('input-password')?.value || '');
+          const pwConfirmVal = (document.getElementById('input-password-confirm')?.value || '');
+
+          if (!existing) {
+            if (pwVal.length < 4) {
+              showToast('Please set a Login Password / PIN (at least 4 characters) so you can sign in on any phone.', 'error');
+              document.getElementById('input-password')?.focus();
+              return;
+            }
+            if (pwVal !== pwConfirmVal) {
+              showToast('Password and Confirm Password do not match.', 'error');
+              document.getElementById('input-password-confirm')?.focus();
+              return;
+            }
+            const dupProfile = await findProfileByPhoneKey(authPhoneKey);
+            if (dupProfile && dupProfile.id) {
+              showToast('This mobile number is already registered! Please use Login instead.', 'error');
+              openLoginModal();
+              const lp = document.getElementById('login-phone');
+              if (lp) lp.value = authPhoneKey;
+              return;
+            }
+          } else if (pwVal.length > 0 || pwConfirmVal.length > 0) {
+            if (pwVal.length < 4) {
+              showToast('New Password / PIN must be at least 4 characters.', 'error');
+              return;
+            }
+            if (pwVal !== pwConfirmVal) {
+              showToast('New Password and Confirm Password do not match.', 'error');
+              return;
+            }
+          }
+
+          let passwordHash = existing ? (existing.passwordHash || '') : '';
+          if (pwVal.length >= 4) {
+            passwordHash = await hashAccountPassword(authPhoneKey, pwVal);
+          }
+
           const profileObj = {
             id: existing ? existing.id : 'user-' + Date.now(),
             role,
             name: safetyCheck.cleanName || name,
             phone: safetyCheck.cleanPhone || phone,
+            authPhoneKey,
+            passwordHash,
             phonePrivacy,
             photo: state.pendingPhotoDataUrl || '',
             age,
@@ -4141,5 +4404,51 @@
       window.addEventListener('DOMContentLoaded', init);
     })();
   </script>
+
+  <!-- Cross-Device Login Modal (Mobile Number + Password/PIN) -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-stone-200 w-full max-w-md overflow-hidden">
+      <div class="bg-gradient-to-r from-terracotta-700 to-amber-700 px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold leading-tight">Member Login</h3>
+          <p class="text-xs text-amber-100 mt-0.5">Access your profile &amp; live chats on any phone or browser</p>
+        </div>
+        <button type="button" id="login-modal-close" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white" aria-label="Close Login">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="login-form" class="p-6 space-y-4">
+        <div id="login-error-box" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700 font-medium"></div>
+        <div>
+          <label for="login-phone" class="block text-xs font-semibold text-stone-700 mb-1.5">Registered Mobile Number *</label>
+          <input id="login-phone" type="tel" required placeholder="e.g., 9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-semibold text-stone-700 mb-1.5">Password or PIN *</label>
+          <div class="relative">
+            <input id="login-password" type="password" required minlength="4" placeholder="Enter your password or PIN" class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm" />
+            <button type="button" id="login-toggle-pw" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-800 p-1" title="Show/Hide Password">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Login to My Account</span>
+        </button>
+        <div class="pt-2 border-t border-stone-200 flex items-center justify-between gap-2 text-xs">
+          <span class="text-stone-600">New to KhatikConnect?</span>
+          <button type="button" id="login-go-create-btn" class="font-semibold text-terracotta-700 hover:underline">Create Free Profile</button>
+        </div>
+        <p class="text-[11px] text-stone-500 leading-relaxed text-center">
+          Forgot password? Contact support at
+          <a href="tel:+919119794337" class="font-semibold text-terracotta-700 hover:underline">+91 91197 94337</a>
+          or
+          <a href="mailto:meeradevifzd7@gmail.com" class="font-semibold text-terracotta-700 hover:underline">meeradevifzd7@gmail.com</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
 </body>
 </html>

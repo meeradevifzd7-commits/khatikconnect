@@ -8,6 +8,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -1083,13 +1084,22 @@
           </div>
         </div>
 
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2 text-[11px] text-emerald-800 font-medium flex items-center gap-2">
+          <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0 text-emerald-700"></i>
+          <span>Secured by Firebase Authentication — no password is stored in this site.</span>
+        </div>
+
         <form id="admin-login-form" class="space-y-4">
           <div>
-            <label for="admin-password-input" class="block text-xs font-medium text-stone-700 mb-1.5">Admin Password</label>
-            <input id="admin-password-input" type="password" required placeholder="Enter admin password..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm" />
+            <label for="admin-email-input" class="block text-xs font-medium text-stone-700 mb-1.5">Admin Email</label>
+            <input id="admin-email-input" type="email" required autocomplete="username" placeholder="meeradevifzd7@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm" />
           </div>
-          <p id="admin-login-error" class="hidden text-xs text-rose-600 font-medium">Incorrect admin password. Please try again.</p>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white font-semibold text-sm shadow-sm transition-colors">
+          <div>
+            <label for="admin-password-input" class="block text-xs font-medium text-stone-700 mb-1.5">Admin Password</label>
+            <input id="admin-password-input" type="password" required autocomplete="current-password" placeholder="Enter your Firebase admin password..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm" />
+          </div>
+          <p id="admin-login-error" class="hidden text-xs text-rose-600 font-medium">Incorrect admin email or password. Please try again.</p>
+          <button id="admin-login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white font-semibold text-sm shadow-sm transition-colors">
             Unlock Admin Control Panel
           </button>
         </form>
@@ -1410,7 +1420,8 @@
         activeReelId: 'reel-p-groom-36',
         deletedProfileIds: [],
         adminUnlocked: false,
-        adminPassword: atob('Rmlyb3phYmFkQDI4MzIwMw=='),
+        adminEmail: '',
+        adminUid: '',
         adminSubtab: 'profiles',
         adminSearch: '',
         announcement: '',
@@ -3344,6 +3355,20 @@
             firebase.initializeApp(FIREBASE_CONFIG);
           }
           db = firebase.firestore();
+          if (firebase.auth) {
+            firebase.auth().onAuthStateChanged((adminUser) => {
+              if (adminUser) {
+                state.adminUnlocked = true;
+                state.adminEmail = adminUser.email || '';
+                state.adminUid = adminUser.uid || '';
+              } else {
+                state.adminUnlocked = false;
+                state.adminEmail = '';
+                state.adminUid = '';
+              }
+              if (state.currentView === 'admin') renderAdminView();
+            });
+          }
           state.cloudReady = true;
           updateCloudBadge('live', 'Firebase Live');
           subscribeToMyInbox();
@@ -4257,25 +4282,57 @@
         document.getElementById('footer-admin-btn').addEventListener('click', () => switchView('admin'));
 
         // Admin Login
-        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
           e.preventDefault();
+          const email = (document.getElementById('admin-email-input')?.value || '').trim();
           const entered = document.getElementById('admin-password-input').value;
           const err = document.getElementById('admin-login-error');
-          if (entered === state.adminPassword) {
+          const btn = document.getElementById('admin-login-submit-btn');
+
+          if (typeof firebase === 'undefined' || !firebase.auth) {
+            err.textContent = 'Firebase Authentication failed to load. Please refresh and check your internet.';
+            err.classList.remove('hidden');
+            return;
+          }
+
+          const origText = btn ? btn.textContent : 'Unlock Admin Control Panel';
+          if (btn) { btn.disabled = true; btn.textContent = 'Verifying with Firebase...'; }
+          err.classList.add('hidden');
+
+          try {
+            const cred = await firebase.auth().signInWithEmailAndPassword(email, entered);
             state.adminUnlocked = true;
-            err.classList.add('hidden');
+            state.adminEmail = cred.user?.email || email;
+            state.adminUid = cred.user?.uid || '';
             document.getElementById('admin-password-input').value = '';
             renderAdminView();
-            showToast('Admin Control Center unlocked!');
-          } else {
+            showToast('Admin Control Center unlocked securely via Firebase!');
+          } catch (authErr) {
+            const code = (authErr && authErr.code) || '';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+              err.textContent = 'Incorrect admin email or password. Make sure Email/Password is enabled in Firebase Authentication.';
+            } else if (code === 'auth/too-many-requests') {
+              err.textContent = 'Too many failed attempts. Please wait a few minutes and try again.';
+            } else {
+              err.textContent = (authErr && authErr.message) ? authErr.message : 'Admin sign-in failed. Please try again.';
+            }
             err.classList.remove('hidden');
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = origText; }
           }
         });
 
-        document.getElementById('btn-admin-logout').addEventListener('click', () => {
+        document.getElementById('btn-admin-logout').addEventListener('click', async () => {
+          try {
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+              await firebase.auth().signOut();
+            }
+          } catch (_) {}
           state.adminUnlocked = false;
+          state.adminEmail = '';
+          state.adminUid = '';
           renderAdminView();
-          showToast('Admin session locked.');
+          showToast('Admin session locked and signed out securely.');
         });
 
         // Admin Announcement

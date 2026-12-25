@@ -1388,7 +1388,11 @@
         safetyLogs: [],
         cloudProfiles: [],
         cloudReady: false,
-        activeChatUnsub: null
+        activeChatUnsub: null,
+        subscribedChatRoomId: null,
+        guestDeviceId: null,
+        unreadPartnerIds: {},
+        inboxUnsub: null
       };
 
       // Persistence helpers
@@ -1417,6 +1421,9 @@
           if (parsed.chats && typeof parsed.chats === 'object') state.chats = parsed.chats;
           if (Array.isArray(parsed.deletedProfileIds)) state.deletedProfileIds = parsed.deletedProfileIds;
           if (typeof parsed.announcement === 'string') state.announcement = parsed.announcement;
+          if (typeof parsed.strictSafetyMode === 'boolean') state.strictSafetyMode = parsed.strictSafetyMode;
+          if (typeof parsed.safetyStrikes === 'number') state.safetyStrikes = parsed.safetyStrikes;
+          if (Array.isArray(parsed.safetyLogs)) state.safetyLogs = parsed.safetyLogs;
         } catch (e) {}
       }
 
@@ -1636,6 +1643,12 @@
           pool = pool.filter(p => p.role === targetRole);
         }
         return pool.sort((a, b) => {
+          const aUnread = state.unreadPartnerIds && state.unreadPartnerIds[a.id] ? 1 : 0;
+          const bUnread = state.unreadPartnerIds && state.unreadPartnerIds[b.id] ? 1 : 0;
+          if (bUnread !== aUnread) return bUnread - aUnread;
+          const aCloud = a.isCloud ? 1 : 0;
+          const bCloud = b.isCloud ? 1 : 0;
+          if (bCloud !== aCloud) return bCloud - aCloud;
           if (b.compat.overall !== a.compat.overall) return b.compat.overall - a.compat.overall;
           return (b.online ? 1 : 0) - (a.online ? 1 : 0);
         });
@@ -2480,7 +2493,7 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-semibold text-sm text-stone-900 truncate">${escapeHtml(p.name)}</span>
-                  <span class="text-[11px] font-semibold text-terracotta-700 shrink-0">${p.compat.overall}%</span>
+                  ${state.unreadPartnerIds && state.unreadPartnerIds[p.id] ? '<span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">NEW</span>' : `<span class="text-[11px] font-semibold text-terracotta-700 shrink-0">${p.compat.overall}%</span>`}
                 </div>
                 <p class="text-xs text-stone-500 truncate mt-0.5">${escapeHtml(preview)}</p>
               </div>
@@ -2490,6 +2503,7 @@
 
         // Active Conversation Pane
         const partner = findAnyProfileById(state.activeChatPartnerId);
+        if (partner) subscribeToChatRoom(partner);
         const input = document.getElementById('chat-input');
         const sendBtn = document.getElementById('chat-send-btn');
         const quickBar = document.getElementById('chat-quick-bar');
@@ -2890,6 +2904,24 @@
         });
       }
 
+      function getMyChatId() {
+        const me = getActiveUser();
+        if (me && me.id) return me.id;
+        if (!state.guestDeviceId) {
+          try {
+            let saved = localStorage.getItem('khatik_connect_device_id');
+            if (!saved) {
+              saved = 'guest-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+              localStorage.setItem('khatik_connect_device_id', saved);
+            }
+            state.guestDeviceId = saved;
+          } catch (_) {
+            state.guestDeviceId = 'guest-temp-' + Date.now().toString(36);
+          }
+        }
+        return state.guestDeviceId;
+      }
+
       function getChatRoomId(idA, idB) {
         return [String(idA || 'guest'), String(idB || 'member')].sort().join('__');
       }
@@ -2965,33 +2997,42 @@
       }
 
       function subscribeToChatRoom(partner) {
+        if (!db || !partner) return;
+        const myId = getMyChatId();
+        const roomId = getChatRoomId(myId, partner.id);
+        // Avoid tearing down & re-subscribing to the exact same room
+        if (state.subscribedChatRoomId === roomId && state.activeChatUnsub) return;
+
         if (state.activeChatUnsub) {
           try { state.activeChatUnsub(); } catch (_) {}
           state.activeChatUnsub = null;
         }
-        if (!db || !partner) return;
-        const me = getActiveUser();
-        const myId = me ? me.id : 'guest-visitor';
-        const roomId = getChatRoomId(myId, partner.id);
+        state.subscribedChatRoomId = roomId;
+        if (state.unreadPartnerIds && state.unreadPartnerIds[partner.id]) {
+          delete state.unreadPartnerIds[partner.id];
+        }
 
         try {
           state.activeChatUnsub = db.collection('chats').doc(roomId).collection('messages')
-            .orderBy('createdAtMs', 'asc')
-            .limit(100)
+            .limit(150)
             .onSnapshot((snap) => {
               if (snap.empty) return;
               const cloudMsgs = [];
               snap.forEach(doc => {
                 const d = doc.data();
+                if (!d) return;
                 cloudMsgs.push({
                   sender: d.senderId === myId ? 'me' : 'partner',
                   type: d.type || 'text',
                   text: d.text || '',
                   profile: d.profile || null,
                   reel: d.reel || null,
-                  time: d.time || ''
+                  time: d.time || '',
+                  createdAtMs: Number(d.createdAtMs || 0)
                 });
               });
+              // Sort client-side so Firestore never fails due to missing composite index
+              cloudMsgs.sort((a, b) => a.createdAtMs - b.createdAtMs);
               state.chats[partner.id] = cloudMsgs;
               if (state.currentView === 'chat' && state.activeChatPartnerId === partner.id) {
                 renderChatMessages(partner);
@@ -3002,11 +3043,50 @@
         } catch (_) {}
       }
 
+      // Listen for incoming messages from ANY member so 2-way replies pop up live!
+      function subscribeToMyInbox() {
+        if (state.inboxUnsub) {
+          try { state.inboxUnsub(); } catch (_) {}
+          state.inboxUnsub = null;
+        }
+        if (!db) return;
+        const myId = getMyChatId();
+        try {
+          state.inboxUnsub = db.collection('chats')
+            .where('participants', 'array-contains', myId)
+            .limit(50)
+            .onSnapshot((snap) => {
+              snap.docChanges().forEach(change => {
+                const d = change.doc.data();
+                if (!d || !Array.isArray(d.participants)) return;
+                const otherId = d.participants.find(x => x !== myId);
+                if (!otherId) return;
+                if (d.lastSenderId && d.lastSenderId !== myId) {
+                  if (!(state.currentView === 'chat' && state.activeChatPartnerId === otherId)) {
+                    state.unreadPartnerIds = state.unreadPartnerIds || {};
+                    state.unreadPartnerIds[otherId] = true;
+                    if (change.type === 'modified' || change.type === 'added') {
+                      const senderLabel = d.lastSenderName || 'A member';
+                      if (d.lastText && d.updatedAtMs && (Date.now() - d.updatedAtMs) < 30000) {
+                        showToast(`New message from ${senderLabel}: "${String(d.lastText).slice(0, 36)}"`, 'info');
+                      }
+                    }
+                  }
+                  if (state.currentView === 'chat') {
+                    renderChatView();
+                  }
+                }
+              });
+            }, () => {});
+        } catch (_) {}
+      }
+
       async function sendMessageToCloud(partner, msgObj) {
         if (!db || !partner) return;
         const me = getActiveUser();
-        const myId = me ? me.id : 'guest-visitor';
+        const myId = getMyChatId();
         const roomId = getChatRoomId(myId, partner.id);
+        const nowMs = Date.now();
         try {
           const cleanMsg = {
             senderId: myId,
@@ -3015,7 +3095,7 @@
             type: msgObj.type || 'text',
             text: msgObj.text || '',
             time: msgObj.time || nowTimeLabel(),
-            createdAtMs: Date.now(),
+            createdAtMs: nowMs,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           };
           if (msgObj.type === 'profile_card' && msgObj.profile) {
@@ -3031,6 +3111,18 @@
               authorCity: msgObj.reel.authorCity
             };
           }
+          // Update room metadata for instant cross-device inbox & notifications
+          const summaryText = msgObj.type === 'profile_card'
+            ? 'Shared Profile & Mobile Card'
+            : (msgObj.type === 'reel_card' ? 'Shared a Community Reel' : (msgObj.text || ''));
+          await db.collection('chats').doc(roomId).set({
+            participants: [myId, partner.id],
+            lastSenderId: myId,
+            lastSenderName: me ? me.name : 'Community Member',
+            lastText: summaryText.slice(0, 120),
+            updatedAtMs: nowMs,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
           await db.collection('chats').doc(roomId).collection('messages').add(cleanMsg);
         } catch (err) {
           console.warn('Cloud chat send fallback:', err && err.message);
@@ -3049,6 +3141,7 @@
           db = firebase.firestore();
           state.cloudReady = true;
           updateCloudBadge('live', 'Firebase Live');
+          subscribeToMyInbox();
 
           // 1. Live Community Profiles Listener
           db.collection('profiles').limit(250).onSnapshot((snap) => {
@@ -3440,6 +3533,8 @@
           const user = getActiveUser();
           populateFormWithProfile(user);
           saveState();
+          state.subscribedChatRoomId = null;
+          subscribeToMyInbox();
           updateHeaderChrome();
           renderCreateView();
           showToast(`Switched active profile to ${user.name}`);
@@ -3532,6 +3627,7 @@
           saveState();
           saveProfileToCloud(profileObj);
           saveReelToCloud(userReel);
+          subscribeToMyInbox();
           updateHeaderChrome();
 
           state.directoryRole = profileObj.role === 'Groom' ? 'Bride' : 'Groom';
@@ -3790,6 +3886,8 @@
           const selectChatBtn = e.target.closest('.select-chat-btn');
           if (selectChatBtn) {
             state.activeChatPartnerId = selectChatBtn.dataset.selectChat;
+            const targetPartner = findAnyProfileById(state.activeChatPartnerId);
+            if (targetPartner) subscribeToChatRoom(targetPartner);
             renderChatView();
             return;
           }

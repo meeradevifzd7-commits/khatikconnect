@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
+    if (typeof tailwind !== 'undefined') tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
@@ -88,10 +88,32 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    html, body {
-      overscroll-behavior-y: contain;
+    .hidden:not([class*="sm:"]):not([class*="md:"]):not([class*="lg:"]):not([class*="xl:"]) {
+      display: none !important;
+    }
+    #welcome-auth-gate.hidden,
+    #confirm-modal.hidden,
+    #profile-modal.hidden,
+    #reel-modal.hidden,
+    #status-modal.hidden,
+    #share-png-modal.hidden,
+    #login-modal.hidden,
+    #live-msg-popup.hidden,
+    .view-section.hidden {
+      display: none !important;
+    }
+    html {
+      height: auto !important;
+      overflow-y: auto !important;
+      overflow-x: clip;
+      -webkit-overflow-scrolling: touch;
+    }
+    body {
+      height: auto !important;
+      min-height: 100vh;
+      overflow-x: clip;
+      overflow-y: visible !important;
       -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
     }
     .safe-bottom {
       padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
@@ -247,7 +269,7 @@
 
 
   <!-- Full-Screen Zero-Confusion 1-Tap Festive Welcome Screen -->
-  <div id="welcome-auth-gate" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[radial-gradient(ellipse_at_top,_#7f1d1d_0%,_#450a0a_55%,_#1c1917_100%)] flex items-center justify-center p-3 sm:p-5">
+  <div id="welcome-auth-gate" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[radial-gradient(ellipse_at_top,_#7f1d1d_0%,_#450a0a_55%,_#1c1917_100%)] flex items-start sm:items-center justify-center p-3 py-6 sm:p-5">
     <div class="w-full max-w-md bg-[#FFFDF8] rounded-3xl shadow-2xl border-2 border-amber-400/90 overflow-hidden my-auto relative">
       <!-- Golden Wedding Garland Top Strip -->
       <div class="h-2 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500"></div>
@@ -1794,7 +1816,7 @@
   </main>
 
   <!-- In-Page Confirm Modal (For Profile Deletion) -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4 fade-in">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
@@ -1811,7 +1833,7 @@
   </div>
 
   <!-- Profile Detail Modal -->
-  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-stone-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-stone-950/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 fade-in">
       <div class="sticky top-0 bg-white/95 backdrop-blur px-6 py-4 border-b border-stone-100 flex items-center justify-between">
         <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Detailed Compatibility Profile</span>
@@ -1824,7 +1846,7 @@
   </div>
 
   <!-- Post Reel Modal -->
-  <div id="reel-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="reel-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 fade-in">
       <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -1867,7 +1889,7 @@
   </div>
 
   <!-- Live Status Viewer Modal -->
-  <div id="status-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="status-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-stone-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-stone-900 text-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-white/15 fade-in">
       <div class="p-4 flex items-center justify-between border-b border-white/10">
         <div class="flex items-center gap-3 min-w-0">
@@ -6345,29 +6367,38 @@
       }
 
       // Init
+      let _kcInitialized = false;
       function init() {
-        loadState();
-        initAllProfileReels();
-        setRoleToggle('Groom');
-        renderLifestyleChips();
-        const active = getActiveUser();
-        if (active) populateFormWithProfile(active);
-        bindEvents();
-        renderAnnouncementBanner();
-        updateHeaderChrome();
-        switchView('home');
-        syncWelcomeGate();
-        initCloudSync();
-        if (window.lucide) lucide.createIcons();
+        if (_kcInitialized) return;
+        _kcInitialized = true;
+        try { loadState(); } catch (e) { console.warn('loadState:', e); }
+        try { initAllProfileReels(); } catch (e) { console.warn('initReels:', e); }
+        try { setRoleToggle('Groom'); } catch (e) {}
+        try { renderLifestyleChips(); } catch (e) {}
+        try {
+          const active = getActiveUser();
+          if (active) populateFormWithProfile(active);
+        } catch (e) { console.warn('populate:', e); }
+        try { bindEvents(); } catch (e) { console.error('bindEvents:', e); }
+        try { renderAnnouncementBanner(); } catch (e) {}
+        try { updateHeaderChrome(); } catch (e) {}
+        try { switchView('home'); } catch (e) { console.error('switchView:', e); }
+        try { syncWelcomeGate(); } catch (e) {}
+        try { initCloudSync(); } catch (e) { console.warn('initCloudSync:', e); }
+        try { if (window.lucide) lucide.createIcons(); } catch (e) {}
       }
 
-      window.addEventListener('DOMContentLoaded', init);
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
   </script>
 
   
   <!-- 1-Click Branded Shareable PNG Biodata Card Modal -->
-  <div id="share-png-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-stone-950/75 backdrop-blur-sm p-3 sm:p-4">
+  <div id="share-png-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center bg-stone-950/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-[#FFFDF8] rounded-3xl shadow-2xl border-2 border-amber-400 w-full max-w-md max-h-[92dvh] overflow-y-auto flex flex-col">
       <div class="bg-gradient-to-r from-rose-900 via-terracotta-800 to-amber-700 px-5 py-4 text-white flex items-center justify-between shrink-0">
         <div>
@@ -6401,7 +6432,7 @@
   </div>
 
   <!-- Cross-Device Login Modal (Mobile Number + Password/PIN) -->
-  <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
+  <div id="login-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl shadow-2xl border border-stone-200 w-full max-w-md max-h-[90dvh] overflow-y-auto">
       <div class="bg-gradient-to-r from-terracotta-700 to-amber-700 px-6 py-5 text-white flex items-center justify-between">
         <div>

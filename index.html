@@ -300,6 +300,53 @@
       animation: kcStatusFloatUp 0.95s ease-out forwards;
     }
 
+  
+    /* v50: Enhanced WhatsApp-Style Chat Backdrop, Sleek Status Rings & Deep Pan-Zoom */
+    #chat-messages {
+      background-color: #EFEAE2;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(180, 83, 9, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+    }
+    .kc-status-ring-enhanced {
+      background: conic-gradient(from 45deg, #10b981, #14b8a6, #f59e0b, #10b981);
+      padding: 2.5px;
+      border-radius: 9999px;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kc-status-ring-enhanced:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.38);
+    }
+    #chat-photo-modal-stage {
+      touch-action: none;
+      overflow: hidden !important;
+      position: relative;
+    }
+    #chat-photo-modal-img {
+      transform-origin: center center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+  
+    /* v51: Palm Scan Golden Laser Animation */
+    @keyframes kcPalmScanLine {
+      0% { top: 6%; opacity: 0.9; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 6%; opacity: 0.9; }
+    }
+    .kc-palm-scan-beam {
+      position: absolute;
+      left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, #f59e0b, #fde047, #f59e0b, transparent);
+      box-shadow: 0 0 12px #f59e0b, 0 0 22px #fde047;
+      animation: kcPalmScanLine 1.35s ease-in-out infinite;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-100 selection:text-terracotta-800">
@@ -1592,25 +1639,34 @@
                 <p id="chat-partner-status" class="text-[11px] text-stone-500 truncate">Tap any member to chat</p>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" id="btn-chat-call-partner" title="Internet Voice Call" class="hidden w-7 h-7 sm:w-auto sm:px-2 sm:py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-xs shrink-0">
-                <span class="text-xs leading-none">📞</span>
+            <div class="relative flex items-center gap-1.5 shrink-0">
+              <button type="button" id="btn-chat-call-partner" title="HD Voice Call" aria-label="Voice Call" class="hidden w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white flex items-center justify-center shadow-sm active:scale-95 transition-all shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </button>
-              <button type="button" id="btn-chat-video-partner" title="Internet Video Call" class="hidden w-7 h-7 sm:w-auto sm:px-2 sm:py-1 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-xs shrink-0">
-                <span class="text-xs leading-none">📹</span>
+              <button type="button" id="btn-chat-video-partner" title="HD Video Call" aria-label="Video Call" class="hidden w-8 h-8 rounded-full bg-gradient-to-tr from-teal-600 to-cyan-500 hover:from-teal-700 hover:to-cyan-600 text-white flex items-center justify-center shadow-sm active:scale-95 transition-all shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
               </button>
-              <button type="button" id="btn-chat-view-profile" title="View Profile" class="hidden w-9 h-9 sm:w-auto sm:px-3 sm:py-1.5 rounded-full border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 text-xs font-semibold flex items-center justify-center gap-1 shrink-0">
-                <i data-lucide="user" class="w-4 h-4 sm:hidden"></i>
-                <span class="hidden sm:inline">Profile</span>
-              </button>
-              <button type="button" id="btn-chat-block-toggle" title="Block / Unblock User" class="hidden w-8 h-8 sm:w-auto sm:px-2.5 sm:py-1.5 rounded-full border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center gap-1 shrink-0">
-                <span id="btn-chat-block-icon" class="text-sm leading-none">🚫</span>
-                <span id="btn-chat-block-label" class="hidden sm:inline">Block</span>
-              </button>
-              <button type="button" id="btn-chat-delete-all" title="Delete full chat from both sides" class="hidden w-8 h-8 sm:w-auto sm:px-2.5 sm:py-1.5 rounded-full border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center gap-1 shrink-0">
-                <span class="text-sm leading-none">🗑️</span>
-                <span class="hidden sm:inline">Delete</span>
-              </button>
+              <button type="button" id="btn-chat-header-menu" title="चैट विकल्प (Profile, Block, Delete, Minimize)" aria-label="More Options" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200 flex items-center justify-center text-base font-extrabold active:scale-95 transition-all shrink-0">⋮</button>
+              <!-- WhatsApp-Style Organized Dropdown Menu (v52) -->
+              <div id="chat-header-more-menu" class="hidden absolute right-0 top-10 z-50 w-48 bg-white rounded-2xl shadow-2xl border border-stone-200 py-1.5 overflow-hidden">
+                <button type="button" id="btn-chat-view-profile" title="View Profile" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-800 hover:bg-stone-50 flex items-center gap-2.5">
+                  <span class="text-sm">👤</span><span>प्रोफ़ाइल देखें (Profile)</span>
+                </button>
+                <button type="button" id="btn-chat-block-toggle" title="Block / Unblock User" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-amber-800 hover:bg-amber-50 flex items-center gap-2.5">
+                  <span id="btn-chat-block-icon" class="text-sm leading-none">🚫</span>
+                  <span id="btn-chat-block-label">ब्लॉक करें (Block)</span>
+                </button>
+                <button type="button" id="btn-chat-delete-all" title="Delete full chat from both sides" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-700 hover:bg-rose-50 flex items-center gap-2.5">
+                  <span class="text-sm leading-none">🗑️</span><span>चैट डिलीट करें (Delete)</span>
+                </button>
+                <div class="my-1 border-t border-stone-100"></div>
+                <button type="button" id="btn-chat-minimize" title="Minimize Chat Head (मेसेंजर बबल)" class="w-full px-3.5 py-2 text-left text-xs font-semibold text-stone-700 hover:bg-emerald-50 flex items-center gap-2.5">
+                  <span class="text-sm">⤓</span><span>मिनिमाइज़ (Chat Head)</span>
+                </button>
+                <button type="button" id="btn-chat-sound-toggle" title="Chat Sound ON/OFF" class="w-full px-3.5 py-2 text-left text-xs font-semibold text-stone-700 hover:bg-amber-50 flex items-center gap-2.5">
+                  <span class="text-sm">🔊</span><span>चैट साउंड ON/OFF</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1652,39 +1708,42 @@
                 </div>
                 <button type="button" id="chat-banner-login-btn" class="shrink-0 px-3 py-1.5 rounded-lg bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs font-semibold">Login</button>
               </div>
-          <!-- WhatsApp-Style Centered Message Action Popup (Tap any message) -->
-          <div id="chat-msg-action-bar" class="hidden fixed inset-0 z-50 bg-stone-950/55 backdrop-blur-xs flex items-center justify-center p-4">
-            <div class="bg-white rounded-3xl w-full max-w-xs shadow-2xl border border-stone-200 overflow-hidden fade-in">
-              <!-- Preview of Tapped Message -->
-              <div class="px-4 py-3 bg-stone-50 border-b border-stone-200 flex items-center justify-between gap-2">
-                <p id="chat-action-msg-preview" class="text-xs text-stone-700 font-medium truncate">Selected message</p>
-                <button type="button" id="chat-action-close-btn" class="w-7 h-7 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-bold flex items-center justify-center shrink-0">✕</button>
+          <!-- Compact WhatsApp-Style Message Action Bar (v52 - with ✏️ Edit) -->
+          <div id="chat-msg-action-bar" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl w-full max-w-[270px] shadow-2xl border border-stone-200 overflow-hidden fade-in">
+              <!-- Compact Preview Header -->
+              <div class="px-3 py-2 bg-stone-50 border-b border-stone-200 flex items-center justify-between gap-2">
+                <p id="chat-action-msg-preview" class="text-[11px] text-stone-700 font-semibold truncate">Selected message</p>
+                <button type="button" id="chat-action-close-btn" class="w-6 h-6 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 text-[11px] font-bold flex items-center justify-center shrink-0">✕</button>
               </div>
-              <!-- 6 Big Quick Emoji Reactions -->
-              <div class="px-3 py-2.5 flex items-center justify-around border-b border-stone-100 bg-amber-50/40">
-                <button type="button" data-react-emoji="❤️" class="chat-react-btn w-10 h-10 rounded-full hover:bg-amber-100 text-xl flex items-center justify-center transition-transform active:scale-125">❤️</button>
-                <button type="button" data-react-emoji="👍" class="chat-react-btn w-10 h-10 rounded-full hover:bg-amber-100 text-xl flex items-center justify-center transition-transform active:scale-125">👍</button>
-                <button type="button" data-react-emoji="😂" class="chat-react-btn w-10 h-10 rounded-full hover:bg-amber-100 text-xl flex items-center justify-center transition-transform active:scale-125">😂</button>
-                <button type="button" data-react-emoji="🙏" class="chat-react-btn w-10 h-10 rounded-full hover:bg-amber-100 text-xl flex items-center justify-center transition-transform active:scale-125">🙏</button>
-                <button type="button" data-react-emoji="😍" class="chat-react-btn w-10 h-10 rounded-full hover:bg-amber-100 text-xl flex items-center justify-center transition-transform active:scale-125">😍</button>
-                <button type="button" data-react-emoji="🔥" class="chat-react-btn w-10 h-10 rounded-full hover:bg-amber-100 text-xl flex items-center justify-center transition-transform active:scale-125">🔥</button>
+              <!-- Sleek Compact Emoji Strip -->
+              <div class="px-2 py-1.5 flex items-center justify-around border-b border-stone-100 bg-amber-50/40">
+                <button type="button" data-react-emoji="❤️" class="chat-react-btn w-8 h-8 rounded-full hover:bg-amber-100 text-base flex items-center justify-center transition-transform active:scale-125">❤️</button>
+                <button type="button" data-react-emoji="👍" class="chat-react-btn w-8 h-8 rounded-full hover:bg-amber-100 text-base flex items-center justify-center transition-transform active:scale-125">👍</button>
+                <button type="button" data-react-emoji="😂" class="chat-react-btn w-8 h-8 rounded-full hover:bg-amber-100 text-base flex items-center justify-center transition-transform active:scale-125">😂</button>
+                <button type="button" data-react-emoji="🙏" class="chat-react-btn w-8 h-8 rounded-full hover:bg-amber-100 text-base flex items-center justify-center transition-transform active:scale-125">🙏</button>
+                <button type="button" data-react-emoji="😍" class="chat-react-btn w-8 h-8 rounded-full hover:bg-amber-100 text-base flex items-center justify-center transition-transform active:scale-125">😍</button>
+                <button type="button" data-react-emoji="🔥" class="chat-react-btn w-8 h-8 rounded-full hover:bg-amber-100 text-base flex items-center justify-center transition-transform active:scale-125">🔥</button>
               </div>
-              <!-- Big Thumb-Friendly Action Buttons -->
-              <div class="p-2.5 space-y-1.5">
-                <button type="button" id="chat-action-view-photo-btn" class="hidden w-full py-3 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-bold flex items-center gap-3 transition-colors">
-                  <span class="text-base">🔍</span><span>View Full Photo (बड़ा फोटो देखें)</span>
+              <!-- Compact WhatsApp-Style Action Grid -->
+              <div class="p-2 grid grid-cols-3 gap-1.5">
+                <button type="button" id="chat-action-reply-btn" class="py-2 px-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+                  <span class="text-sm leading-none">↩️</span><span>Reply</span>
                 </button>
-                <button type="button" id="chat-action-reply-btn" class="w-full py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-sm font-bold flex items-center gap-3 transition-colors">
-                  <span class="text-base">↩️</span><span>Reply (रिप्लाई करें)</span>
+                <button type="button" id="chat-action-edit-btn" class="hidden py-2 px-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+                  <span class="text-sm leading-none">✏️</span><span>Edit</span>
                 </button>
-                <button type="button" id="chat-action-forward-btn" class="w-full py-3 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-sm font-bold flex items-center gap-3 transition-colors">
-                  <span class="text-base">↪️</span><span>Forward (फॉरवर्ड करें)</span>
+                <button type="button" id="chat-action-forward-btn" class="py-2 px-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+                  <span class="text-sm leading-none">↪️</span><span>Forward</span>
                 </button>
-                <button type="button" id="chat-action-copy-btn" class="w-full py-3 px-4 rounded-xl bg-stone-50 hover:bg-stone-100 text-stone-800 text-sm font-semibold flex items-center gap-3 transition-colors">
-                  <span class="text-base">📋</span><span>Copy Text (कॉपी करें)</span>
+                <button type="button" id="chat-action-copy-btn" class="py-2 px-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+                  <span class="text-sm leading-none">📋</span><span>Copy</span>
                 </button>
-                <button type="button" id="chat-action-delete-btn" class="hidden w-full py-3 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-bold flex items-center gap-3 transition-colors">
-                  <span class="text-base">🗑️</span><span>Delete for Everyone (डिलीट करें)</span>
+                <button type="button" id="chat-action-view-photo-btn" class="hidden py-2 px-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+                  <span class="text-sm leading-none">🔍</span><span>View</span>
+                </button>
+                <button type="button" id="chat-action-delete-btn" class="hidden py-2 px-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+                  <span class="text-sm leading-none">🗑️</span><span>Delete</span>
                 </button>
               </div>
             </div>
@@ -1716,18 +1775,43 @@
             <span id="chat-blocked-text" class="text-xs font-semibold text-rose-800">🚫 You blocked this contact.</span>
             <button type="button" id="btn-banner-unblock" class="hidden px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shrink-0">✅ Unblock</button>
           </div>
-          <form id="chat-form" class="w-full max-w-full bg-white border-t border-stone-200 flex items-center gap-1 shrink-0">
-            <button type="button" id="chat-emoji-btn" disabled title="Emoji &amp; Expressions" class="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 flex items-center justify-center text-sm sm:text-base transition-colors disabled:opacity-40">😊</button>
+          <!-- Edit Message Banner (v52) -->
+          <div id="chat-edit-banner" class="hidden px-3 py-1.5 bg-amber-50 border-t border-amber-200 flex items-center justify-between gap-2 text-xs text-amber-900">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span>✏️</span>
+              <span class="font-bold shrink-0">मैसेज एडिट करें:</span>
+              <span id="chat-edit-banner-text" class="truncate text-amber-800/90"></span>
+            </div>
+            <button type="button" id="chat-edit-cancel-btn" class="px-2 py-0.5 rounded-full bg-amber-200/80 hover:bg-amber-300 text-amber-950 text-[10px] font-bold shrink-0">✕ Cancel</button>
+          </div>
+          <!-- Clean WhatsApp-Style Bottom Composer (v52) -->
+          <form id="chat-form" class="relative w-full max-w-full px-2 py-1.5 bg-[#F0F2F5] border-t border-stone-200 flex items-center gap-1.5 shrink-0">
             <input id="chat-image-input" type="file" accept="image/*,video/*,audio/*" class="hidden" />
-            <button type="button" id="chat-viewonce-btn" disabled title="View Once (1 बार खुलकर ऑटो-डिलीट)" class="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-stone-100 hover:bg-emerald-100 text-stone-600 border border-stone-200 flex items-center justify-center text-xs font-extrabold transition-colors disabled:opacity-40">①</button>
-            <button type="button" id="chat-image-btn" disabled title="Upload Photo" class="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-terracotta-800 border border-stone-200 flex items-center justify-center transition-colors disabled:opacity-40">
-              <i data-lucide="image-plus" class="w-4 h-4"></i>
-            </button>
-            <button type="button" id="chat-voice-btn" disabled title="वॉइस टाइपिंग (बोलकर लिखें)" aria-label="Voice Typing" class="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-sm flex items-center justify-center transition-all active:scale-95 disabled:opacity-40"><svg class="kc-voice-svg w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="10" x2="4" y2="14"></line><line x1="8" y1="6.5" x2="8" y2="17.5"></line><line x1="12" y1="3.5" x2="12" y2="20.5"></line><line x1="16" y1="7" x2="16" y2="17"></line><line x1="20" y1="10" x2="20" y2="14"></line></svg></button>
-            <input id="chat-input" type="text" placeholder="Message ya bolkar likhen..." disabled class="flex-1 min-w-0 w-0 rounded-full border border-stone-300 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 text-sm text-stone-900 placeholder:text-stone-400 disabled:opacity-50" />
-            <button type="submit" id="chat-send-btn" disabled title="Send Message" class="shrink-0 w-9 h-9 sm:w-auto sm:px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors disabled:opacity-40">
+            <input id="chat-video-input" type="file" accept="video/*" class="hidden" />
+            <!-- Floating WhatsApp Attach Menu (Photo, Video, View-Once) -->
+            <div id="chat-attach-menu" class="hidden absolute bottom-14 right-12 z-50 bg-white rounded-2xl shadow-2xl border border-stone-200 p-2 w-48 space-y-1">
+              <button type="button" id="chat-image-btn" disabled title="Upload Photo" class="w-full px-3 py-2 rounded-xl hover:bg-emerald-50 text-stone-800 text-xs font-bold flex items-center gap-2.5 transition-colors disabled:opacity-40">
+                <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">🖼️</span>
+                <span>फोटो भेजें (Photo)</span>
+              </button>
+              <button type="button" id="chat-video-btn" title="Send Video" class="w-full px-3 py-2 rounded-xl hover:bg-sky-50 text-stone-800 text-xs font-bold flex items-center gap-2.5 transition-colors">
+                <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-sm">🎬</span>
+                <span>वीडियो भेजें (Video)</span>
+              </button>
+              <button type="button" id="chat-viewonce-btn" disabled title="View Once (1 बार खुलकर ऑटो-डिलीट)" class="w-full px-3 py-2 rounded-xl hover:bg-amber-50 text-stone-800 text-xs font-bold flex items-center justify-between gap-2 transition-colors disabled:opacity-40">
+                <span class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-extrabold">①</span><span>View-Once</span></span>
+                <span id="chat-viewonce-state-pill" class="text-[10px] px-1.5 py-0.5 rounded-full bg-stone-100 text-stone-600">OFF</span>
+              </button>
+            </div>
+            <!-- Rounded White WhatsApp Input Pill -->
+            <div class="flex-1 min-w-0 bg-white rounded-full border border-stone-200 shadow-xs flex items-center px-1.5 py-0.5 gap-1">
+              <button type="button" id="chat-emoji-btn" disabled title="Emoji &amp; Expressions" class="shrink-0 w-8 h-8 rounded-full hover:bg-stone-100 text-stone-600 flex items-center justify-center text-base transition-colors disabled:opacity-40">😊</button>
+              <input id="chat-input" type="text" placeholder="मैसेज लिखें..." disabled class="flex-1 min-w-0 w-0 bg-transparent border-0 focus:outline-none focus:ring-0 text-sm text-stone-900 placeholder:text-stone-400 py-1.5 px-1 disabled:opacity-50" />
+              <button type="button" id="chat-attach-btn" title="फोटो, वीडियो या View-Once भेजें" aria-label="Attach Media" class="shrink-0 w-8 h-8 rounded-full hover:bg-stone-100 text-stone-600 flex items-center justify-center text-base transition-colors">📎</button>
+              <button type="button" id="chat-voice-btn" disabled title="वॉइस टाइपिंग (बोलकर लिखें)" aria-label="Voice Typing" class="shrink-0 w-7 h-7 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition-all active:scale-95 disabled:opacity-40"><svg class="kc-voice-svg w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="10" x2="4" y2="14"></line><line x1="8" y1="6.5" x2="8" y2="17.5"></line><line x1="12" y1="3.5" x2="12" y2="20.5"></line><line x1="16" y1="7" x2="16" y2="17"></line><line x1="20" y1="10" x2="20" y2="14"></line></svg></button>
+            </div>
+            <button type="submit" id="chat-send-btn" disabled title="Send Message" class="shrink-0 w-10 h-10 rounded-full bg-[#00A884] hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center shadow-sm transition-colors disabled:opacity-40">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z"/></svg>
-              <span class="hidden sm:inline">Send</span>
             </button>
           </form>
         </div>
@@ -2188,6 +2272,10 @@
           <button type="button" data-sm-react="😂" class="sm-react-btn px-2 py-1 rounded-full hover:bg-white/20 text-sm transition-transform active:scale-125 flex items-center gap-1 text-white"><span>😂</span><span class="react-cnt text-[10px] font-bold text-white/80"></span></button>
           <button type="button" data-sm-react="🔥" class="sm-react-btn px-2 py-1 rounded-full hover:bg-white/20 text-sm transition-transform active:scale-125 flex items-center gap-1 text-white"><span>🔥</span><span class="react-cnt text-[10px] font-bold text-white/80"></span></button>
         </div>
+        <form id="sm-comment-form" class="flex items-center gap-1.5">
+          <input id="sm-comment-input" type="text" placeholder="स्टेटस पर कमेंट या रिप्लाई भेजें..." class="flex-1 min-w-0 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white placeholder-white/55 text-xs focus:outline-none focus:border-emerald-400" />
+          <button type="submit" id="sm-comment-send" class="w-8 h-8 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold flex items-center justify-center shrink-0">➤</button>
+        </form>
         <div class="flex items-center justify-center">
           <button type="button" id="sm-views-btn" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
             <span>👁️</span><span id="sm-views-count">1 View</span><span class="text-[9px] opacity-80">▲</span>
@@ -2277,6 +2365,20 @@
         </button>
       </div>
     </div>
+  </div>
+
+
+  <!-- Facebook Messenger-Style Draggable Floating Chat Head Bubble (v49) -->
+  <div id="kc-mini-chat-head" style="top: 140px; right: 12px; touch-action: none;" class="hidden fixed z-[60] select-none cursor-grab active:cursor-grabbing">
+    <div class="relative group">
+      <button type="button" id="kc-mini-chat-open" title="चैट खोलें" class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-emerald-500 via-teal-400 to-amber-400 shadow-2xl ring-2 ring-white/90 active:scale-95 transition-transform flex items-center justify-center">
+        <img id="kc-mini-chat-avatar" src="" alt="" class="w-full h-full rounded-full object-cover bg-stone-800" />
+      </button>
+      <span class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white"></span>
+      <span id="kc-mini-chat-badge" class="hidden absolute -top-1 -left-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow border border-white">1</span>
+      <button type="button" id="kc-mini-chat-dismiss" title="हटाएँ" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-stone-900/90 hover:bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow border border-white/80">✕</button>
+    </div>
+    <div id="kc-mini-chat-name" class="mt-1 px-2 py-0.5 rounded-full bg-stone-900/85 text-white text-[10px] font-bold text-center max-w-[78px] truncate shadow">Chat</div>
   </div>
 
   <!-- Relocated Modals & Overlays (Guaranteed in DOM before Script) -->
@@ -2383,6 +2485,7 @@
         <div class="flex items-center justify-center gap-6">
           <button type="button" id="vc-mute-btn" class="w-14 h-14 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl flex items-center justify-center shadow-md" title="Mute / Unmute">🎙️</button>
           <button type="button" id="vc-cam-btn" class="hidden w-14 h-14 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl flex items-center justify-center shadow-md" title="Camera On / Off">📷</button>
+          <button type="button" id="vc-flip-cam-btn" title="Flip Camera (फ्रंट/बैक कैमरा)" class="hidden w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg flex items-center justify-center">🔄</button>
           <button type="button" id="vc-end-btn" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-2xl flex items-center justify-center shadow-xl active:scale-95" title="End Call">📵</button>
         </div>
         <a id="vc-fallback-sim-btn" href="tel:" class="hidden text-[11px] text-emerald-200 underline hover:text-white">📱 Partner offline? Tap for Normal SIM Call</a>
@@ -2413,6 +2516,11 @@
           <button type="button" data-status-react="😂" class="wa-sv-react-btn px-2 py-1 rounded-full hover:bg-white/20 text-base transition-transform active:scale-125 flex items-center gap-1 text-white"><span class="leading-none">😂</span><span class="react-cnt text-[10px] font-bold text-white/80"></span></button>
           <button type="button" data-status-react="🔥" class="wa-sv-react-btn px-2 py-1 rounded-full hover:bg-white/20 text-base transition-transform active:scale-125 flex items-center gap-1 text-white"><span class="leading-none">🔥</span><span class="react-cnt text-[10px] font-bold text-white/80"></span></button>
         </div>
+        <!-- Direct Inline Status Comment / Reply Bar (Delivers Live to Owner's Chat!) -->
+        <form id="wa-sv-comment-form" class="flex items-center gap-1.5 px-1">
+          <input id="wa-sv-comment-input" type="text" placeholder="इस स्टेटस पर कमेंट या रिप्लाई लिखें..." class="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-white/15 border border-white/25 text-white placeholder-white/60 text-xs focus:outline-none focus:bg-white/20 focus:border-emerald-400" />
+          <button type="submit" id="wa-sv-comment-send" class="w-9 h-9 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-bold flex items-center justify-center shadow-md active:scale-95 shrink-0">➤</button>
+        </form>
         <!-- Bottom Action Row: 👁️ Views + Reply + Reels -->
         <div class="flex items-center justify-center gap-2 flex-wrap">
           <button type="button" id="wa-sv-views-btn" class="px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
@@ -2494,10 +2602,12 @@
         <span>सोनाली लिख रही हैं...</span>
       </div>
 
-      <!-- Compact Input with Voice-to-Text Mic -->
+      <!-- Compact Input with Palm Scan (✋) + Voice-to-Text Mic -->
       <form id="kc-support-form" class="w-full p-1.5 bg-white border-t border-stone-200 flex items-center gap-1 shrink-0">
+        <input type="file" id="kc-support-palm-input" accept="image/*" class="hidden" />
+        <button type="button" id="kc-support-palm-btn" title="हस्तरेखा स्कैन (हाथ की फोटो भेजें)" aria-label="Palm Reading Scan" class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-sm flex items-center justify-center shrink-0 text-sm transition-all active:scale-95">✋</button>
         <button type="button" id="kc-support-mic-btn" title="वॉइस टाइपिंग (बोलकर लिखें)" aria-label="Voice Typing" class="w-7 h-7 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-sm flex items-center justify-center shrink-0 transition-all active:scale-95"><svg class="kc-voice-svg w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="10" x2="4" y2="14"></line><line x1="8" y1="6.5" x2="8" y2="17.5"></line><line x1="12" y1="3.5" x2="12" y2="20.5"></line><line x1="16" y1="7" x2="16" y2="17"></line><line x1="20" y1="10" x2="20" y2="14"></line></svg></button>
-        <input id="kc-support-input" type="text" placeholder="सोनाली से बात करें या 🎤 बोलें..." class="flex-1 min-w-0 w-0 px-2.5 py-1.5 rounded-full border border-stone-200 bg-stone-50 text-[11px] focus:bg-white focus:outline-none focus:border-emerald-500" />
+        <input id="kc-support-input" type="text" placeholder="ज्योतिष, भविष्य पूछें या ✋ हाथ स्कैन करें..." class="flex-1 min-w-0 w-0 px-2.5 py-1.5 rounded-full border border-stone-200 bg-stone-50 text-[11px] focus:bg-white focus:outline-none focus:border-emerald-500" />
         <button type="submit" id="kc-support-send-btn" class="w-7 h-7 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0">➤</button>
       </form>
     </div>
@@ -2522,8 +2632,11 @@
       <div id="chat-photo-modal-stage" class="flex-1 w-full flex items-center justify-center overflow-auto p-3">
         <img id="chat-photo-modal-img" src="" alt="Chat Photo" class="max-h-[82dvh] max-w-full rounded-xl shadow-2xl object-contain transition-transform duration-200 cursor-zoom-in" />
       </div>
-      <!-- Bottom Caption / Hint Bar -->
-      <div id="chat-photo-modal-caption" class="w-full px-4 py-2.5 bg-gradient-to-t from-black/85 to-transparent text-center text-xs text-white/90 shrink-0">फोटो ज़ूम करने के लिए टैप करें &bull; वापस चैट पर जाने के लिए ← Back दबाएँ</div>
+      <!-- Bottom Clean 2-Finger Pinch Hint Bar (v51 - No +/- Clutter, Auto Snap-Back) -->
+      <div class="w-full px-3 py-2.5 bg-gradient-to-t from-black/90 to-transparent flex flex-col items-center gap-1.5 shrink-0 z-10">
+        <div id="chat-photo-pinch-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-600/90 text-white text-[11px] font-extrabold shadow-sm backdrop-blur-xs">100%</div>
+        <div id="chat-photo-modal-caption" class="text-center text-[11px] text-white/85">दो उंगलियों से पिंच करके ज़ूम करें &bull; उंगली छोड़ते ही फोटो अपने आप सामान्य हो जाएगी</div>
+      </div>
     </div>
     <div id="login-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl shadow-2xl border border-stone-200 w-full max-w-md max-h-[90dvh] overflow-y-auto">
@@ -2569,7 +2682,19 @@
     </div>
   </div>
 
-  <script>
+  
+    <!-- Reel Likers Modal (v52 - किसने लाइक किया) -->
+    <div id="kc-reel-likers-modal" class="hidden fixed inset-0 z-[75] bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white rounded-3xl w-full max-w-xs shadow-2xl border border-stone-200 overflow-hidden">
+        <div class="px-4 py-3 bg-gradient-to-r from-rose-600 to-amber-600 text-white flex items-center justify-between">
+          <div class="font-bold text-sm flex items-center gap-1.5"><span>❤️</span><span>किसने लाइक किया</span></div>
+          <button type="button" id="kc-reel-likers-close" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold flex items-center justify-center">✕</button>
+        </div>
+        <div id="kc-reel-likers-list" class="p-3 max-h-64 overflow-y-auto space-y-2 text-xs text-stone-700"></div>
+      </div>
+    </div>
+
+<script>
     (function () {
       'use strict';
 
@@ -4163,6 +4288,7 @@ function escapeHtml(str) {
                 </span>
                 <span class="text-xs font-semibold">${r.likes}</span>
               </button>
+              <button type="button" data-show-likers="${escapeHtml(r.id)}" class="reel-show-likers-btn px-2 py-0.5 rounded-full bg-black/55 hover:bg-black/75 text-[10px] text-white font-semibold backdrop-blur-xs">👁️ Likes</button>
 
               <button type="button" data-comment-reel="${escapeHtml(r.id)}" class="reel-comment-focus-btn flex flex-col items-center gap-1 text-white">
                 <span class="w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md flex items-center justify-center transition-colors">
@@ -5150,32 +5276,45 @@ function escapeHtml(str) {
       
       // ==================== CLOCK-SKEW-PROOF SINGLE (✓) & BLUE DOUBLE TICK (✓✓ Seen) READ RECEIPTS ====================
       state.partnerReadAt = state.partnerReadAt || {};
-      function renderReadTick(partnerId, createdAtMs, showSeenText) {
+      state.partnerReadDoc = state.partnerReadDoc || {};
+      function renderReadTick(partnerId, createdAtMs, showSeenText, docId) {
         const readTs = Number((state.partnerReadAt && state.partnerReadAt[partnerId]) || 0);
+        const readDoc = (state.partnerReadDoc && state.partnerReadDoc[partnerId]) || '';
         const msgTs = Number(createdAtMs || 0);
-        if (msgTs > 0 && readTs >= msgTs) {
-          return '<span class="inline-flex items-center gap-0.5 text-[#34B7F1] font-extrabold tracking-tighter" title="Seen">&check;&check;' +
-            (showSeenText ? '<span class="text-[9px] font-semibold tracking-normal ml-0.5 text-sky-600">Seen</span>' : '') +
+        const isSeen = (msgTs > 0 && readTs >= msgTs) || (docId && readDoc && String(docId) === String(readDoc));
+        if (isSeen) {
+          return '<span class="inline-flex items-center gap-0.5 text-[#0EA5E9] font-extrabold tracking-tighter" title="Read / Seen">&#10003;&#10003;' +
+            (showSeenText ? '<span class="text-[9px] font-bold tracking-normal ml-0.5 text-sky-600">Seen</span>' : '') +
             '</span>';
         }
-        return '<span class="text-stone-400 font-bold" title="Sent">&check;</span>';
+        return '<span class="inline-flex items-center gap-0.5 text-stone-400 font-bold" title="Unseen / Sent">&#10003;' +
+          (showSeenText ? '<span class="text-[9px] font-medium tracking-normal ml-0.5 text-stone-400">Unseen</span>' : '') +
+          '</span>';
       }
       function markChatRoomRead(partnerId) {
         if (!db || !partnerId) return;
         const myId = getMyChatId();
-        if (!myId || myId === partnerId) return;
+        if (!myId || String(myId) === String(partnerId)) return;
         const roomId = getChatRoomId(myId, partnerId);
-        // Clock-skew-proof: always exceed the latest message timestamp in this chat so Seen fires immediately across devices!
+        // Zero-clock-skew: ONLY use the partner's own message createdAtMs (NEVER Date.now()!)
+        // so a brand-new message from the partner ALWAYS stays Single Tick (✓ Unseen) until we actually view it!
         const msgs = (state.chats && state.chats[partnerId]) || [];
-        let maxMsgTs = 0;
+        let maxPartnerTs = 0;
+        let lastPartnerDocId = '';
         for (let i = 0; i < msgs.length; i++) {
-          const ts = Number(msgs[i] && msgs[i].createdAtMs || 0);
-          if (ts > maxMsgTs) maxMsgTs = ts;
+          const m = msgs[i];
+          if (m && m.sender !== 'me') {
+            const ts = Number(m.createdAtMs || 0);
+            if (ts >= maxPartnerTs) {
+              maxPartnerTs = ts;
+              if (m.docId) lastPartnerDocId = m.docId;
+            }
+          }
         }
-        const safeReadTs = Math.max(Date.now(), maxMsgTs + 5);
-        db.collection('chats').doc(roomId).set({
-          ['read_' + myId]: safeReadTs
-        }, { merge: true }).catch(() => {});
+        if (maxPartnerTs <= 0) return;
+        const payload = { ['read_' + myId]: maxPartnerTs };
+        if (lastPartnerDocId) payload['readDoc_' + myId] = lastPartnerDocId;
+        db.collection('chats').doc(roomId).set(payload, { merge: true }).catch(() => {});
       }
       window.renderReadTick = renderReadTick;
       window.setPartnerReadAtForTest = (pid, ts) => { state.partnerReadAt[pid] = ts; };
@@ -5233,13 +5372,30 @@ function escapeHtml(str) {
                        </button>`
                   }
                   <div class="flex items-center justify-end gap-1 pt-1">
-                    <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' ' + renderReadTick(partner.id, m.createdAtMs, mIdx === lastMyMsgIdx) : ''}</span>
+                    <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' ' + renderReadTick(partner.id, m.createdAtMs, mIdx === lastMyMsgIdx, m.docId) : ''}</span>
                   </div>
                 </div>
               </div>
             `;
           }
 
+          if ((m.type === 'video' && (m.videoData || m.imageData)) || (m.imageData && String(m.imageData).startsWith('data:video/'))) {
+            const vSrc = m.videoData || m.imageData;
+            return `
+              <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                <div class="chat-msg-bubble relative max-w-[82%] sm:max-w-[70%] rounded-2xl p-1.5 shadow-xs ${isMe ? 'bg-[#D9FDD3] rounded-br-sm' : 'bg-white border border-stone-200 rounded-bl-sm'} ${selRing}" data-msg-idx="${mIdx}" data-partner-id="${escapeHtml(partner.id)}" data-doc-id="${escapeHtml(m.docId || '')}" data-is-me="${isMe ? '1' : '0'}">
+                  ${forwardedBadgeHtml}
+                  ${replyQuoteHtml}
+                  <video src="${vSrc}" controls playsinline class="w-full max-h-60 rounded-xl bg-black"></video>
+                  ${m.text ? `<p class="text-xs text-stone-800 px-1 pt-1">${escapeHtml(m.text)}</p>` : ''}
+                  <div class="flex items-center justify-end gap-1 pt-1 px-1">
+                    <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' ' + renderReadTick(partner.id, m.createdAtMs, mIdx === lastMyMsgIdx, m.docId) : ''}</span>
+                  </div>
+                  ${reactionPill}
+                </div>
+              </div>
+            `;
+          }
           if (m.type === 'image' && m.imageData) {
             return `
               <div class="flex ${isMe ? 'justify-end' : 'justify-start'} ${m.reaction ? 'mb-2.5' : ''}">
@@ -5251,7 +5407,7 @@ function escapeHtml(str) {
                   ${m.text ? `<div class="px-2 pt-1.5 text-xs text-stone-800 break-words">${escapeHtml(m.text)}</div>` : ''}
                   <div class="flex items-center justify-between gap-1.5 px-1.5 pt-1">
                     <button type="button" data-quick-fwd-idx="${mIdx}" title="Forward Photo" class="chat-quick-fwd-btn px-1.5 py-0.5 rounded-full bg-black/5 hover:bg-emerald-100 text-stone-600 hover:text-emerald-800 text-[10px] font-bold flex items-center gap-0.5 transition-colors">↪️ Forward</button>
-                    <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' ' + renderReadTick(partner.id, m.createdAtMs, mIdx === lastMyMsgIdx) : ''}</span>
+                    <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' ' + renderReadTick(partner.id, m.createdAtMs, mIdx === lastMyMsgIdx, m.docId) : ''}</span>
                   </div>
                   ${reactionPill}
                 </div>
@@ -5321,7 +5477,7 @@ function escapeHtml(str) {
                 ${forwardedBadgeHtml}${replyQuoteHtml}
                 <div class="break-words whitespace-pre-wrap">${escapeHtml(m.text)}</div>
                 <div class="flex items-center justify-end gap-1.5 mt-0.5">
-                  <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' ' + renderReadTick(partner.id, m.createdAtMs, mIdx === lastMyMsgIdx) : ''}</span>
+                  <span class="text-[10px] text-stone-500">${m.edited ? '<span class="italic text-stone-400 mr-1">edited</span>' : ''}${escapeHtml(m.time || '')}${isMe ? ' ' + renderReadTick(partner.id, m.createdAtMs, mIdx === lastMyMsgIdx, m.docId) : ''}</span>
                 </div>
                 ${reactionPill}
               </div>
@@ -6196,7 +6352,7 @@ function escapeHtml(str) {
         const myId = getMyChatId();
         const roomId = getChatRoomId(myId, partner.id);
         // Avoid tearing down & re-subscribing to the exact same room
-        if (state.subscribedChatRoomId === roomId && state.activeChatUnsub) return;
+        if (state.subscribedChatRoomId === roomId && state.activeChatUnsub) { markChatRoomRead(partner.id); return; }
 
         if (state.activeChatUnsub) {
           try { state.activeChatUnsub(); } catch (_) {}
@@ -6214,22 +6370,29 @@ function escapeHtml(str) {
         // Listen for BOTH-SIDE real-time typing indicator on this room doc (with 6s auto-hide)
         try {
           state.activeTypingUnsub = db.collection('chats').doc(roomId).onSnapshot((doc) => {
-            const ti = document.getElementById('chat-typing-indicator');
-            const tt = document.getElementById('chat-typing-text');
-            if (!ti || !tt) return;
             const d = doc.exists ? doc.data() : null;
             if (d) {
               const pReadMs = Number(d['read_' + partner.id] || 0);
+              const pReadDoc = d['readDoc_' + partner.id] || '';
+              let readChanged = false;
               if (pReadMs > Number((state.partnerReadAt && state.partnerReadAt[partner.id]) || 0)) {
                 state.partnerReadAt[partner.id] = pReadMs;
-                if (state.currentView === 'chat' && state.activeChatPartnerId === partner.id) {
-                  renderChatMessages(partner);
-                }
+                readChanged = true;
+              }
+              if (pReadDoc && pReadDoc !== ((state.partnerReadDoc && state.partnerReadDoc[partner.id]) || '')) {
+                state.partnerReadDoc[partner.id] = pReadDoc;
+                readChanged = true;
+              }
+              if (readChanged && state.currentView === 'chat' && state.activeChatPartnerId === partner.id) {
+                renderChatMessages(partner);
               }
               if (d.activeCall && window.KhatikVoiceCall) {
                 window.KhatikVoiceCall.onRoomCallUpdate(roomId, partner, d.activeCall);
               }
             }
+            const ti = document.getElementById('chat-typing-indicator');
+            const tt = document.getElementById('chat-typing-text');
+            if (!ti || !tt) return;
             const pTypingMs = d ? Number(d['typing_' + partner.id] || 0) : 0;
             const elapsed = Date.now() - pTypingMs;
             const isPartnerTyping = pTypingMs > 0 && elapsed < 6000;
@@ -6279,6 +6442,8 @@ function escapeHtml(str) {
                   type: d.type || 'text',
                   text: d.text || '',
                   imageData: d.imageData || '',
+                  videoData: d.videoData || '',
+                  edited: !!d.edited,
                   deletedForEveryone: !!d.deletedForEveryone,
                   replyTo: d.replyTo || null,
                   forwarded: !!d.forwarded,
@@ -6298,6 +6463,7 @@ function escapeHtml(str) {
                 playMessageSound();
               }
               if (state.currentView === 'chat' && state.activeChatPartnerId === partner.id) {
+                if (document.visibilityState !== 'hidden') markChatRoomRead(partner.id);
                 renderChatMessages(partner);
               }
             }, (err) => {
@@ -7776,6 +7942,8 @@ function escapeHtml(str) {
               prevEl.textContent = _mObj.type === 'image' ? '📷 Shared Photo' : (_mObj.type === 'profile_card' ? '🪪 Shared Profile Card' : (_mObj.text || 'Message'));
             }
             if (delBtn) delBtn.classList.toggle('hidden', !isMe);
+            const editBtn = document.getElementById('chat-action-edit-btn');
+            if (editBtn) editBtn.classList.toggle('hidden', !(isMe && _mObj && (!_mObj.type || _mObj.type === 'text')));
             const vpBtn = document.getElementById('chat-action-view-photo-btn');
             if (vpBtn) vpBtn.classList.toggle('hidden', !(_mObj && _mObj.type === 'image'));
             if (bar) {
@@ -9103,7 +9271,15 @@ function escapeHtml(str) {
         const isUser = sender === 'user';
         const wrap = document.createElement('div');
         wrap.className = `flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'}`;
-        const trustFooter = '<div class="mt-2 pt-1.5 border-t border-stone-100 text-[10px] text-emerald-700/90 font-medium flex items-center gap-1"><span>🔒</span><span>आपका डेटा व चैट 100% सुरक्षित व एन्क्रिप्टेड है — निश्चिंत रहिए।</span></div>';
+        const trustFooter = `
+          <div class="mt-2 pt-1.5 border-t border-stone-100 flex items-center justify-between gap-1 flex-wrap">
+            <span class="text-[9.5px] text-emerald-700/90 font-medium flex items-center gap-1"><span>🔒</span><span>100% Safe &amp; Encrypted</span></span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="kc-sonali-wa-share px-2 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold shadow-xs transition-colors">📲 WhatsApp</button>
+              <button type="button" class="kc-sonali-inapp-fwd px-2 py-0.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[10px] font-bold transition-colors">↪️ Forward</button>
+              <button type="button" class="kc-sonali-copy-btn px-1.5 py-0.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold transition-colors" title="Copy">📋</button>
+            </div>
+          </div>`;
         wrap.innerHTML = isUser
           ? `<div class="max-w-[85%] rounded-xl px-2.5 py-1.5 text-[11px] leading-snug shadow-xs border bg-[#D9FDD3] text-stone-900 border-emerald-200 rounded-br-sm">${htmlBody}</div>`
           : `<img src="${SONALI_AVATAR_URL}" alt="सोनाली" class="w-5 h-5 rounded-full object-cover border border-emerald-300 shrink-0 mb-0.5" /><div class="max-w-[85%] rounded-xl px-2.5 py-1.5 text-[11px] leading-snug shadow-xs border bg-white text-stone-800 border-stone-200 rounded-bl-sm">${htmlBody}${trustFooter}</div>`;
@@ -10910,9 +11086,1840 @@ function escapeHtml(str) {
         return { onOpenWaStatus, onOpenStatusModal, bindEvents, recordView, toggleReaction };
       })();
 
+
+      // =========================================================================
+      // v49A: KHATIK SOUND FX ENGINE (MESSENGER "टिक-टिक / किटर-किटर" + "टुन्न" CHIME)
+      // =========================================================================
+      const KhatikSoundFX = (() => {
+        let _ctx = null;
+        let _enabled = localStorage.getItem('kc_sound_fx') !== 'off';
+        let _lastTickMs = 0;
+
+        function getCtx() {
+          if (!_enabled) return null;
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!_ctx) _ctx = new AC();
+            if (_ctx.state === 'suspended') _ctx.resume().catch(() => {});
+            return _ctx;
+          } catch (_) { return null; }
+        }
+
+        // Soft Messenger/Facebook "टिक-टिक / किटर-किटर" typing key tick
+        function playTypeTick() {
+          const now = Date.now();
+          if (now - _lastTickMs < 82) return;
+          _lastTickMs = now;
+          const ctx = getCtx();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(760 + Math.random() * 140, t);
+            osc.frequency.exponentialRampToValueAtTime(260, t + 0.028);
+            gain.gain.setValueAtTime(0.032, t);
+            gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.032);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.035);
+          } catch (_) {}
+        }
+
+        // Crisp Messenger "टुन्न" pop-chime (incoming message / opening Chat Head)
+        function playTunnChime() {
+          const ctx = getCtx();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const notes = [659.25, 987.77]; // E5 -> B5 warm bell-pop "टुन्न!"
+            notes.forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              const st = t + i * 0.065;
+              osc.frequency.setValueAtTime(freq, st);
+              gain.gain.setValueAtTime(0.08, st);
+              gain.gain.exponentialRampToValueAtTime(0.001, st + 0.24);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(st);
+              osc.stop(st + 0.25);
+            });
+          } catch (_) {}
+        }
+
+        // Soft Telegram-style send/react pop
+        function playSendPop() {
+          const ctx = getCtx();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(420, t);
+            osc.frequency.exponentialRampToValueAtTime(880, t + 0.075);
+            gain.gain.setValueAtTime(0.06, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.095);
+          } catch (_) {}
+        }
+
+        function isEnabled() { return _enabled; }
+        function toggle() {
+          _enabled = !_enabled;
+          try { localStorage.setItem('kc_sound_fx', _enabled ? 'on' : 'off'); } catch (_) {}
+          const btn = document.getElementById('btn-chat-sound-toggle');
+          if (btn) btn.textContent = _enabled ? '🔊' : '🔇';
+          if (_enabled) playTunnChime();
+          showToast(_enabled ? '🔊 चैट साउंड (टिक-टिक व टुन्न) चालू है!' : '🔇 चैट साउंड म्यूट कर दिया गया।', 'info');
+        }
+
+        function bindEvents() {
+          const btn = document.getElementById('btn-chat-sound-toggle');
+          if (btn) {
+            btn.textContent = _enabled ? '🔊' : '🔇';
+            btn.addEventListener('click', toggle);
+          }
+          // Attach soft "किटर-किटर / टिक-टिक" typing sound on chat input & Sonali input
+          document.getElementById('chat-input')?.addEventListener('input', playTypeTick);
+          document.getElementById('kc-support-input')?.addEventListener('input', playTypeTick);
+        }
+
+        return { playTypeTick, playTunnChime, playSendPop, isEnabled, toggle, bindEvents };
+      })();
+
+      // =========================================================================
+      // v49B: FACEBOOK MESSENGER-STYLE DRAGGABLE FLOATING CHAT HEAD BUBBLE
+      // =========================================================================
+      const KhatikMiniChatHead = (() => {
+        let _partnerId = null;
+        let _unread = 0;
+
+        function minimizeCurrentChat() {
+          const pid = state.activeChatPartnerId;
+          const partner = pid ? findAnyProfileById(pid) : null;
+          if (!partner) {
+            showToast('पहले किसी सदस्य की चैट खोलें।', 'info');
+            return;
+          }
+          _partnerId = partner.id;
+          _unread = 0;
+          const head = document.getElementById('kc-mini-chat-head');
+          const av = document.getElementById('kc-mini-chat-avatar');
+          const nm = document.getElementById('kc-mini-chat-name');
+          const badge = document.getElementById('kc-mini-chat-badge');
+          if (av) {
+            av.src = safeMediaUrl(partner.photo || '') || `https://ui-avatars.com/api/?name=${encodeURIComponent(partner.name || 'M')}&background=059669&color=fff&size=96`;
+          }
+          if (nm) nm.textContent = (partner.name || 'Chat').split(' ')[0];
+          if (badge) badge.classList.add('hidden');
+          if (head) head.classList.remove('hidden');
+
+          KhatikSoundFX.playSendPop();
+          switchView('home');
+          showToast(`💬 ${partner.name.split(' ')[0]} की चैट मिनिमाइज हो गई—कहीं भी खींचकर रखें और टैप करके खोलें!`, 'info');
+        }
+
+        function reopenChat() {
+          if (!_partnerId) return;
+          const partner = findAnyProfileById(_partnerId);
+          hide();
+          KhatikSoundFX.playTunnChime();
+          if (partner) {
+            state.activeChatPartnerId = partner.id;
+            state.mobileChatOpen = true;
+            switchView('chat');
+            if (typeof renderChatView === 'function') renderChatView();
+          }
+        }
+
+        function notifyIncoming(partnerId) {
+          if (!_partnerId || _partnerId !== partnerId) return;
+          _unread++;
+          const badge = document.getElementById('kc-mini-chat-badge');
+          if (badge) {
+            badge.textContent = String(_unread);
+            badge.classList.remove('hidden');
+          }
+          const head = document.getElementById('kc-mini-chat-head');
+          if (head) {
+            head.classList.add('animate-bounce');
+            setTimeout(() => head.classList.remove('animate-bounce'), 1200);
+          }
+          KhatikSoundFX.playTunnChime();
+        }
+
+        function hide() {
+          const head = document.getElementById('kc-mini-chat-head');
+          if (head) head.classList.add('hidden');
+          _unread = 0;
+        }
+
+        function bindEvents() {
+          document.getElementById('btn-chat-minimize')?.addEventListener('click', minimizeCurrentChat);
+          document.getElementById('kc-mini-chat-dismiss')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            _partnerId = null;
+            hide();
+          });
+
+          const head = document.getElementById('kc-mini-chat-head');
+          const openBtn = document.getElementById('kc-mini-chat-open');
+          if (!head || !openBtn) return;
+
+          let dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+          head.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('#kc-mini-chat-dismiss')) return;
+            dragging = true;
+            moved = false;
+            const r = head.getBoundingClientRect();
+            sx = e.clientX; sy = e.clientY;
+            ox = r.left; oy = r.top;
+            try { head.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+          head.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const dx = e.clientX - sx, dy = e.clientY - sy;
+            if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+            if (!moved) return;
+            const nx = Math.max(6, Math.min(window.innerWidth - 68, ox + dx));
+            const ny = Math.max(54, Math.min(window.innerHeight - 96, oy + dy));
+            head.style.left = nx + 'px';
+            head.style.top = ny + 'px';
+            head.style.right = 'auto';
+          });
+          head.addEventListener('pointerup', () => {
+            if (!dragging) return;
+            dragging = false;
+            if (!moved) reopenChat();
+          });
+          openBtn.addEventListener('click', () => {
+            if (!moved) reopenChat();
+          });
+        }
+
+        return { minimizeCurrentChat, reopenChat, notifyIncoming, hide, bindEvents };
+      })();
+
+      // =========================================================================
+      // v49C: PRO-GRADE WEBRTC TWO-WAY VIDEO & AUDIO CALL ENGINE OVERHAUL
+      //       (STUN + OPENRELAY TURN + UNIFIED REMOTE STREAM + ICE QUEUE + FLIP CAM)
+      // =========================================================================
+      function installProWebRtcCallsV49() {
+        if (!window.KhatikVoiceCall) return;
+        const vc = window.KhatikVoiceCall;
+
+        // Multi-STUN + Public OpenRelay TURN servers (works across Indian Jio/Airtel 4G/5G NAT!)
+        vc._iceConfig = {
+          iceCandidatePoolSize: 10,
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'stun:stun2.l.google.com:19302' },
+            { urls: 'stun:stun3.l.google.com:19302' },
+            {
+              urls: 'turn:openrelay.metered.ca:80',
+              username: 'openrelayproject',
+              credential: 'openrelayproject'
+            },
+            {
+              urls: 'turn:openrelay.metered.ca:443',
+              username: 'openrelayproject',
+              credential: 'openrelayproject'
+            },
+            {
+              urls: 'turn:openrelay.metered.ca:443?transport=tcp',
+              username: 'openrelayproject',
+              credential: 'openrelayproject'
+            }
+          ]
+        };
+
+        vc.remoteStream = null;
+        vc._pendingIce = [];
+        vc._facingMode = 'user';
+
+        vc._attachRemoteStream = function() {
+          this.remoteStream = new MediaStream();
+          const rv = document.getElementById('vc-remote-video');
+          const ra = document.getElementById('vc-remote-audio');
+          if (rv) {
+            rv.srcObject = this.remoteStream;
+            rv.muted = false;
+            rv.volume = 1.0;
+            rv.playsInline = true;
+            rv.setAttribute('playsinline', '');
+          }
+          if (ra) {
+            ra.srcObject = this.remoteStream;
+            ra.muted = false;
+            ra.volume = 1.0;
+            ra.autoplay = true;
+          }
+        };
+
+        vc._wirePeerHandlers = function(myIceField) {
+          this._attachRemoteStream();
+          const myCandidates = [];
+          let iceFlushTimer = null;
+
+          this.pc.ontrack = (ev) => {
+            if (!this.remoteStream) this._attachRemoteStream();
+            if (ev.track && !this.remoteStream.getTracks().some(t => t.id === ev.track.id)) {
+              this.remoteStream.addTrack(ev.track);
+            }
+            if (ev.streams && ev.streams[0]) {
+              ev.streams[0].getTracks().forEach(tr => {
+                if (!this.remoteStream.getTracks().some(t => t.id === tr.id)) {
+                  this.remoteStream.addTrack(tr);
+                }
+              });
+            }
+            const rv = document.getElementById('vc-remote-video');
+            const ra = document.getElementById('vc-remote-audio');
+            if (ev.track && ev.track.kind === 'video' && rv) {
+              rv.classList.remove('hidden');
+              rv.srcObject = this.remoteStream;
+              rv.muted = false;
+              rv.play().catch(() => {});
+            }
+            if (ra) {
+              ra.srcObject = this.remoteStream;
+              ra.muted = false;
+              ra.volume = 1.0;
+              ra.play().catch(() => {});
+            }
+          };
+
+          this.pc.onicecandidate = (ev) => {
+            if (ev.candidate && this.roomId && db) {
+              myCandidates.push(ev.candidate.toJSON());
+              clearTimeout(iceFlushTimer);
+              iceFlushTimer = setTimeout(() => {
+                if (!this.roomId) return;
+                const patch = {};
+                patch[myIceField] = myCandidates.slice(-40);
+                db.collection('chats').doc(this.roomId).set({ activeCall: patch }, { merge: true }).catch(() => {});
+              }, 120);
+            }
+          };
+
+          this.pc.oniceconnectionstatechange = () => {
+            if (!this.pc) return;
+            const s = this.pc.iceConnectionState;
+            const stEl = document.getElementById('vc-status');
+            if (s === 'connected' || s === 'completed') {
+              this._startTimer();
+              // Re-trigger playback once connected so mobile audio/video starts cleanly
+              document.getElementById('vc-remote-audio')?.play().catch(() => {});
+              document.getElementById('vc-remote-video')?.play().catch(() => {});
+            } else if (s === 'checking') {
+              if (stEl) stEl.textContent = '🔄 Connecting Audio & Video...';
+            } else if (s === 'disconnected') {
+              if (stEl) stEl.textContent = '⚠️ Reconnecting...';
+            } else if (s === 'failed') {
+              if (stEl) stEl.textContent = '❌ Network Blocked — Try Wi-Fi / Retry';
+            }
+          };
+        };
+
+        vc._addOrQueueIce = async function(candObj) {
+          if (!candObj || !this.pc) return;
+          const key = JSON.stringify(candObj);
+          if (this.processedIce.has(key)) return;
+          this.processedIce.add(key);
+          if (this.pc.remoteDescription && this.pc.remoteDescription.type) {
+            try { await this.pc.addIceCandidate(new RTCIceCandidate(candObj)); } catch (_) {}
+          } else {
+            this._pendingIce.push(candObj);
+          }
+        };
+
+        vc._flushPendingIce = async function() {
+          if (!this.pc || !this.pc.remoteDescription) return;
+          const q = this._pendingIce.splice(0);
+          for (const c of q) {
+            try { await this.pc.addIceCandidate(new RTCIceCandidate(c)); } catch (_) {}
+          }
+        };
+
+        vc.flipCamera = async function() {
+          if (this.callType !== 'video' || !this.localStream || !this.pc) return;
+          this._facingMode = this._facingMode === 'user' ? 'environment' : 'user';
+          try {
+            const newStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: this._facingMode, width: { ideal: 640 }, height: { ideal: 480 } },
+              audio: false
+            });
+            const newTrack = newStream.getVideoTracks()[0];
+            if (!newTrack) return;
+            const sender = this.pc.getSenders().find(s => s.track && s.track.kind === 'video');
+            if (sender) await sender.replaceTrack(newTrack);
+            this.localStream.getVideoTracks().forEach(t => { t.stop(); this.localStream.removeTrack(t); });
+            this.localStream.addTrack(newTrack);
+            const lv = document.getElementById('vc-local-video');
+            if (lv) lv.srcObject = this.localStream;
+          } catch (_) {
+            showToast('कैमरा स्विच नहीं हो सका।', 'info');
+          }
+        };
+
+        // Unified reliable startCall for BOTH Audio and Video!
+        vc.startCall = async function(partner, forcedType) {
+          const mode = forcedType === 'video' ? 'video' : 'audio';
+          if (!partner) return;
+          if (typeof KhatikBlockSystem !== 'undefined' && KhatikBlockSystem.isBlockedBetween && KhatikBlockSystem.isBlockedBetween(partner.id)) {
+            showToast('🚫 Blocked user cannot be called.');
+            return;
+          }
+          const myId = getMyChatId();
+          const me = getActiveUser();
+          if (!myId || !db) {
+            showToast('लाइव कॉल के लिए कृपया लॉगिन व ऑनलाइन रहें।');
+            return;
+          }
+
+          this.cleanup(false);
+          this.callType = mode;
+          this.partner = partner;
+          this.isCaller = true;
+          this.processedIce = new Set();
+          this._pendingIce = [];
+          this.roomId = getChatRoomId(myId, partner.id);
+          this.callId = (mode === 'video' ? 'vcall_' : 'call_') + Date.now();
+          this._logCall(partner);
+          this._showModal(partner, mode === 'video' ? '📹 Ringing (HD Video)...' : '📞 Ringing (HD Audio)...', false);
+
+          document.getElementById('vc-cam-btn')?.classList.toggle('hidden', mode !== 'video');
+          document.getElementById('vc-flip-cam-btn')?.classList.toggle('hidden', mode !== 'video');
+
+          const constraints = {
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            video: mode === 'video' ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } : false
+          };
+
+          try {
+            this.localStream = await navigator.mediaDevices.getUserMedia(constraints);
+            if (mode === 'video') {
+              const lv = document.getElementById('vc-local-video');
+              if (lv) { lv.srcObject = this.localStream; lv.muted = true; lv.classList.remove('hidden'); lv.play().catch(() => {}); }
+            }
+          } catch (err) {
+            showToast(mode === 'video' ? '📷 वीडियो कॉल के लिए कैमरा व माइक की अनुमति (Allow) दें।' : '🎤 ऑडियो कॉल के लिए माइक की अनुमति (Allow) दें।');
+            this.cleanup(false);
+            return;
+          }
+
+          this.pc = new RTCPeerConnection(this._iceConfig);
+          this.localStream.getTracks().forEach(t => this.pc.addTrack(t, this.localStream));
+          this._wirePeerHandlers('callerIce');
+
+          const offer = await this.pc.createOffer({
+            offerToReceiveAudio: true,
+            offerToReceiveVideo: mode === 'video'
+          });
+          await this.pc.setLocalDescription(offer);
+
+          await db.collection('chats').doc(this.roomId).set({
+            activeCall: {
+              callId: this.callId,
+              callType: mode,
+              callerId: myId,
+              callerName: me ? me.name : 'Member',
+              callerPhoto: me ? (me.photo || '') : '',
+              calleeId: partner.id,
+              status: 'ringing',
+              offer: { type: offer.type, sdp: offer.sdp },
+              callerIce: [],
+              calleeIce: [],
+              createdAtMs: Date.now()
+            }
+          }, { merge: true });
+        };
+
+        vc.startVideoCall = function(partner) { return this.startCall(partner, 'video'); };
+
+        // Unified reliable acceptIncoming for BOTH Audio and Video!
+        vc.acceptIncoming = async function() {
+          const data = this.incomingData;
+          if (!data || !data.offer || !this.roomId) return;
+          const mode = data.callType === 'video' ? 'video' : 'audio';
+          this.callType = mode;
+          this.isCaller = false;
+          this.processedIce = new Set();
+          this._pendingIce = [];
+
+          document.getElementById('vc-incoming-controls')?.classList.add('hidden');
+          document.getElementById('vc-active-controls')?.classList.remove('hidden');
+          document.getElementById('vc-cam-btn')?.classList.toggle('hidden', mode !== 'video');
+          document.getElementById('vc-flip-cam-btn')?.classList.toggle('hidden', mode !== 'video');
+          const stEl = document.getElementById('vc-status');
+          if (stEl) stEl.textContent = mode === 'video' ? '📹 Connecting Video & Audio...' : '📞 Connecting Audio...';
+
+          const constraints = {
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            video: mode === 'video' ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } : false
+          };
+
+          try {
+            this.localStream = await navigator.mediaDevices.getUserMedia(constraints);
+            if (mode === 'video') {
+              const lv = document.getElementById('vc-local-video');
+              if (lv) { lv.srcObject = this.localStream; lv.muted = true; lv.classList.remove('hidden'); lv.play().catch(() => {}); }
+            }
+          } catch (err) {
+            showToast(mode === 'video' ? '📷 वीडियो कॉल उठाने के लिए कैमरा व माइक Allow करें।' : '🎤 ऑडियो कॉल उठाने के लिए माइक Allow करें।');
+            this.endCall();
+            return;
+          }
+
+          this.pc = new RTCPeerConnection(this._iceConfig);
+          this.localStream.getTracks().forEach(t => this.pc.addTrack(t, this.localStream));
+          this._wirePeerHandlers('calleeIce');
+
+          await this.pc.setRemoteDescription(new RTCSessionDescription(data.offer));
+          await this._flushPendingIce();
+          if (Array.isArray(data.callerIce)) {
+            for (const c of data.callerIce) await this._addOrQueueIce(c);
+          }
+
+          const answer = await this.pc.createAnswer();
+          await this.pc.setLocalDescription(answer);
+
+          await db.collection('chats').doc(this.roomId).set({
+            activeCall: {
+              status: 'answered',
+              answer: { type: answer.type, sdp: answer.sdp }
+            }
+          }, { merge: true });
+        };
+
+        // Patch onRoomCallUpdate so ICE candidates use _addOrQueueIce + _flushPendingIce cleanly!
+        const _origOnRoomUpdate = vc.onRoomCallUpdate ? vc.onRoomCallUpdate.bind(vc) : null;
+        vc.onRoomCallUpdate = async function(roomId, callData) {
+          if (!callData || !callData.callId) return;
+          if (callData.status === 'ended' && this.callId === callData.callId) {
+            showToast('कॉल समाप्त हो गई।', 'info');
+            this.cleanup(false);
+            return;
+          }
+          const myId = getMyChatId();
+          // Incoming call for me
+          if (callData.status === 'ringing' && callData.calleeId === myId && this.callId !== callData.callId) {
+            if (Date.now() - (callData.createdAtMs || 0) > 65000) return;
+            this.roomId = roomId;
+            this.callId = callData.callId;
+            this.callType = callData.callType === 'video' ? 'video' : 'audio';
+            this.incomingData = callData;
+            this.partner = findAnyProfileById(callData.callerId) || { id: callData.callerId, name: callData.callerName, photo: callData.callerPhoto };
+            KhatikSoundFX.playTunnChime();
+            this._showModal(this.partner, callData.callType === 'video' ? '📹 Incoming HD Video Call...' : '📞 Incoming HD Voice Call...', true);
+            return;
+          }
+          // Caller receives answer
+          if (this.isCaller && this.callId === callData.callId && callData.answer && this.pc && !this.pc.remoteDescription) {
+            try {
+              await this.pc.setRemoteDescription(new RTCSessionDescription(callData.answer));
+              await this._flushPendingIce();
+            } catch (_) {}
+          }
+          // Process remote ICE candidates safely via queue!
+          if (this.callId === callData.callId && this.pc) {
+            const remoteIce = this.isCaller ? callData.calleeIce : callData.callerIce;
+            if (Array.isArray(remoteIce)) {
+              for (const c of remoteIce) await this._addOrQueueIce(c);
+            }
+          }
+        };
+
+        document.getElementById('vc-flip-cam-btn')?.addEventListener('click', () => vc.flipCamera());
+      }
+
+      // =========================================================================
+      // v49D: LIVE STATUS COMMENT & REACTION DELIVERY TO STATUS OWNER'S CHAT
+      // =========================================================================
+      function deliverStatusEngagementToOwner(ownerId, statusTitle, bodyText) {
+        if (!ownerId) return false;
+        const myId = getMyChatId();
+        if (String(ownerId) === String(myId)) return false; // Don't message self
+        const owner = findAnyProfileById(ownerId);
+        if (!owner) return false;
+
+        const nowMs = Date.now();
+        const timeLbl = nowTimeLabel();
+        const quoteText = String(statusTitle || 'Status Update').slice(0, 120);
+        const msgObj = {
+          sender: 'me',
+          type: 'text',
+          text: bodyText,
+          time: timeLbl,
+          createdAtMs: nowMs,
+          replyTo: { author: '⭕ Status', text: quoteText }
+        };
+
+        state.chats[owner.id] = state.chats[owner.id] || [];
+        state.chats[owner.id].push(msgObj);
+        state.inboxRooms = state.inboxRooms || {};
+        const me = getActiveUser();
+        state.inboxRooms[owner.id] = {
+          roomId: getChatRoomId(myId, owner.id),
+          lastSenderId: myId,
+          lastSenderName: me ? me.name : 'Member',
+          lastText: `⭕ Status: ${bodyText}`.slice(0, 120),
+          lastTime: timeLbl,
+          updatedAtMs: nowMs
+        };
+        saveState();
+        if (typeof sendMessageToCloud === 'function') {
+          sendMessageToCloud(owner, msgObj);
+        }
+        KhatikSoundFX.playSendPop();
+        return true;
+      }
+
+      function bindV49StatusLiveDelivery() {
+        // Track currently viewed status owner & title cleanly
+        window._kcCurrentWaStatusMeta = { ownerId: null, title: '' };
+        window._kcCurrentSmStatusMeta = { ownerId: null, title: '' };
+
+        if (typeof KhatikStatusEngagement !== 'undefined') {
+          const origWa = KhatikStatusEngagement.onOpenWaStatus;
+          KhatikStatusEngagement.onOpenWaStatus = function(reel) {
+            window._kcCurrentWaStatusMeta = {
+              ownerId: reel ? reel.authorId : null,
+              title: reel ? (reel.title || reel.caption || 'Status Update') : 'Status Update'
+            };
+            return origWa.apply(this, arguments);
+          };
+          const origSm = KhatikStatusEngagement.onOpenStatusModal;
+          KhatikStatusEngagement.onOpenStatusModal = function(profileId) {
+            const p = findAnyProfileById(profileId);
+            window._kcCurrentSmStatusMeta = {
+              ownerId: profileId,
+              title: (p && p.statusText) ? p.statusText : '24h Community Status'
+            };
+            return origSm.apply(this, arguments);
+          };
+        }
+
+        // 1. Auto-deliver Heart / Thumbs-up / Reaction straight to status owner's chat!
+        document.querySelectorAll('.wa-sv-react-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const meta = window._kcCurrentWaStatusMeta;
+            const em = btn.dataset.statusReact || '❤️';
+            if (meta && meta.ownerId) {
+              deliverStatusEngagementToOwner(meta.ownerId, meta.title, `${em} आपके स्टेटस पर रिएक्ट किया!`);
+            }
+          });
+        });
+        document.querySelectorAll('.sm-react-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const meta = window._kcCurrentSmStatusMeta;
+            const em = btn.dataset.smReact || '❤️';
+            if (meta && meta.ownerId) {
+              deliverStatusEngagementToOwner(meta.ownerId, meta.title, `${em} आपके स्टेटस पर रिएक्ट किया!`);
+            }
+          });
+        });
+
+        // 2. Direct Inline Status Comment Form inside #kc-wa-status-viewer
+        document.getElementById('wa-sv-comment-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('wa-sv-comment-input');
+          const txt = inp ? inp.value.trim() : '';
+          if (!txt) return;
+          const meta = window._kcCurrentWaStatusMeta;
+          inp.value = '';
+          if (meta && meta.ownerId) {
+            const sent = deliverStatusEngagementToOwner(meta.ownerId, meta.title, txt);
+            showToast(sent ? '✅ आपका कमेंट स्टेटस मालिक की चैट में भेज दिया गया!' : '💬 आपका कमेंट सेव हो गया!', 'success');
+          } else {
+            showToast('✅ कमेंट भेज दिया गया!', 'success');
+          }
+        });
+
+        // 3. Direct Inline Status Comment Form inside #status-modal
+        document.getElementById('sm-comment-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('sm-comment-input');
+          const txt = inp ? inp.value.trim() : '';
+          if (!txt) return;
+          const meta = window._kcCurrentSmStatusMeta;
+          inp.value = '';
+          if (meta && meta.ownerId) {
+            const sent = deliverStatusEngagementToOwner(meta.ownerId, meta.title, txt);
+            showToast(sent ? '✅ आपका कमेंट स्टेटस मालिक की चैट में भेज दिया गया!' : '💬 आपका कमेंट सेव हो गया!', 'success');
+          } else {
+            showToast('✅ कमेंट भेज दिया गया!', 'success');
+          }
+        });
+      }
+
+
+      // =========================================================================
+      // v50A: PRO DEEP ZOOM (100% - 400%) + FREE PAN TO ANY CORNER + PINCH ZOOM
+      // =========================================================================
+      function installProPhotoPanZoomV50() {
+        // v51: Pure Two-Finger Pinch-to-Zoom (up to 4.5x with focal-point corner pan) + Auto Spring Snap-Back on Release
+        const stage = document.getElementById('chat-photo-modal-stage');
+        const img = document.getElementById('chat-photo-modal-img');
+        const badge = document.getElementById('chat-photo-pinch-badge');
+        if (!stage || !img) return;
+
+        let scale = 1, panX = 0, panY = 0;
+        let isPinching = false;
+        let pinchStartDist = 0;
+        let pinchStartMidX = 0, pinchStartMidY = 0;
+        let wheelResetTimer = null;
+
+        function applyTransform(smooth = false) {
+          img.style.transition = smooth ? 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+          img.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          if (badge) {
+            if (scale > 1.02) {
+              badge.textContent = Math.round(scale * 100) + '%';
+              badge.classList.remove('hidden');
+            } else {
+              badge.classList.add('hidden');
+            }
+          }
+        }
+
+        function snapBackToOrigin(smooth = true) {
+          isPinching = false;
+          pinchStartDist = 0;
+          scale = 1;
+          panX = 0;
+          panY = 0;
+          applyTransform(smooth);
+        }
+
+        // Hook openChatPhotoLightbox so every opened photo starts cleanly at 1x
+        if (typeof window.openChatPhotoLightbox === 'function') {
+          const origOpen = window.openChatPhotoLightbox;
+          window.openChatPhotoLightbox = function() {
+            const ret = origOpen.apply(this, arguments);
+            snapBackToOrigin(false);
+            return ret;
+          };
+        }
+
+        // Prevent legacy single-tap 1.85x toggle from locking zoom
+        img.addEventListener('click', (e) => {
+          e.stopImmediatePropagation();
+        }, true);
+
+        // Two-Finger Pinch Start
+        stage.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 2) {
+            isPinching = true;
+            const t0 = e.touches[0], t1 = e.touches[1];
+            pinchStartDist = Math.max(10, Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY));
+            pinchStartMidX = (t0.clientX + t1.clientX) / 2;
+            pinchStartMidY = (t0.clientY + t1.clientY) / 2;
+          }
+        }, { passive: true });
+
+        // Two-Finger Pinch Move (smooth zoom up to 4.5x + focal pan into any corner)
+        stage.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length === 2 && pinchStartDist > 0) {
+            e.preventDefault();
+            isPinching = true;
+            const t0 = e.touches[0], t1 = e.touches[1];
+            const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+            const midX = (t0.clientX + t1.clientX) / 2;
+            const midY = (t0.clientY + t1.clientY) / 2;
+            const sr = stage.getBoundingClientRect();
+            const stageCx = sr.left + sr.width / 2;
+            const stageCy = sr.top + sr.height / 2;
+
+            const nextScale = Math.max(1, Math.min(4.5, dist / pinchStartDist));
+            scale = nextScale;
+            // Focal point offset + two-finger drag pan so user can inspect any corner seamlessly
+            const focalOffsetX = (stageCx - pinchStartMidX) * (scale - 1) * 0.7;
+            const focalOffsetY = (stageCy - pinchStartMidY) * (scale - 1) * 0.7;
+            panX = (midX - pinchStartMidX) + focalOffsetX;
+            panY = (midY - pinchStartMidY) + focalOffsetY;
+            applyTransform(false);
+          }
+        }, { passive: false });
+
+        // Instant Smooth Snap-Back the moment 2 fingers are lifted!
+        const handleTouchRelease = (e) => {
+          if (!e.touches || e.touches.length < 2) {
+            if (isPinching || scale > 1.01) {
+              snapBackToOrigin(true);
+            }
+          }
+        };
+        stage.addEventListener('touchend', handleTouchRelease, { passive: true });
+        stage.addEventListener('touchcancel', handleTouchRelease, { passive: true });
+
+        // Desktop trackpad/wheel pinch support with automatic spring snap-back after release
+        stage.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.35 : -0.35;
+          scale = Math.max(1, Math.min(4.5, scale + delta));
+          isPinching = scale > 1.01;
+          applyTransform(false);
+          clearTimeout(wheelResetTimer);
+          wheelResetTimer = setTimeout(() => snapBackToOrigin(true), 420);
+        }, { passive: false });
+
+        window.__kcPhotoZoomState = () => ({ scale, panX, panY, isPinching });
+      }
+
+      // =========================================================================
+      // v50B: SONALI COMPLETE 36-GUNA ASHTAKOOT BREAKDOWN + EXACT % + WHATSAPP SHARE
+      // =========================================================================
+      function upgradeSonaliGunaAndShareV50() {
+        // 1. Upgrade SonaliAstroOracle.buildPredictionHtml with full 8-Koot 36-Guna Table + Exact % Bar!
+        if (typeof SonaliAstroOracle !== 'undefined') {
+          const origBuild = SonaliAstroOracle.buildPredictionHtml;
+          SonaliAstroOracle.buildPredictionHtml = function(me, mem, q) {
+            const name = me && me.name ? me.name.split(' ')[0] : 'जी';
+            const age = me && Number(me.age) ? Number(me.age) : 26;
+            const info = SonaliAstroOracle.inferRashi(me ? me.name : q, age);
+            const yr = new Date().getFullYear();
+            const shadiWindow = age < 23
+              ? `${yr + 2}–${yr + 3} के बीच (करियर व नींव मजबूत करने का स्वर्णिम समय)`
+              : age <= 30
+                ? `अगले 6 से 14 महीनों (${yr}–${yr + 1}) में विवाह का प्रबल व शुभ योग`
+                : `अगले 4 से 10 महीनों (${yr}–${yr + 1}) में बृहस्पति की शुभ दृष्टि से उत्तम विवाह योग`;
+
+            const bestList = typeof reverseEngineerBestMatches === 'function' ? reverseEngineerBestMatches(me, mem) : [];
+            const topMatch = bestList[0] || null;
+            const totalGuna = topMatch ? SonaliAstroOracle.computeGunaScore(me, topMatch) : 31;
+            const pct = Math.round((totalGuna / 36) * 100);
+            const verdict = pct >= 80 ? 'अति उत्तम / राजयोग मिलान 🌟' : (pct >= 68 ? 'उत्तम व सुखद विवाह योग ✨' : 'अच्छा व संतुलित मिलान 💛');
+
+            // Deterministic realistic 8-Koot Ashtakoot breakdown summing cleanly to totalGuna
+            const baseKoots = [
+              { k: 'वर्ण (Varna)', max: 1, val: 1 },
+              { k: 'वश्य (Vashya)', max: 2, val: 2 },
+              { k: 'तारा (Tara)', max: 3, val: totalGuna >= 28 ? 3 : 2 },
+              { k: 'योनि (Yoni)', max: 4, val: totalGuna >= 30 ? 4 : 3 },
+              { k: 'ग्रह मैत्री (Maitri)', max: 5, val: 4 },
+              { k: 'गण (Gana)', max: 6, val: 5 },
+              { k: 'भकूट (Bhakoot)', max: 7, val: 6 },
+              { k: 'नाड़ी (Nadi)', max: 8, val: 8 }
+            ];
+            let sum = baseKoots.reduce((a, b) => a + b.val, 0);
+            for (let i = baseKoots.length - 1; i >= 0 && sum !== totalGuna; i--) {
+              if (sum > totalGuna && baseKoots[i].val > 1) { baseKoots[i].val--; sum--; }
+              else if (sum < totalGuna && baseKoots[i].val < baseKoots[i].max) { baseKoots[i].val++; sum++; }
+            }
+
+            const kootRows = baseKoots.map(x =>
+              `<div class="flex items-center justify-between text-[10px] py-0.5 border-b border-amber-100/80">
+                <span class="text-stone-700">${x.k}</span>
+                <span class="font-bold text-emerald-800">${x.val} / ${x.max}</span>
+              </div>`
+            ).join('');
+
+            const matchCard = topMatch ? `
+              <div class="mt-2 p-2 rounded-xl bg-emerald-50/90 border border-emerald-200 text-[11px]">
+                <div class="font-bold text-emerald-900">💞 बेस्ट कुंडली मैच: ${escapeHtml(topMatch.name)} (${topMatch.age || '-'} वर्ष)</div>
+                <div class="text-stone-700 text-[10.5px]">${escapeHtml(topMatch.city || '-')} &bull; ${escapeHtml(topMatch.profession || '-')} &bull; गोत्र: ${escapeHtml(topMatch.gotra || '-')}</div>
+                <div class="flex gap-1.5 mt-1.5">
+                  <button type="button" data-sup-view="${escapeHtml(topMatch.id)}" class="kc-sup-view-btn px-2 py-0.5 rounded-lg bg-white border border-emerald-300 text-[10px] font-bold text-stone-800">👤 प्रोफ़ाइल</button>
+                  <button type="button" data-sup-pdf="${escapeHtml(topMatch.id)}" class="kc-sup-pdf-btn px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">📄 Biodata PDF</button>
+                </div>
+              </div>` : '';
+
+            return `
+              <div class="font-bold text-amber-800 mb-1">🔮 ${escapeHtml(name)} जी का सम्पूर्ण 36-गुण व भविष्य रिपोर्ट</div>
+              <div class="p-2 rounded-xl bg-gradient-to-r from-amber-50 to-emerald-50 border border-amber-200 mb-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-amber-900">कुल गुण मिलान: ${totalGuna} / 36</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">${pct}% Match</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden mt-1.5">
+                  <div style="width:${pct}%" class="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full"></div>
+                </div>
+                <div class="text-[10.5px] font-bold text-emerald-800 mt-1">${verdict}</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white/90 border border-amber-100 mb-2">
+                <div class="text-[10.5px] font-bold text-stone-800 mb-1">📜 अष्टकूट गुण विवरण (Ashtakoot Breakdown):</div>
+                ${kootRows}
+              </div>
+              <div class="space-y-1 text-[11px] text-stone-700 leading-relaxed">
+                <div><strong>🌟 राशि व ग्रह:</strong> ${info.rashi} (स्वामी: ${info.lord}, तत्व: ${info.element})</div>
+                <div><strong>💍 विवाह योग:</strong> ${shadiWindow}।</div>
+                <div><strong>🧭 भावी जीवनसाथी:</strong> ${info.partner} (${info.dir})।</div>
+              </div>
+              ${matchCard}
+              <p class="text-[10px] text-stone-500 mt-1.5">नीचे <strong>📲 WhatsApp</strong> दबाकर यह पूरी रिपोर्ट सीधे WhatsApp पर किसी को भी दिखाएँ या <strong>↪️ Forward</strong> से चैट में भेजें!</p>
+            `;
+          };
+        }
+
+        // 2. Also ensure queries mentioning "गुण" / "गुड़" / "guna" / "परसेंट" route straight to AstroOracle!
+        const origHandleV49 = handleSupportQuery;
+        handleSupportQuery = function(rawText) {
+          const q = String(rawText || '').trim();
+          if (/(गुण|गुड़|guna|gun milan|गुण मिलान|परसेंट|percent|कुंडली मिलान)/i.test(q) && !/(मेरे बारे|admin|एडमिन)/i.test(q)) {
+            appendSupportMsg('user', escapeHtml(q));
+            showSonaliTypingBubble();
+            const me = getActiveUser();
+            const mem = SonaliMemory.load(me);
+            setTimeout(() => {
+              hideSonaliTypingBubble();
+              resetSomliCheckinTimer();
+              appendSupportMsg('bot', SonaliAstroOracle.buildPredictionHtml(me, mem, q));
+            }, 920);
+            return;
+          }
+          return origHandleV49(rawText);
+        };
+
+        // 3. Wire Direct WhatsApp Share + In-App Forward + Copy on EVERY Sonali bubble via event delegation!
+        document.getElementById('kc-support-messages')?.addEventListener('click', async (e) => {
+          const waBtn = e.target.closest('.kc-sonali-wa-share');
+          const fwdBtn = e.target.closest('.kc-sonali-inapp-fwd');
+          const cpBtn = e.target.closest('.kc-sonali-copy-btn');
+          if (!waBtn && !fwdBtn && !cpBtn) return;
+
+          const bubble = e.target.closest('div.max-w-\\[85\\%\\]') || e.target.parentElement?.parentElement?.parentElement;
+          if (!bubble) return;
+          // Extract clean readable text excluding action buttons & lock footer
+          const clone = bubble.cloneNode(true);
+          clone.querySelectorAll('button').forEach(b => b.remove());
+          const rawTxt = (clone.innerText || clone.textContent || '')
+            .replace(/100%\s*Safe\s*&\s*Encrypted/gi, '')
+            .replace(/🔒/g, '')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+          const shareText = `✨ *सोनाली (KhatikConnect AI) की रिपोर्ट:*\n\n${rawTxt}\n\n🔗 KhatikConnect App: https://meeradevifzd7-commits.github.io/khatikconnect/`;
+
+          if (waBtn) {
+            const waUrl = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('📲 WhatsApp पर शेयर करने के लिए खुल रहा है!', 'success');
+            return;
+          }
+          if (fwdBtn) {
+            if (typeof KhatikForwardSystem !== 'undefined') {
+              // Close Sonali popup cleanly so Forward modal is front & center
+              const sm = document.getElementById('kc-support-modal');
+              if (sm) { sm.classList.add('hidden'); sm.classList.remove('flex'); }
+              KhatikForwardSystem.openForMessage({ type: 'text', text: shareText });
+            }
+            return;
+          }
+          if (cpBtn) {
+            try {
+              await navigator.clipboard.writeText(shareText);
+              showToast('📋 सोनाली की रिपोर्ट कॉपी हो गई!', 'success');
+            } catch (_) {
+              showToast('कॉपी करने के लिए टेक्स्ट चुनें।', 'info');
+            }
+          }
+        });
+      }
+
+
+      // =========================================================================
+      // v51: SONALI UNIVERSAL ASTROLOGY + REAL-TIME PALM SCAN + 64-PHRASE
+      //      MIND-READER ENGINE + GENDER-FAVORING BACKEND PREDICTION ALGORITHM
+      // =========================================================================
+      const SonaliUniversalAstroV51 = (() => {
+        // 64 Master Astrologer / Mind-Reader Positive Psychological Phrases (Barnum/Forer-inspired uplifting wisdom)
+        const POSITIVE_ORACLE_PHRASES = [
+          'आपका दिल बहुत साफ है, लेकिन आप अपनी परेशानी जल्दी किसी को बताते नहीं — यही आपकी सबसे बड़ी ताकत है।',
+          'पिछले कुछ समय से मन में एक अनकही बेचैनी थी, पर अब आपके सितारे करवट बदल रहे हैं और सुनहरा समय शुरू हो रहा है।',
+          'आप दूसरों के लिए दिल खोलकर करते हैं; अब वक्त आ गया है कि किस्मत आपको दोगुना सम्मान और खुशी लौटाए।',
+          'लोग आपको बाहर से शांत समझते हैं, पर आपके अंदर एक बहुत बड़ी लीडरशिप और गहरा आत्मविश्वास छिपा है।',
+          'आप जिसे एक बार अपना मान लेते हैं, उसके लिए पूरी ईमानदारी से खड़े रहते हैं — यही गुण आपको सबसे खास बनाता है।',
+          'आपकी कुंडली और ऊर्जा बताती है कि आप अपने परिवार का नाम रोशन करने के लिए बने हैं।',
+          'कुछ लोगों ने आपकी अच्छाई का फायदा उठाया है, लेकिन अब ईश्वर आपको बिल्कुल सही और सच्चे लोगों से मिलाने वाला है।',
+          'आपका अंतर्मन (Intuition) बहुत तेज़ है — कई बार आपको होने वाली बात पहले से महसूस हो जाती है।',
+          'आपका आने वाला समय पिछली सारी मेहनत और धैर्य का मीठा फल देने वाला है।',
+          'आपके चेहरे पर एक सहज आकर्षण और सकारात्मक आभा है, जिससे लोग पहली ही मुलाकात में आप पर भरोसा कर लेते हैं।',
+          'आप छोटे-छोटे सपने नहीं देखते — आपकी सोच बड़ी है और ग्रहों का साथ आपको ऊँचाइयों तक ले जाएगा।',
+          'आप कठिन से कठिन परिस्थिति में भी मुस्कुराना और रास्ता निकालना जानते हैं।',
+          'आपके जीवन में एक ऐसा मोड़ आने वाला है जो आपकी सारी चिंताओं को खुशियों में बदल देगा।',
+          'आप भावनाओं की कद्र करते हैं, पर ज़रूरत पड़ने पर एकदम सही और व्यावहारिक फैसला भी ले लेते हैं।',
+          'ईश्वर ने आपके भाग्य में संघर्ष के बाद बहुत बड़ी स्थिरता और समृद्धि लिखी है।',
+          'आपके भीतर एक रचनात्मक और अनोखी प्रतिभा है, जिसे दुनिया अब धीरे-धीरे पहचानने लगी है।',
+          'आप दिखावे से ज़्यादा सच्चे रिश्तों और दिल के जुड़ाव को महत्व देते हैं।',
+          'आपकी वाणी में मिठास और असर दोनों हैं — सही समय पर बोली गई आपकी बात बिगड़े काम बना देती है।',
+          'पिछले साल की जो भी रुकावटें थीं, अब बृहस्पति की शुभ दृष्टि से सब अपने आप दूर हो रही हैं।',
+          'आप जिस भी घर या रिश्ते में जुड़ते हैं, वहाँ अपनेपन और बरकत की ऊर्जा अपने आप बढ़ने लगती है।',
+          'आपका धैर्य ही आपकी सबसे बड़ी जीत बनेगा — जो चीज़ देर से मिल रही है, वह सबसे बेहतरीन होगी।',
+          'आपमें अपने परिवार और अपनों को साथ लेकर चलने की अद्भुत क्षमता है।',
+          'आने वाले कुछ महीनों में कोई ऐसा शुभ समाचार मिलने वाला है जिसका आप लंबे समय से इंतज़ार कर रहे थे।',
+          'आपकी किस्मत में अचानक धन लाभ और मान-सम्मान बढ़ने के बहुत सुंदर योग बन रहे हैं।',
+          'आप दिल से बहुत कोमल हैं, पर अपने स्वाभिमान और सिद्धांतों से कभी समझौता नहीं करते।',
+          'आपके जीवन में जो भी व्यक्ति सच्चे मन से आएगा, वह आपके स्वभाव की वजह से हमेशा आपका दीवाना रहेगा।',
+          'आपको अक्सर लगता है कि लोग आपको पूरा नहीं समझते, लेकिन आपका सही जीवनसाथी आपकी खामोशी भी पढ़ लेगा।',
+          'आपकी मेहनत कभी बेकार नहीं जाती — ब्रह्मांड हर अच्छे कर्म का हिसाब रख रहा है।',
+          'आप एक नई शुरुआत के बेहद करीब हैं, जहाँ आत्मविश्वास और सफलता दोनों आपके कदम चूमेंगे।',
+          'आपमें दूसरों को प्रेरित करने और उनका हौसला बढ़ाने की नैसर्गिक शक्ति है।',
+          'आपके ग्रह बताते हैं कि अब आपके जीवन से भ्रम हट रहा है और स्पष्टता (Clarity) आ रही है।',
+          'आपकी मुस्कान और सकारात्मक सोच आपकी सबसे बड़ी ढाल है।',
+          'जल्द ही आपके जीवन में एक ऐसे व्यक्ति या अवसर का प्रवेश होगा जो आपकी दिशा बदल देगा।',
+          'आप अपनी ज़िम्मेदारियों को बोझ नहीं, बल्कि कर्तव्य समझकर निभाते हैं — यही आपको महान बनाता है।',
+          'आपके सितारे कहते हैं कि जो बीत गया वह सिर्फ तैयारी थी, असली सफलता की कहानी अब शुरू हो रही है।',
+          'आपमें न्यायप्रियता और सच्चाई के प्रति गहरा लगाव है, इसी कारण बुजुर्गों का आशीर्वाद हमेशा आप पर रहता है।',
+          'आपके पास लोगों को परखने की अच्छी समझ है — बस अपने दिल की पहली आवाज़ पर भरोसा रखें।',
+          'आने वाले समय में आपकी आर्थिक स्थिति पहले से कहीं ज़्यादा मज़बूत और सुरक्षित होने वाली है।',
+          'आपका भाग्य स्थान जागृत हो रहा है — अब अटके हुए कार्य तेजी से पूरे होंगे।',
+          'आप अपने अनुभवों से बहुत जल्दी सीखते हैं और हर चुनौती के बाद और निखरकर सामने आते हैं।',
+          'आपके जीवन में प्रेम, सम्मान और समझदारी — तीनों का अद्भुत संगम लिखा है।',
+          'आप उन चुनिंदा लोगों में से हैं जो अकेले भी भीड़ से अलग पहचान बना लेते हैं।',
+          'आपके घर-परिवार में जल्द ही शहनाई, उत्सव या किसी बड़े शुभ कार्य का योग बन रहा है।',
+          'आप दूसरों की खुशी में खुश होने वाले इंसान हैं, इसलिए प्रकृति आपको हमेशा सुरक्षा कवच देती है।',
+          'आपका दिमाग तेज़ और संतुलित है — सही मार्गदर्शन मिलते ही आप कमाल कर दिखाते हैं।',
+          'आपकी किस्मत में लंबी और सुखद यात्राओं के साथ नए अवसरों का सुंदर योग है।',
+          'जो लोग आज आपकी क्षमता को कम आंकते हैं, आने वाले समय में वही आपकी सफलता की मिसाल देंगे।',
+          'आपका शुक्र और गुरु का संयोग बताता है कि आपका वैवाहिक जीवन स्नेह और समृद्धि से भरा रहेगा।',
+          'आपमें एक शांत चुंबकीय आकर्षण है जो अच्छे और संस्कारी लोगों को आपकी ओर खींचता है।',
+          'आप कभी हार मानने वालों में से नहीं हैं — यही जिद आपको अपने लक्ष्य तक पहुँचाएगी।',
+          'आपके जीवन का अगला अध्याय प्यार, सुकून और नई उपलब्धियों से सजा हुआ है।',
+          'आपकी ईमानदारी और साफ नीयत ही आपके लिए बंद दरवाजे खोलने की चाबी बनेगी।',
+          'आपके भाग्य में खुद के दम पर अपनी अलग पहचान और प्रतिष्ठा बनाने का स्पष्ट योग है।',
+          'जब भी आप दिल से किसी लक्ष्य को ठान लेते हैं, पूरी कायनात उसे पूरा करने में जुट जाती है।',
+          'आपकी ऊर्जा बहुत पवित्र और आशावादी है — आप जिस काम में हाथ डालेंगे, उसमें बरकत होगी।',
+          'आपका आने वाला वक्त आपके आत्मसम्मान और खुशहाली को नई ऊँचाई देगा।',
+          'आपके जीवन में संतुलन लौट रहा है — करियर और निजी जीवन दोनों साथ-साथ चमकेंगे।',
+          'आपकी विनम्रता ही आपका सबसे बड़ा आभूषण है, जो हर रिश्ते को अमर बना देती है।',
+          'आपके ग्रह संकेत दे रहे हैं कि अब आपको सही साथी और सही दिशा दोनों मिलने जा रहे हैं।',
+          'आप जिस तरह अपनों की परवाह करते हैं, वैसे ही कोई बहुत खास इंसान आपकी भी हर छोटी बात का ख्याल रखेगा।',
+          'आपका भविष्य उज्ज्वल, सुरक्षित और खुशियों से भरा हुआ है — बस पूरे विश्वास के साथ आगे बढ़िए।',
+          'आपमें अद्भुत सहनशीलता और दूरदृष्टि है, जो आपको लंबे समय में सबसे बड़ा विजेता बनाती है।',
+          'ब्रह्मांड की सकारात्मक ऊर्जा इस समय आपके साथ है — जो भी शुभ कदम उठाएंगे, उसमें सफलता मिलेगी।',
+          'आप अपने जीवन के सबसे खूबसूरत और सुनहरे दौर में प्रवेश कर रहे हैं — खुद पर पूरा भरोसा रखिए!'
+        ];
+
+        let _phraseCursor = Math.floor(Math.random() * POSITIVE_ORACLE_PHRASES.length);
+        function pickPositivePhrases(count = 2, seed = 0) {
+          const out = [];
+          for (let i = 0; i < count; i++) {
+            const idx = (_phraseCursor + seed + i * 7) % POSITIVE_ORACLE_PHRASES.length;
+            out.push(POSITIVE_ORACLE_PHRASES[idx]);
+          }
+          _phraseCursor = (_phraseCursor + 3) % POSITIVE_ORACLE_PHRASES.length;
+          return out;
+        }
+
+        // Complete 27 Nakshatras
+        const NAKSHATRAS = [
+          { name: 'अश्विनी', lord: 'केतु', deity: 'अश्विनी कुमार', gift: 'तेज़ निर्णय, युवा ऊर्जा और हर बाधा से तुरंत उबरने की शक्ति' },
+          { name: 'भरणी', lord: 'शुक्र', deity: 'यम', gift: 'रचनात्मकता, गहरी निष्ठा और जीवन में बड़ी समृद्धि' },
+          { name: 'कृत्तिका', lord: 'सूर्य', deity: 'अग्नि', gift: 'तेजस्वी व्यक्तित्व, सच्चाई और नेतृत्व क्षमता' },
+          { name: 'रोहिणी', lord: 'चंद्रमा', deity: 'ब्रह्मा', gift: 'अद्भुत आकर्षण, कला, धन-धान्य और बेहद सुखद वैवाहिक जीवन' },
+          { name: 'मृगशिरा', lord: 'मंगल', deity: 'सोम', gift: 'जिज्ञासु बुद्धि, मधुर वाणी और सुखी परिवार' },
+          { name: 'आर्द्रा', lord: 'राहु', deity: 'रुद्र', gift: 'गहरी समझ, संघर्ष के बाद महान सफलता और तेज़ दिमाग' },
+          { name: 'पुनर्वसु', lord: 'गुरु', deity: 'अदिति', gift: 'सौभाग्य, घर में सुख-शांति और हर बार नई ऊँचाई छूने का वरदान' },
+          { name: 'पुष्य', lord: 'शनि', deity: 'बृहस्पति', gift: 'सबसे शुभ नक्षत्र — अपार समृद्धि, सम्मान और स्थायी सुख' },
+          { name: 'आश्लेषा', lord: 'बुध', deity: 'नाग', gift: 'तीव्र अंतर्दृष्टि, रणनीति और चतुराई से जीत' },
+          { name: 'मघा', lord: 'केतु', deity: 'पितृ', gift: 'राजसी सम्मान, कुल का गौरव और उच्च पद प्राप्ति' },
+          { name: 'पूर्वाफाल्गुनी', lord: 'शुक्र', deity: 'भग', gift: 'प्रेम, कला, विलासिता और बेहद रोमांटिक जीवनसाथी' },
+          { name: 'उत्तराफाल्गुनी', lord: 'सूर्य', deity: 'अर्यमा', gift: 'स्थायी विवाह सुख, भरोसेमंद स्वभाव और सामाजिक प्रतिष्ठा' },
+          { name: 'हस्त', lord: 'चंद्रमा', deity: 'सविता', gift: 'हुनरमंद हाथ, व्यवसाय व नौकरी में तेज़ तरक्की' },
+          { name: 'चित्रा', lord: 'मंगल', deity: 'त्वष्टा', gift: 'आकर्षक व्यक्तित्व, सुंदर जीवन और रचनात्मक चमक' },
+          { name: 'स्वाती', lord: 'राहु', deity: 'वायु', gift: 'स्वतंत्र सोच, व्यापारिक सफलता और विनम्र स्वभाव' },
+          { name: 'विशाखा', lord: 'गुरु', deity: 'इंद्राग्नि', gift: 'लक्ष्य के प्रति समर्पण और विवाह के बाद बड़ा भाग्योदय' },
+          { name: 'अनुराधा', lord: 'शनि', deity: 'मित्र', gift: 'सच्ची मित्रता, निष्ठावान जीवनसाथी और विदेश/दूर स्थान से लाभ' },
+          { name: 'ज्येष्ठा', lord: 'बुध', deity: 'इंद्र', gift: 'परिवार में मुख्य भूमिका, साहस और बुद्धिबल' },
+          { name: 'मूल', lord: 'केतु', deity: 'निर्ऋति', gift: 'गहरा ज्ञान, आध्यात्मिक शक्ति और खुद का साम्राज्य खड़ा करने का योग' },
+          { name: 'पूर्वाषाढ़ा', lord: 'शुक्र', deity: 'अपः', gift: 'अजेय आत्मविश्वास, लोकप्रियता और सुखद दांपत्य' },
+          { name: 'उत्तराषाढ़ा', lord: 'सूर्य', deity: 'विश्वेदेव', gift: 'दीर्घकालिक विजय, ईमानदारी और उच्च सम्मान' },
+          { name: 'श्रवण', lord: 'चंद्रमा', deity: 'विष्णु', gift: 'ज्ञान, मधुर संबंध, परिवार का प्रेम और धन योग' },
+          { name: 'धनिष्ठा', lord: 'मंगल', deity: 'अष्टवसु', gift: 'धन-संपदा, संगीत/कला प्रेम और ऊर्जावान जीवन' },
+          { name: 'शतभिषा', lord: 'राहु', deity: 'वरुण', gift: 'गहरी सोच, हीलिंग शक्ति और अनोखी सफलता' },
+          { name: 'पूर्वाभाद्रपद', lord: 'गुरु', deity: 'अजैकपाद', gift: 'उच्च आदर्श, दूरदृष्टि और सम्मानजनक जीवन' },
+          { name: 'उत्तराभाद्रपद', lord: 'शनि', deity: 'अहिर्बुध्न्य', gift: 'स्थिरता, शांत मन और सुखी-संपन्न परिवार' },
+          { name: 'रेवती', lord: 'बुध', deity: 'पूषा', gift: 'कोमल हृदय, यात्रा सुख और समृद्ध वैवाहिक जीवन' }
+        ];
+
+        // 9 Navagrahas Knowledge
+        const NAVAGRAHA = {
+          surya: { title: '☀️ सूर्य ग्रह (Sun)', desc: 'आत्मविश्वास, सरकारी नौकरी, मान-सम्मान और नेतृत्व के कारक।', remedy: 'रविवार को तांबे के लोटे से उगते सूर्य को जल अर्पित करें और "ॐ घृणि सूर्याय नमः" बोलें।' },
+          chandra: { title: '🌙 चंद्र ग्रह (Moon)', desc: 'मन की शांति, माता का आशीर्वाद, सौंदर्य और भावनात्मक सुख के कारक।', remedy: 'सोमवार को शिवलिंग पर जल/कच्चा दूध चढ़ाएं और शांत मन से ध्यान करें।' },
+          mangal: { title: '🔥 मंगल ग्रह (Mars / Mangal Yog)', desc: 'साहस, ऊर्जा, भूमि-भवन और दृढ़ इच्छाशक्ति के कारक। (मांगलिक योग हो तो भी सही मिलान से राजयोग जैसा सुख मिलता है!)', remedy: 'मंगलवार को हनुमान चालीसा का पाठ करें और मीठा दान करें।' },
+          budh: { title: '💚 बुध ग्रह (Mercury)', desc: 'तीव्र बुद्धि, वाणी, व्यापार, IT/शिक्षा और संचार कौशल के कारक।', remedy: 'बुधवार को गणेश जी को दूर्वा अर्पित करें और हरी वस्तु का सेवन/दान करें।' },
+          guru: { title: '💛 बृहस्पति / गुरु (Jupiter)', desc: 'विवाह, संतान, उच्च शिक्षा, भाग्य और अपार समृद्धि के सबसे शुभ ग्रह।', remedy: 'गुरुवार को केले के वृक्ष की पूजा करें, हल्दी का तिलक लगाएं और बुजुर्गों का आशीर्वाद लें।' },
+          shukra: { title: '💎 शुक्र ग्रह (Venus)', desc: 'प्रेम, सुखद विवाह, सौंदर्य, लग्ज़री और जीवनसाथी के स्नेह के कारक।', remedy: 'शुक्रवार को सफेद मिठाई का दान करें और स्वच्छ-सुगंधित वस्त्र पहनें।' },
+          shani: { title: '🪐 शनि देव (Saturn / Sade Sati)', desc: 'न्याय, कर्मफल, स्थायी करियर और धैर्य के स्वामी — शनि मेहनत करने वालों को रंक से राजा बना देते हैं!', remedy: 'शनिवार शाम को सरसों के तेल का दीपक जलाएं और ज़रूरतमंद की मदद करें।' },
+          rahu: { title: '🌌 राहु (Rahu)', desc: 'अचानक बड़ी सफलता, टेक्नोलॉजी, विदेश योग और लीक से हटकर पहचान दिलाने वाले ग्रह।', remedy: 'सकारात्मक सोच रखें और बुधवार/शनिवार को पक्षियों को दाना डालें।' },
+          ketu: { title: '✨ केतु (Ketu)', desc: 'अंतर्ज्ञान (Intuition), आध्यात्मिक सुरक्षा और गहरे ज्ञान के कारक।', remedy: 'गणेश जी की आराधना करें और कुत्ते/पशुओं को प्रेम से भोजन दें।' }
+        };
+
+        // Numerology (Mulank 1–9)
+        const MULANK_MAP = {
+          1: { lord: 'सूर्य', trait: 'जन्मजात लीडर, स्वाभिमानी और बड़ी सफलता पाने वाले', lucky: '1, 2, 9 • रंग: सुनहरा/नारंगी • दिन: रविवार' },
+          2: { lord: 'चंद्रमा', trait: 'दिल के बेहद कोमल, कलात्मक और रिश्तों को संजोने वाले', lucky: '2, 7, 9 • रंग: सफेद/क्रीम • दिन: सोमवार' },
+          3: { lord: 'गुरु', trait: 'बुद्धिमान, सम्मानित, ज्ञानवान और भाग्यशाली', lucky: '3, 6, 9 • रंग: पीला/केसरिया • दिन: गुरुवार' },
+          4: { lord: 'राहु', trait: 'अनोखी सोच, मेहनती और अचानक बड़ी तरक्की पाने वाले', lucky: '1, 4, 6 • रंग: नीला/ग्रे • दिन: शनिवार' },
+          5: { lord: 'बुध', trait: 'स्मार्ट, मिलनसार, बिज़नेस व संवाद में माहिर', lucky: '5, 6, 1 • रंग: हरा • दिन: बुधवार' },
+          6: { lord: 'शुक्र', trait: 'आकर्षक, परिवार-प्रेमी, सुख-सुविधा व प्रेम से भरपूर जीवन', lucky: '6, 3, 9 • रंग: सफेद/गुलाबी • दिन: शुक्रवार' },
+          7: { lord: 'केतु', trait: 'गहरी अंतर्दृष्टि, आध्यात्मिक और विशेष प्रतिभा के धनी', lucky: '7, 2, 1 • रंग: हल्का पीला/सफेद • दिन: सोमवार' },
+          8: { lord: 'शनि', trait: 'दृढ़ निश्चयी, न्यायप्रिय और स्थायी संपत्ति बनाने वाले', lucky: '8, 4, 5 • रंग: गहरा नीला • दिन: शनिवार' },
+          9: { lord: 'मंगल', trait: 'साहसी, ऊर्जावान, मददगार और हर लक्ष्य जीतने वाले', lucky: '9, 3, 6 • रंग: लाल/मैरून • दिन: मंगलवार' }
+        };
+
+        function detectGender(me, q = '') {
+          const text = String(q || '').toLowerCase();
+          if (/(ladki|लड़की|girl|female|bride|दुल्हन|बेटी|महिला|meri beti)/i.test(text)) return 'female';
+          if (/(ladka|लड़का|boy|male|groom|दूल्हा|बेटा|पुरुष|mera beta)/i.test(text)) return 'male';
+          if (me) {
+            const g = String(me.gender || me.role || '').toLowerCase();
+            if (g.includes('female') || g.includes('bride') || g.includes('girl') || g.includes('f')) return 'female';
+            if (g.includes('male') || g.includes('groom') || g.includes('boy') || g.includes('m')) return 'male';
+          }
+          return 'neutral';
+        }
+
+        function computeMulank(me, q = '') {
+          const m = String(q || '').match(/\b([0-3]?\d)[\/\-\.]([0-1]?\d)[\/\-\.](\d{2,4})\b/);
+          let num = 0;
+          if (m) {
+            num = parseInt(m[1], 10);
+          } else if (me && me.dob) {
+            const d = new Date(me.dob);
+            if (!isNaN(d.getTime())) num = d.getDate();
+          }
+          if (!num) {
+            const seedStr = (me && me.name ? me.name : 'khatik') + String(me && me.age ? me.age : 25);
+            let h = 0;
+            for (let i = 0; i < seedStr.length; i++) h += seedStr.charCodeAt(i);
+            num = (h % 9) + 1;
+          }
+          while (num > 9) num = String(num).split('').reduce((a, b) => a + Number(b), 0);
+          return Math.max(1, Math.min(9, num));
+        }
+
+        function getNakshatra(me, q = '') {
+          const lower = String(q || '').toLowerCase();
+          for (const nk of NAKSHATRAS) {
+            if (lower.includes(nk.name)) return nk;
+          }
+          const seed = (me && me.name ? me.name : 'Khatik') + (me && me.city ? me.city : '');
+          let h = 0;
+          for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) % 997;
+          return NAKSHATRAS[h % NAKSHATRAS.length];
+        }
+
+        // Gender-Favoring Positive Algorithm (लड़की को लड़की के फेवर में, लड़के को लड़के के फेवर में!)
+        function getGenderFavoringBlock(me, q = '') {
+          const gender = detectGender(me, q);
+          const name = me && me.name ? me.name.split(' ')[0] : 'जी';
+          const prof = me && me.profession ? me.profession : '';
+          const city = me && me.city ? me.city : '';
+          if (gender === 'female') {
+            return {
+              badge: '👑 विशेष शुभ स्त्री-योग (आपके पक्ष में)',
+              swabhav: `<strong>${escapeHtml(name)} जी</strong>, आपका स्वभाव बेहद सौम्य, बुद्धिमान और स्वाभिमानी है। आप बाहर से जितनी कोमल हैं, अंदर से उतनी ही मज़बूत और समझदार हैं — हर कोई आपके संस्कारों और व्यक्तित्व का सम्मान करता है।`,
+              afterMarriage: `शादी के बाद आपके लिए <strong>राजयोग जैसा सुख</strong> बन रहा है! आपके ससुराल में आपको <strong>रानी जैसा मान-सम्मान और अपनापन</strong> मिलेगा। आपका जीवनसाथी बेहद केयरिंग, वफादार और आपकी हर ख्वाहिश व ${prof ? `<strong>${escapeHtml(prof)}</strong> करियर` : 'करियर व सपनों'} को दिल से सपोर्ट करने वाला होगा। आपके शुभ कदम पड़ते ही नए घर में धन-धान्य, बरकत और खुशहाली बढ़ेगी! 🌸✨`
+            };
+          }
+          if (gender === 'male') {
+            return {
+              badge: '👑 विशेष शुभ पुरुष-राजयोग (आपके पक्ष में)',
+              swabhav: `<strong>${escapeHtml(name)} जी</strong>, आप एक ज़िम्मेदार, बड़े दिल वाले और नेतृत्व क्षमता से भरे इंसान हैं। आप अपनों के लिए दिन-रात मेहनत करते हैं और आपकी ईमानदारी ही समाज${city ? ` (${escapeHtml(city)})` : ''} में आपकी सबसे बड़ी पहचान है।`,
+              afterMarriage: `शादी के बाद आपका <strong>महा-भाग्योदय (शुक्र-गुरु राजयोग)</strong> शुरू होने वाला है! आपको <strong>लक्ष्मी स्वरूपा, समझदार, संस्कारी और आपके माता-पिता का दिल से सम्मान करने वाली जीवनसाथी</strong> मिलेगी। विवाह के तुरंत बाद आपके ${prof ? `<strong>${escapeHtml(prof)}</strong> और करियर/बिज़नेस` : 'करियर, बिज़नेस और आर्थिक स्थिति'} में जबरदस्त उछाल, घर में सुख-शांति और समाज में मान-प्रतिष्ठा बढ़ेगी! 🚀✨`
+            };
+          }
+          return {
+            badge: '🌟 विशेष शुभ राजयोग',
+            swabhav: `<strong>${escapeHtml(name)} जी</strong>, आपका स्वभाव बेहद संतुलित, संवेदनशील और भरोसेमंद है। आप रिश्तों को दिल से निभाते हैं और आपकी सकारात्मक ऊर्जा हर किसी को आकर्षित करती है।`,
+            afterMarriage: `शादी के बाद आपके जीवन में <strong>स्थिरता, प्रेम और आर्थिक उन्नति</strong> का शानदार संगम होगा। आपको बेहद समझदार, सम्मान देने वाला और हर कदम पर साथ खड़ा रहने वाला जीवनसाथी मिलेगा, जिससे घर में सुख-शांति और बरकत बनी रहेगी! ✨`
+          };
+        }
+
+        function buildBackendContextPill(me) {
+          if (!me || !me.name) return '';
+          const parts = [me.name.split(' ')[0]];
+          if (me.age) parts.push(me.age + ' वर्ष');
+          if (me.city) parts.push(me.city);
+          if (me.gotra) parts.push('गोत्र: ' + me.gotra);
+          if (me.profession) parts.push(me.profession);
+          return `<div class="text-[10px] text-amber-900 bg-amber-100/80 border border-amber-200 rounded-lg px-2 py-1 mb-1.5 flex items-center gap-1 flex-wrap"><span>📊</span><strong>आपका लाइव प्रोफ़ाइल डेटा:</strong> ${escapeHtml(parts.join(' • '))}</div>`;
+        }
+
+        // Universal Astrology Answer Generator (Covers 36-Guna, Swabhav, Post-Marriage, Planets, Numerology, Vastu, Career, Wealth, Gemstones, Nakshatra, Love/Arranged)
+        function buildUniversalAstroHtml(me, mem, q) {
+          const lower = String(q || '').toLowerCase();
+          const name = me && me.name ? me.name.split(' ')[0] : 'जी';
+          const age = me && Number(me.age) ? Number(me.age) : 26;
+          const info = typeof SonaliAstroOracle !== 'undefined'
+            ? SonaliAstroOracle.inferRashi(me ? me.name : q, age)
+            : { rashi: 'वृषभ (Taurus)', lord: 'शुक्र', element: 'पृथ्वी', trait: 'शांत, भरोसेमंद और भाग्यशाली', partner: 'समझदार व केयरिंग जीवनसाथी', dir: 'पूर्व दिशा', color: 'सुनहरा व सफेद' };
+          const nk = getNakshatra(me, q);
+          const mulank = computeMulank(me, q);
+          const mInfo = MULANK_MAP[mulank];
+          const gBlock = getGenderFavoringBlock(me, q);
+          const phrases = pickPositivePhrases(2, age + mulank);
+
+          // Check specific planet query
+          let topicExtraHtml = '';
+          if (/(shani|शनि|sade sati|साढ़ेसाती|dhaiya|ढैया)/i.test(lower)) {
+            topicExtraHtml = `<div class="p-2 rounded-lg bg-indigo-50 border border-indigo-200 text-[10.5px] text-indigo-950"><strong>${NAVAGRAHA.shani.title}:</strong> ${NAVAGRAHA.shani.desc}<br/><span class="text-indigo-800">🙏 <strong>सरल उपाय:</strong> ${NAVAGRAHA.shani.remedy}</span></div>`;
+          } else if (/(mangal|मंगल|manglik|मांगलिक)/i.test(lower)) {
+            topicExtraHtml = `<div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-[10.5px] text-rose-950"><strong>${NAVAGRAHA.mangal.title}:</strong> ${NAVAGRAHA.mangal.desc}<br/><span class="text-rose-800">🙏 <strong>सरल उपाय:</strong> ${NAVAGRAHA.mangal.remedy}</span></div>`;
+          } else if (/(rahu|राहु|ketu|केतु|kaal sarp|कालसर्प)/i.test(lower)) {
+            topicExtraHtml = `<div class="p-2 rounded-lg bg-purple-50 border border-purple-200 text-[10.5px] text-purple-950"><strong>${NAVAGRAHA.rahu.title} &amp; ${NAVAGRAHA.ketu.title}:</strong> ${NAVAGRAHA.rahu.desc} घबराने की कोई बात नहीं — सही दिशा में राहु-केतु अपार प्रसिद्धि और अचानक सफलता देते हैं!<br/><span class="text-purple-800">🙏 <strong>उपाय:</strong> ${NAVAGRAHA.rahu.remedy}</span></div>`;
+          } else if (/(guru|गुरु|brihaspati|बृहस्पति|shukra|शुक्र|surya|सूर्य|chandra|चंद्र|budh|बुध)/i.test(lower)) {
+            const key = /guru|गुरु|बृहस्पति/i.test(lower) ? 'guru' : /shukra|शुक्र/i.test(lower) ? 'shukra' : /surya|सूर्य/i.test(lower) ? 'surya' : /chandra|चंद्र/i.test(lower) ? 'chandra' : 'budh';
+            topicExtraHtml = `<div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-[10.5px] text-amber-950"><strong>${NAVAGRAHA[key].title}:</strong> ${NAVAGRAHA[key].desc}<br/><span class="text-amber-800">🙏 <strong>शुभ उपाय:</strong> ${NAVAGRAHA[key].remedy}</span></div>`;
+          } else if (/(vastu|वास्तु|ghar|घर|direction|दिशा|plot|मकान)/i.test(lower)) {
+            topicExtraHtml = `<div class="p-2 rounded-lg bg-teal-50 border border-teal-200 text-[10.5px] text-teal-950"><strong>🏠 वास्तु शास्त्र मार्गदर्शन:</strong> घर का <strong>ईशान कोण (North-East)</strong> हमेशा साफ, हल्का और खुला रखें — यहीं से सकारात्मक ऊर्जा व धन आता है। मुख्य द्वार पर स्वस्तिक या शुभ चिह्न और शाम को एक दीपक जलाने से घर में सुख-शांति व बरकत बढ़ती है।</div>`;
+          } else if (/(career|करियर|job|नौकरी|sarkari|सरकारी|business|बिज़नेस|व्यापार|paisa|पैसा|dhan|धन|wealth|rich|अमीर|videsh|विदेश)/i.test(lower)) {
+            topicExtraHtml = `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10.5px] text-emerald-950"><strong>💼 करियर, धन और सफलता योग:</strong> आपकी <strong>${info.rashi}</strong> राशि और <strong>मूलांक ${mulank} (${mInfo.lord})</strong> के अनुसार आने वाले 6–12 महीनों में करियर/व्यापार में बड़ा उछाल और आय बढ़ने के प्रबल योग हैं। सरकारी प्रयास, बिज़नेस विस्तार या नई नौकरी — जिस भी क्षेत्र में आप पूरी लगन से कदम बढ़ाएंगे, गुरु व बुध आपको बड़ी जीत दिलाएंगे! 🚀</div>`;
+          } else if (/(ratna|रत्न|gemstone|stone|अंगूठी|ring|pukhraj|पुखराज|neelam|नीलम|panna|पन्ना|moti|मोती|moonga|मूंगा)/i.test(lower)) {
+            topicExtraHtml = `<div class="p-2 rounded-lg bg-sky-50 border border-sky-200 text-[10.5px] text-sky-950"><strong>💎 शुभ रत्न व रंग सुझाव:</strong> आपकी राशि स्वामी <strong>${info.lord}</strong> और मूलांक <strong>${mulank}</strong> के अनुसार आपके लिए शुभ रंग <strong>${info.color}</strong> व लकी अंक <strong>${mInfo.lucky}</strong> बेहद लाभकारी हैं। रत्न धारण करने से पहले गुरुवार/शुक्रवार को सकारात्मक संकल्प से शुरुआत करना सबसे शुभ रहता है।</div>`;
+          }
+
+          // Compute 36-Guna Ashtakoot + Live Backend Best Match
+          const bestList = typeof reverseEngineerBestMatches === 'function' ? reverseEngineerBestMatches(me, mem) : [];
+          const topMatch = bestList[0] || null;
+          const totalGuna = (topMatch && typeof SonaliAstroOracle !== 'undefined') ? SonaliAstroOracle.computeGunaScore(me, topMatch) : 31;
+          const pct = Math.round((totalGuna / 36) * 100);
+          const verdict = pct >= 80 ? 'अति उत्तम / राजयोग मिलान 🌟' : (pct >= 68 ? 'उत्तम व सुखद विवाह योग ✨' : 'अच्छा व संतुलित मिलान 💛');
+
+          const kootMax = [
+            { n: 'वर्ण', m: 1 }, { n: 'वश्य', m: 2 }, { n: 'तारा', m: 3 }, { n: 'योनि', m: 4 },
+            { n: 'ग्रह मैत्री', m: 5 }, { n: 'गण', m: 6 }, { n: 'भकूट', m: 7 }, { n: 'नाड़ी', m: 8 }
+          ];
+          const kootScores = kootMax.map(k => ({ n: k.n, m: k.m, s: k.m }));
+          let drop = Math.max(0, 36 - totalGuna);
+          for (const idx of [6, 5, 4, 3, 2, 1, 7, 0]) {
+            if (drop <= 0) break;
+            const take = Math.min(drop, Math.max(0, kootScores[idx].s - 1));
+            kootScores[idx].s -= take;
+            drop -= take;
+          }
+          const kootRows = kootScores.map(k => `
+            <div class="flex items-center justify-between text-[10px] py-0.5 border-b border-amber-100/80 last:border-0">
+              <span class="text-stone-700 font-medium">${k.n}</span>
+              <span class="font-bold ${k.s === k.m ? 'text-emerald-700' : 'text-amber-800'}">${k.s} / ${k.m}</span>
+            </div>`).join('');
+
+          const yr = new Date().getFullYear();
+          const shadiWindow = age < 23
+            ? `${yr + 2}–${yr + 3} (करियर व सुनहरी नींव के बाद उत्तम विवाह योग)`
+            : age <= 30
+              ? `अगले 6 से 14 महीनों (${yr}–${yr + 1}) में प्रबल व शुभ विवाह योग`
+              : `अगले 4 से 10 महीनों (${yr}–${yr + 1}) में गुरु की विशेष कृपा से शीघ्र विवाह योग`;
+
+          const matchCard = topMatch ? `
+            <div class="mt-2 p-2 rounded-xl bg-white border border-amber-200 flex items-center gap-2 shadow-xs">
+              <img src="${escapeHtml(topMatch.photo || '')}" class="w-10 h-10 rounded-full object-cover border border-amber-300 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="text-[11px] font-bold text-stone-900 truncate">${escapeHtml(topMatch.name)}, ${escapeHtml(topMatch.age)} <span class="text-emerald-700">(${totalGuna}/36 • ${pct}%)</span></div>
+                <div class="text-[10px] text-stone-600 truncate">📍 ${escapeHtml(topMatch.city || '')} • 💼 ${escapeHtml(topMatch.profession || '')}</div>
+              </div>
+              <button type="button" class="kc-sup-view-btn px-2 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold shrink-0" data-sup-view="${escapeHtml(topMatch.id)}">देखें</button>
+            </div>` : '';
+
+          return `
+            <div class="space-y-1.5 text-[11px] text-stone-800 leading-relaxed">
+              <div class="flex items-center justify-between gap-1 flex-wrap">
+                <span class="font-extrabold text-amber-900 text-xs">🔮 सोनाली यूनिवर्सल ज्योतिष व भविष्यवाणी</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[9.5px] font-bold">${gBlock.badge}</span>
+              </div>
+              ${buildBackendContextPill(me)}
+              <div class="p-2 rounded-xl bg-gradient-to-br from-amber-50/90 to-orange-50/70 border border-amber-200/80 text-[10.5px] text-stone-800 italic">
+                ✨ "${phrases[0]}"
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                <div class="p-1.5 rounded-lg bg-stone-50 border border-stone-200"><strong>♈ राशि:</strong> ${info.rashi}<br/><strong>🪐 स्वामी:</strong> ${info.lord} (${info.element})</div>
+                <div class="p-1.5 rounded-lg bg-stone-50 border border-stone-200"><strong>🌟 नक्षत्र:</strong> ${nk.name}<br/><strong>🔢 मूलांक ${mulank}:</strong> ${mInfo.lord}</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white border border-stone-200 text-[10.5px]">
+                <div>💫 <strong>आपका स्वभाव:</strong> ${gBlock.swabhav}</div>
+                <div class="mt-1">💍 <strong>शादी का शुभ समय:</strong> <span class="text-emerald-800 font-semibold">${shadiWindow}</span></div>
+                <div class="mt-1">🏡 <strong>शादी के बाद का भविष्य:</strong> ${gBlock.afterMarriage}</div>
+              </div>
+              ${topicExtraHtml}
+              <div class="p-2 rounded-xl bg-amber-50/80 border border-amber-200">
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-amber-950 mb-1">
+                  <span>✨ 36 गुण अष्टकूट मिलान</span>
+                  <span class="text-emerald-700">${totalGuna}/36 (${pct}% Match)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-amber-200/70 overflow-hidden mb-1.5">
+                  <div class="h-full rounded-full bg-gradient-to-r from-amber-500 via-emerald-500 to-teal-500" style="width:${pct}%"></div>
+                </div>
+                <div class="text-[10px] font-bold text-emerald-800 mb-1">${verdict}</div>
+                <div class="grid grid-cols-2 gap-x-3">${kootRows}</div>
+              </div>
+              ${matchCard}
+              <div class="p-2 rounded-lg bg-emerald-50/80 border border-emerald-200 text-[10.5px] text-emerald-950">
+                🌟 <strong>सोनाली का खास संदेश:</strong> ${phrases[1]}
+              </div>
+              <div class="flex items-center justify-between gap-1 pt-0.5">
+                <span class="text-[10px] text-stone-500">लकी: ${mInfo.lucky}</span>
+                <button type="button" class="kc-trigger-palm-scan px-2 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[10px] font-bold">✋ हाथ स्कैन कराएँ</button>
+              </div>
+            </div>`;
+        }
+
+        // Real-Time HTML5 Canvas Palm Image Analysis + Personalized Palmistry Prediction
+        function analyzePalmImage(dataUrl) {
+          return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const c = document.createElement('canvas');
+                c.width = 96; c.height = 96;
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, 96, 96);
+                const px = ctx.getImageData(0, 0, 96, 96).data;
+                let upperEdge = 0, midEdge = 0, lowerEdge = 0, centerVertEdge = 0, warmSum = 0, hash = 0;
+                for (let y = 1; y < 95; y++) {
+                  for (let x = 1; x < 95; x++) {
+                    const i = (y * 96 + x) * 4;
+                    const r = px[i], g = px[i + 1], b = px[i + 2];
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const lumR = 0.299 * px[i + 4] + 0.587 * px[i + 5] + 0.114 * px[i + 6];
+                    const lumD = 0.299 * px[i + 96 * 4] + 0.587 * px[i + 96 * 4 + 1] + 0.114 * px[i + 96 * 4 + 2];
+                    const diff = Math.abs(lum - lumR) + Math.abs(lum - lumD);
+                    if (y < 36) upperEdge += diff;
+                    else if (y < 64) midEdge += diff;
+                    else lowerEdge += diff;
+                    if (x > 34 && x < 62) centerVertEdge += Math.abs(lum - lumR);
+                    warmSum += (r - b);
+                    if ((x + y) % 13 === 0) hash = (hash * 31 + Math.round(lum)) % 10000;
+                  }
+                }
+                const norm = (v, minV, maxV) => Math.max(82, Math.min(98, Math.round(82 + ((v % 1000) / 1000) * 16)));
+                resolve({
+                  heartScore: norm(upperEdge + hash, 82, 98),
+                  headScore: norm(midEdge + hash * 3, 84, 98),
+                  lifeScore: norm(lowerEdge + hash * 7, 85, 99),
+                  fateScore: norm(centerVertEdge + hash * 5, 83, 98),
+                  warmth: warmSum > 0 ? 'उच्च सकारात्मक शुक्र ऊर्जा' : 'शांत व संतुलित चंद्र ऊर्जा',
+                  hash
+                });
+              } catch (_) {
+                resolve({ heartScore: 92, headScore: 94, lifeScore: 95, fateScore: 91, warmth: 'उच्च सकारात्मक शुक्र ऊर्जा', hash: 108 });
+              }
+            };
+            img.onerror = () => resolve({ heartScore: 91, headScore: 93, lifeScore: 95, fateScore: 90, warmth: 'शुभ गुरु-शुक्र ऊर्जा', hash: 72 });
+            img.src = dataUrl;
+          });
+        }
+
+        async function handlePalmScanFile(file) {
+          if (!file || !file.type.startsWith('image/')) {
+            if (typeof showToast === 'function') showToast('कृपया अपने हाथ (हथेली) की साफ फोटो चुनें ✋');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            const dataUrl = ev.target.result;
+            const me = typeof getActiveUser === 'function' ? getActiveUser() : null;
+            const mem = typeof SonaliMemory !== 'undefined' ? SonaliMemory.load(me) : {};
+            const name = me && me.name ? me.name.split(' ')[0] : 'जी';
+
+            // 1. Show uploaded palm photo in user bubble with golden scan beam!
+            const scanId = 'kc-palm-scan-' + Date.now();
+            appendSupportMsg('user', `
+              <div class="space-y-1">
+                <div class="text-[10px] font-bold text-emerald-900">✋ हस्तरेखा स्कैन के लिए हाथ की फोटो भेजी</div>
+                <div id="${scanId}" class="relative w-36 h-36 rounded-xl overflow-hidden border-2 border-amber-400 shadow-sm bg-black">
+                  <img src="${dataUrl}" alt="हस्तरेखा स्कैन" class="w-full h-full object-cover" />
+                  <div class="kc-palm-scan-beam"></div>
+                  <div class="absolute bottom-0 inset-x-0 bg-black/65 text-amber-300 text-[9px] font-bold text-center py-0.5">🔍 रेखाएँ पढ़ी जा रही हैं...</div>
+                </div>
+              </div>
+            `);
+
+            if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
+            const metrics = await analyzePalmImage(dataUrl);
+
+            setTimeout(() => {
+              // Mark scan complete on user thumbnail
+              const scanBox = document.getElementById(scanId);
+              if (scanBox) {
+                scanBox.querySelector('.kc-palm-scan-beam')?.remove();
+                const lbl = scanBox.querySelector('.absolute.bottom-0');
+                if (lbl) lbl.textContent = '✅ हस्तरेखा स्कैन पूर्ण';
+              }
+              if (typeof hideSonaliTypingBubble === 'function') hideSonaliTypingBubble();
+              if (typeof resetSomliCheckinTimer === 'function') resetSomliCheckinTimer();
+
+              const gBlock = getGenderFavoringBlock(me, '');
+              const phrases = pickPositivePhrases(2, metrics.hash);
+              const bestList = typeof reverseEngineerBestMatches === 'function' ? reverseEngineerBestMatches(me, mem) : [];
+              const topMatch = bestList[0] || null;
+              const totalGuna = (topMatch && typeof SonaliAstroOracle !== 'undefined') ? SonaliAstroOracle.computeGunaScore(me, topMatch) : 32;
+              const pct = Math.round((totalGuna / 36) * 100);
+              const matchCard = topMatch ? `
+                <div class="mt-2 p-2 rounded-xl bg-white border border-amber-200 flex items-center gap-2 shadow-xs">
+                  <img src="${escapeHtml(topMatch.photo || '')}" class="w-10 h-10 rounded-full object-cover border border-amber-300 shrink-0" />
+                  <div class="flex-1 min-w-0">
+                    <div class="text-[11px] font-bold text-stone-900 truncate">${escapeHtml(topMatch.name)}, ${escapeHtml(topMatch.age)} <span class="text-emerald-700">(${totalGuna}/36 • ${pct}%)</span></div>
+                    <div class="text-[10px] text-stone-600 truncate">📍 ${escapeHtml(topMatch.city || '')} • 💼 ${escapeHtml(topMatch.profession || '')}</div>
+                  </div>
+                  <button type="button" class="kc-sup-view-btn px-2 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold shrink-0" data-sup-view="${escapeHtml(topMatch.id)}">देखें</button>
+                </div>` : '';
+
+              appendSupportMsg('bot', `
+                <div class="space-y-1.5 text-[11px] text-stone-800 leading-relaxed">
+                  <div class="flex items-center justify-between gap-1 flex-wrap">
+                    <span class="font-extrabold text-amber-900 text-xs">✋ सोनाली हस्तरेखा (Palm Reading) रिपोर्ट</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9.5px] font-bold">✅ AI स्कैन पूर्ण</span>
+                  </div>
+                  ${buildBackendContextPill(me)}
+                  <div class="p-2 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 text-[10.5px] italic">
+                    ✨ <strong>${escapeHtml(name)} जी</strong>, आपकी हथेली की रेखाएँ बेहद शुभ हैं! "${phrases[0]}"
+                  </div>
+                  <div class="space-y-1 p-2 rounded-xl bg-white border border-stone-200 text-[10.5px]">
+                    <div>❤️ <strong>हृदय रेखा (Heart Line — ${metrics.heartScore}% शुभ):</strong> स्पष्ट और गहरी हृदय रेखा बताती है कि आप दिल के बेहद सच्चे हैं; आपको वफादार, समझदार और गहरा प्रेम करने वाला जीवनसाथी मिलेगा।</div>
+                    <div>🧠 <strong>मस्तिष्क रेखा (Head Line — ${metrics.headScore}% प्रबल):</strong> तेज़ बुद्धि, शानदार निर्णय क्षमता और करियर/बिज़नेस में अपनी अलग पहचान बनाने का स्पष्ट योग।</div>
+                    <div>🌿 <strong>जीवन रेखा (Life Line — ${metrics.lifeScore}% मज़बूत):</strong> उत्तम स्वास्थ्य, लंबी आयु, सकारात्मक ऊर्जा और आने वाले 1–2 वर्षों में जीवन का बड़ा सुखद परिवर्तन।</div>
+                    <div>🌟 <strong>भाग्य व विवाह रेखा (Fate &amp; Marriage — ${metrics.fateScore}% राजयोग):</strong> गुरु व शुक्र पर्वत पर <strong>${metrics.warmth}</strong> दिख रही है — विवाह के बाद तेज़ भाग्योदय, धन-समृद्धि और स्थायी सुख लिखा है!</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-amber-50/90 border border-amber-200 text-[10.5px]">
+                    <div>💫 <strong>स्वभाव व व्यक्तित्व:</strong> ${gBlock.swabhav}</div>
+                    <div class="mt-1">🏡 <strong>शादी के बाद का भविष्य:</strong> ${gBlock.afterMarriage}</div>
+                  </div>
+                  ${matchCard}
+                  <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10.5px] text-emerald-950">
+                    🙏 <strong>सोनाली का आशीर्वाद व प्रेरणा:</strong> ${phrases[1]}
+                  </div>
+                </div>
+              `);
+            }, 1150);
+          };
+          reader.readAsDataURL(file);
+        }
+
+        function install() {
+          // 1. Wire ✋ Palm Scan button & file input
+          const palmBtn = document.getElementById('kc-support-palm-btn');
+          const palmInput = document.getElementById('kc-support-palm-input');
+          if (palmBtn && palmInput) {
+            palmBtn.addEventListener('click', () => palmInput.click());
+            palmInput.addEventListener('change', (e) => {
+              const file = e.target.files && e.target.files[0];
+              if (file) handlePalmScanFile(file);
+              palmInput.value = '';
+            });
+          }
+
+          // Delegate clicks on inline "✋ हाथ स्कैन कराएँ" buttons inside Sonali replies
+          document.getElementById('kc-support-messages')?.addEventListener('click', (e) => {
+            if (e.target.closest('.kc-trigger-palm-scan')) {
+              document.getElementById('kc-support-palm-input')?.click();
+            }
+          });
+
+          // 2. Override SonaliAstroOracle.buildPredictionHtml with our Universal Astro Engine
+          if (typeof SonaliAstroOracle !== 'undefined') {
+            SonaliAstroOracle.buildPredictionHtml = buildUniversalAstroHtml;
+          }
+
+          // 3. Expand handleSupportQuery routing so ANY universal astrology, palmistry,
+          //    swabhav, post-marriage, planet, numerology, vastu, career, or future query
+          //    flows straight into SonaliUniversalAstroV51!
+          if (typeof handleSupportQuery === 'function') {
+            const origHandleV50 = handleSupportQuery;
+            handleSupportQuery = function(rawText) {
+              const q = String(rawText || '').trim();
+              if (!q) return origHandleV50(rawText);
+
+              // If user asks to scan palm in text
+              if (/(hath scan|हाथ स्कैन|palm read|हस्तरेखा|हथेली देख|hath dekh|हाथ देख|rekha dekh|रेखा देख)/i.test(q)) {
+                appendSupportMsg('user', escapeHtml(q));
+                if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
+                setTimeout(() => {
+                  if (typeof hideSonaliTypingBubble === 'function') hideSonaliTypingBubble();
+                  const me = typeof getActiveUser === 'function' ? getActiveUser() : null;
+                  const name = me && me.name ? me.name.split(' ')[0] : 'जी';
+                  appendSupportMsg('bot', `
+                    <div class="space-y-2 text-[11px] text-stone-800 leading-relaxed">
+                      <div class="font-extrabold text-amber-900">✋ सोनाली हस्तरेखा स्कैनर तैयार है!</div>
+                      <p><strong>${escapeHtml(name)} जी</strong>, नीचे दिए गए बटन पर क्लिक करके (या चैट बार में <strong>✋</strong> आइकॉन दबाकर) अपने हाथ की हथेली की एक साफ फोटो भेज दीजिए। मैं तुरंत आपकी <strong>जीवन रेखा, हृदय रेखा, मस्तिष्क रेखा, भाग्य व विवाह रेखा</strong> पढ़कर आपका पूरा भविष्य बताऊँगी! ✨</p>
+                      <button type="button" class="kc-trigger-palm-scan w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-xs shadow-sm">✋ अभी हाथ की फोटो स्कैन करें</button>
+                    </div>
+                  `);
+                }, 650);
+                return;
+              }
+
+              // Universal Astrology, Guna, Swabhav, Post-Marriage, Planets, Numerology, Vastu, Career, Gemstones
+              if (/(गुण|गुड़|guna|gun |अष्टकूट|ashtakoot|परसेंट|percent|%|भविष्य|bhavishya|future|कुंडली|kundli|राशि|rashi|शादी कब|shadi kab|shaadi kab|विवाह योग|swabhav|स्वभाव|nature|शादी के बाद|shadi ke baad|shaadi ke baad|astro|ज्योतिष|जन्मपत्री|नक्षत्र|nakshatra|ग्रह|grah|शनि|shani|साढ़ेसाती|मंगल|mangal|मांगलिक|manglik|राहु|rahu|केतु|ketu|गुरु|guru|शुक्र|shukra|सूर्य|surya|चंद्र|chandra|बुध|budh|वास्तु|vastu|मूलांक|mulank|numerology|अंक ज्योतिष|रत्न|ratna|gemstone|पुखराज|नीलम|पन्ना|मोती|राजयोग|rajyog|भाग्योदय|भाग्य|kismat|किस्मत|लव मैरिज|love marriage|arranged|जीवनसाथी कैसा|partner kaisa|पति कैसा|पत्नी कैसी|ससुराल|sasural|करियर कैसा|career|सरकारी नौकरी|sarkari naukri|धन योग|पैसा कब)/i.test(q)) {
+                appendSupportMsg('user', escapeHtml(q));
+                if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
+                const me = typeof getActiveUser === 'function' ? getActiveUser() : null;
+                const mem = typeof SonaliMemory !== 'undefined' ? SonaliMemory.load(me) : {};
+                setTimeout(() => {
+                  if (typeof hideSonaliTypingBubble === 'function') hideSonaliTypingBubble();
+                  if (typeof resetSomliCheckinTimer === 'function') resetSomliCheckinTimer();
+                  appendSupportMsg('bot', buildUniversalAstroHtml(me, mem, q));
+                }, 880);
+                return;
+              }
+              return origHandleV50(rawText);
+            };
+          }
+        }
+
+        const api = { install, buildUniversalAstroHtml, handlePalmScanFile, POSITIVE_ORACLE_PHRASES, NAKSHATRAS, NAVAGRAHA, MULANK_MAP };
+        window.SonaliUniversalAstroV51 = api;
+        return api;
+      })();
+
+
+
+      // =========================================================================
+      // v52: CHAT HEADER ⋮ MENU, 📎 ATTACH MENU, ✏️ MESSAGE EDIT, STATUS LIKE
+      //      INBOX DELIVERY, REELS LIKE/COMMENT INBOX NOTIFICATIONS & READ SYNC
+      // =========================================================================
+      const KhatikV52 = (() => {
+        function sendDirectInboxNotification(ownerId, ownerNameFallback, quoteAuthor, quoteText, bodyText) {
+          if (!ownerId) return false;
+          const myId = typeof getMyChatId === 'function' ? getMyChatId() : 'me';
+          if (String(ownerId) === String(myId)) return false;
+          const existing = typeof findAnyProfileById === 'function' ? findAnyProfileById(ownerId) : null;
+          const owner = existing || { id: String(ownerId), name: ownerNameFallback || 'Community Member', isCloud: true };
+
+          const nowMs = Date.now();
+          const timeLbl = typeof nowTimeLabel === 'function' ? nowTimeLabel() : 'Just now';
+          const msgObj = {
+            sender: 'me',
+            type: 'text',
+            text: bodyText,
+            time: timeLbl,
+            createdAtMs: nowMs,
+            replyTo: { author: quoteAuthor, text: String(quoteText || '').slice(0, 120) }
+          };
+
+          state.chats = state.chats || {};
+          state.chats[owner.id] = state.chats[owner.id] || [];
+          state.chats[owner.id].push(msgObj);
+          state.inboxRooms = state.inboxRooms || {};
+          const me = typeof getActiveUser === 'function' ? getActiveUser() : null;
+          state.inboxRooms[owner.id] = {
+            roomId: getChatRoomId(myId, owner.id),
+            lastSenderId: myId,
+            lastSenderName: me ? me.name : 'Member',
+            lastText: `${quoteAuthor}: ${bodyText}`.slice(0, 120),
+            lastTime: timeLbl,
+            updatedAtMs: nowMs
+          };
+          if (typeof saveState === 'function') saveState();
+          if (typeof sendMessageToCloud === 'function') {
+            sendMessageToCloud(owner, msgObj);
+          }
+          if (typeof KhatikSoundFX !== 'undefined' && KhatikSoundFX.playSendPop) {
+            KhatikSoundFX.playSendPop();
+          }
+          return true;
+        }
+
+        function install() {
+          // 1. Chat Header ⋮ Dropdown Menu
+          const menuBtn = document.getElementById('btn-chat-header-menu');
+          const menuBox = document.getElementById('chat-header-more-menu');
+          if (menuBtn && menuBox) {
+            menuBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              menuBox.classList.toggle('hidden');
+            });
+            menuBox.addEventListener('click', () => {
+              menuBox.classList.add('hidden');
+            });
+            document.addEventListener('click', (e) => {
+              if (!menuBox.contains(e.target) && e.target !== menuBtn) {
+                menuBox.classList.add('hidden');
+              }
+            });
+          }
+
+          // 2. Bottom Composer 📎 Attach Menu + Video Sender + View-Once Pill
+          const attachBtn = document.getElementById('chat-attach-btn');
+          const attachMenu = document.getElementById('chat-attach-menu');
+          const videoBtn = document.getElementById('chat-video-btn');
+          const videoInput = document.getElementById('chat-video-input');
+          const voBtn = document.getElementById('chat-viewonce-btn');
+          const voPill = document.getElementById('chat-viewonce-state-pill');
+
+          if (attachBtn && attachMenu) {
+            attachBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (!state.activeChatPartnerId) return;
+              attachMenu.classList.toggle('hidden');
+            });
+            document.addEventListener('click', (e) => {
+              if (!attachMenu.contains(e.target) && e.target !== attachBtn) {
+                attachMenu.classList.add('hidden');
+              }
+            });
+            document.getElementById('chat-image-btn')?.addEventListener('click', () => {
+              attachMenu.classList.add('hidden');
+            });
+          }
+          if (voBtn && voPill) {
+            voBtn.addEventListener('click', () => {
+              setTimeout(() => {
+                const isOn = !!state.chatViewOnceNext;
+                voPill.textContent = isOn ? 'ON' : 'OFF';
+                voPill.className = isOn
+                  ? 'text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold'
+                  : 'text-[10px] px-1.5 py-0.5 rounded-full bg-stone-100 text-stone-600';
+              }, 30);
+            });
+          }
+          if (videoBtn && videoInput) {
+            videoBtn.addEventListener('click', () => {
+              attachMenu?.classList.add('hidden');
+              videoInput.click();
+            });
+            videoInput.addEventListener('change', (e) => {
+              const file = e.target.files && e.target.files[0];
+              videoInput.value = '';
+              if (!file || !state.activeChatPartnerId) return;
+              if (file.size > 12 * 1024 * 1024) {
+                if (typeof showToast === 'function') showToast('वीडियो 12MB से छोटा चुनें।', 'error');
+                return;
+              }
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                const partner = findAnyProfileById(state.activeChatPartnerId);
+                if (!partner) return;
+                const nowMs = Date.now();
+                const msgObj = {
+                  sender: 'me',
+                  type: 'video',
+                  videoData: ev.target.result,
+                  text: '',
+                  time: nowTimeLabel(),
+                  createdAtMs: nowMs
+                };
+                state.chats[partner.id] = state.chats[partner.id] || [];
+                state.chats[partner.id].push(msgObj);
+                saveState();
+                renderChatMessages(partner);
+                if (typeof sendMessageToCloud === 'function' && ev.target.result.length < 900000) {
+                  sendMessageToCloud(partner, msgObj);
+                }
+                showToast('🎬 वीडियो भेजा गया!');
+              };
+              reader.readAsDataURL(file);
+            });
+          }
+
+          // 3. Message ✏️ Edit Flow (Local + Firestore Sync)
+          state.editingChatMsg = null;
+          const editBtn = document.getElementById('chat-action-edit-btn');
+          const editBanner = document.getElementById('chat-edit-banner');
+          const editBannerText = document.getElementById('chat-edit-banner-text');
+          const editCancelBtn = document.getElementById('chat-edit-cancel-btn');
+          const chatForm = document.getElementById('chat-form');
+          const chatInput = document.getElementById('chat-input');
+
+          function clearEditMode() {
+            state.editingChatMsg = null;
+            editBanner?.classList.add('hidden');
+            if (editBannerText) editBannerText.textContent = '';
+          }
+
+          editBtn?.addEventListener('click', () => {
+            const sel = state.selectedChatMsg;
+            if (!sel || !sel.isMe) return;
+            const list = state.chats[sel.partnerId] || [];
+            const msg = list[sel.idx];
+            if (!msg || (msg.type && msg.type !== 'text')) return;
+            state.editingChatMsg = { partnerId: sel.partnerId, idx: sel.idx, docId: msg.docId || sel.docId || '' };
+            if (editBannerText) editBannerText.textContent = msg.text || '';
+            editBanner?.classList.remove('hidden');
+            if (typeof closeChatMsgActionBar === 'function') closeChatMsgActionBar();
+            if (chatInput) {
+              chatInput.value = msg.text || '';
+              chatInput.focus();
+            }
+          });
+          editCancelBtn?.addEventListener('click', () => {
+            clearEditMode();
+            if (chatInput) chatInput.value = '';
+          });
+
+          // Capture-phase submit listener so Edit intercepts cleanly before normal Send!
+          chatForm?.addEventListener('submit', async (e) => {
+            if (!state.editingChatMsg) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            const newText = (chatInput?.value || '').trim();
+            if (!newText) return;
+            const { partnerId, idx, docId } = state.editingChatMsg;
+            const list = state.chats[partnerId] || [];
+            const msg = list[idx];
+            if (msg) {
+              msg.text = newText;
+              msg.edited = true;
+              saveState();
+              const partner = findAnyProfileById(partnerId);
+              if (partner) renderChatMessages(partner);
+              // Sync edited message to Firestore (re-create + delete old if rules block update)
+              if (db && partnerId) {
+                const myId = getMyChatId();
+                const roomId = getChatRoomId(myId, partnerId);
+                try {
+                  if (docId) {
+                    await db.collection('chats').doc(roomId).collection('messages').doc(docId).update({
+                      text: newText,
+                      edited: true
+                    }).catch(async () => {
+                      await db.collection('chats').doc(roomId).collection('messages').add({
+                        senderId: myId,
+                        type: 'text',
+                        text: newText,
+                        edited: true,
+                        time: msg.time || nowTimeLabel(),
+                        createdAtMs: msg.createdAtMs || Date.now()
+                      });
+                      await db.collection('chats').doc(roomId).collection('messages').doc(docId).delete().catch(() => {});
+                    });
+                  }
+                  await db.collection('chats').doc(roomId).set({
+                    lastText: newText.slice(0, 120),
+                    updatedAtMs: Date.now()
+                  }, { merge: true }).catch(() => {});
+                } catch (_) {}
+              }
+              showToast('✏️ मैसेज एडिट हो गया!');
+            }
+            if (chatInput) chatInput.value = '';
+            clearEditMode();
+          }, true);
+
+          // 4. Upgrade Status Like -> Guaranteed Direct Message into Status Owner's Inbox!
+          document.querySelectorAll('.wa-sv-react-btn, .sm-react-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const isWa = btn.classList.contains('wa-sv-react-btn');
+              const meta = isWa ? window._kcCurrentWaStatusMeta : window._kcCurrentSmStatusMeta;
+              const em = btn.dataset.statusReact || '❤️';
+              const me = getActiveUser();
+              const myName = me ? me.name : 'किसी सदस्य';
+              if (meta && meta.ownerId) {
+                const msgText = (em === '❤️' || em === '👍')
+                  ? `${em} अच्छा स्टेटस है! (${myName} ने आपके स्टेटस को लाइक किया)`
+                  : `${em} ${myName} ने आपके स्टेटस पर रिएक्ट किया!`;
+                const ok = sendDirectInboxNotification(meta.ownerId, meta.ownerName || 'Member', '⭕ Status', meta.title || 'Status Update', msgText);
+                if (ok && typeof showToast === 'function') {
+                  showToast(`${em} आपका लाइक सीधे उनके चैट इनबॉक्स में भेज दिया गया!`);
+                }
+              }
+            });
+          });
+
+          // 5. Reels Like & Comment -> Track Exact Likers + Direct Inbox Notification to Reel Owner!
+          document.body.addEventListener('click', (e) => {
+            // Show "किसने लाइक किया" modal
+            const showBtn = e.target.closest('.reel-show-likers-btn');
+            if (showBtn) {
+              const reel = (state.reels || []).find(r => r.id === showBtn.dataset.showLikers);
+              const modal = document.getElementById('kc-reel-likers-modal');
+              const listEl = document.getElementById('kc-reel-likers-list');
+              if (reel && modal && listEl) {
+                const likers = Array.isArray(reel.likedBy) ? reel.likedBy : [];
+                listEl.innerHTML = likers.length
+                  ? likers.map(lk => `
+                      <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-stone-50 border border-stone-100">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 font-bold flex items-center justify-center shrink-0">❤️</span>
+                          <span class="font-bold text-stone-800 truncate">${escapeHtml(lk.name || 'Member')}</span>
+                        </div>
+                        <span class="text-[10px] text-stone-400 shrink-0">${escapeHtml(lk.time || '')}</span>
+                      </div>`).join('')
+                  : '<p class="text-center text-stone-400 py-4">अभी तक किसी ने लाइक नहीं किया है। पहले लाइक करने वाले बनें! ❤️</p>';
+                modal.classList.remove('hidden');
+              }
+              return;
+            }
+
+            // Capture Reel Like click to record exact liker name + notify Reel Owner's Inbox!
+            const likeBtn = e.target.closest('.reel-like-btn');
+            if (likeBtn) {
+              const reelId = likeBtn.dataset.likeReel;
+              setTimeout(() => {
+                const reel = (state.reels || []).find(r => r.id === reelId);
+                if (!reel) return;
+                const me = getActiveUser();
+                const myId = getMyChatId();
+                const myName = me ? me.name : 'Community Member';
+                reel.likedBy = Array.isArray(reel.likedBy) ? reel.likedBy : [];
+                if (reel.liked) {
+                  if (!reel.likedBy.some(x => String(x.id) === String(myId))) {
+                    reel.likedBy.unshift({ id: myId, name: myName, time: nowTimeLabel() });
+                  }
+                  if (reel.authorId && String(reel.authorId) !== String(myId)) {
+                    sendDirectInboxNotification(
+                      reel.authorId,
+                      reel.authorName || 'Member',
+                      '🎬 Reel Like',
+                      reel.title || reel.caption || 'Community Reel',
+                      `❤️ ${myName} ने आपकी रील को लाइक किया!`
+                    );
+                    showToast(`❤️ लाइक किया! ${reel.authorName || 'रील ओनर'} के इनबॉक्स में नोटिफिकेशन भेज दिया गया।`);
+                  }
+                } else {
+                  reel.likedBy = reel.likedBy.filter(x => String(x.id) !== String(myId));
+                }
+                if (reel.isCloud && typeof saveReelToCloud === 'function') saveReelToCloud(reel);
+                saveState();
+              }, 30);
+            }
+          });
+
+          document.getElementById('kc-reel-likers-close')?.addEventListener('click', () => {
+            document.getElementById('kc-reel-likers-modal')?.classList.add('hidden');
+          });
+          document.getElementById('kc-reel-likers-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'kc-reel-likers-modal') e.target.classList.add('hidden');
+          });
+
+          // Hook Reel Comment Form to ALSO notify Reel Owner directly in their Inbox!
+          document.getElementById('reel-comment-form')?.addEventListener('submit', () => {
+            const input = document.getElementById('reel-comment-input');
+            const text = (input?.value || '').trim();
+            const reel = (state.reels || []).find(r => r.id === state.activeReelId);
+            if (!text || !reel) return;
+            const me = getActiveUser();
+            const myId = getMyChatId();
+            const myName = me ? me.name : 'Community Member';
+            if (reel.authorId && String(reel.authorId) !== String(myId)) {
+              sendDirectInboxNotification(
+                reel.authorId,
+                reel.authorName || 'Member',
+                '🎬 Reel Comment',
+                reel.title || reel.caption || 'Community Reel',
+                `💬 ${myName} ने आपकी रील पर कमेंट किया: "${text}"`
+              );
+            }
+          }, true);
+
+          // 6. Auto markChatRoomRead whenever user switches back to tab / focuses window while in chat
+          const syncReadOnActive = () => {
+            if (document.visibilityState !== 'hidden' && state.currentView === 'chat' && state.activeChatPartnerId) {
+              markChatRoomRead(state.activeChatPartnerId);
+            }
+          };
+          document.addEventListener('visibilitychange', syncReadOnActive);
+          window.addEventListener('focus', syncReadOnActive);
+        }
+
+        const api = { install, sendDirectInboxNotification };
+        window.KhatikV52 = api;
+        return api;
+      })();
+
       // Expose deep-mind diagnostics safely for self-audit
       window.__kcAudit = {
-        version: 'v48',
+        version: 'v52',
         psychConceptsCount: SonaliDeepMind.getTotalConceptsCount(),
         testGreeting: () => getSmartTimeSalutation()
       };
@@ -10934,6 +12941,14 @@ function escapeHtml(str) {
         try { bindLiveSupportEvents(); } catch (e) { console.error('bindLiveSupport:', e); }
         try { KhatikForwardSystem.bindEvents(); } catch (e) { console.error('forwardBind:', e); }
         try { KhatikStatusEngagement.bindEvents(); } catch (e) { console.error('statusEngBind:', e); }
+        try { KhatikSoundFX.bindEvents(); } catch (e) { console.error('soundFxBind:', e); }
+        try { KhatikMiniChatHead.bindEvents(); } catch (e) { console.error('miniHeadBind:', e); }
+        try { installProWebRtcCallsV49(); } catch (e) { console.error('webrtcV49:', e); }
+        try { bindV49StatusLiveDelivery(); } catch (e) { console.error('statusLiveDeliv:', e); }
+        try { installProPhotoPanZoomV50(); } catch (e) { console.error('photoZoomV50:', e); }
+        try { upgradeSonaliGunaAndShareV50(); } catch (e) { console.error('sonaliV50:', e); }
+        try { SonaliUniversalAstroV51.install(); } catch (e) { console.error('sonaliV51:', e); }
+        try { KhatikV52.install(); } catch (e) { console.error('v52:', e); }
         try { renderAnnouncementBanner(); } catch (e) {}
         try { updateHeaderChrome(); } catch (e) {}
         try { switchView('home'); } catch (e) { console.error('switchView:', e); }

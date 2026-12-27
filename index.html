@@ -104,6 +104,9 @@
     #share-png-modal.hidden,
     #login-modal.hidden,
     #chat-photo-modal.hidden,
+    #chat-msg-action-bar.hidden,
+    #chat-reply-preview.hidden,
+    #chat-emoji-picker.hidden,
     #live-msg-popup.hidden,
     .view-section.hidden {
       display: none !important;
@@ -153,8 +156,23 @@
         word-break: break-word;
       }
       .view-section {
-        padding-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
       }
+    }
+    body.chat-mode-active footer {
+      display: none !important;
+    }
+    body.chat-mode-active main {
+      padding-top: 0.5rem !important;
+      padding-bottom: 4.5rem !important;
+    }
+    @media (min-width: 768px) {
+      body.chat-mode-active main {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+      }
+    }
+    @media (max-width: 767px) {
     }
   </style>
 </head>
@@ -372,7 +390,7 @@
   </div>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 pb-24 md:py-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-3 pb-20 md:py-6">
 
     <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="view-home" class="view-section space-y-7 fade-in">
@@ -1354,7 +1372,7 @@
     <!-- ==================== VIEW 5: LIVE CHAT (WITH INTEGRATED REELS ACCESS) ==================== -->
     <section id="view-chat" class="view-section hidden space-y-4 fade-in">
       <!-- Free & Open-Source Chat Banner + Quick Reels Switch -->
-      <div class="bg-white rounded-2xl px-4 py-3 border border-stone-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div id="chat-top-banner" class="hidden md:flex bg-white rounded-2xl px-4 py-2.5 border border-stone-200/80 shadow-sm flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 text-xs sm:text-sm text-stone-700">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
           <span><strong class="text-stone-900">100% Free Open-Source Live Chat</strong> &mdash; Zero paywalls. Message any online member directly.</span>
@@ -1371,7 +1389,7 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl sm:rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden flex flex-col md:flex-row h-[calc(100dvh-13.5rem)] md:h-[630px] min-h-[430px]">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden flex flex-col md:flex-row h-[calc(100dvh-9.2rem)] md:h-[calc(100vh-11rem)] min-h-[420px] max-h-[820px]">
 
         <!-- Left Sidebar: Online Now + Conversations (Full height on mobile when list open) -->
         <aside id="chat-sidebar" class="w-full md:w-80 lg:w-96 border-b md:border-b-0 md:border-r border-stone-200 flex flex-col bg-stone-50/50 h-full shrink-0">
@@ -1484,12 +1502,61 @@
                 </div>
                 <button type="button" id="chat-banner-login-btn" class="shrink-0 px-3 py-1.5 rounded-lg bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs font-semibold">Login</button>
               </div>
-              <form id="chat-form" class="p-2.5 sm:p-3.5 bg-white border-t border-stone-200 flex items-center gap-2 shrink-0">
+          <!-- WhatsApp-Style Selected Message Action Bar (Tap any message) -->
+          <div id="chat-msg-action-bar" class="hidden px-3 py-2 bg-stone-900 text-white border-t border-stone-700 shrink-0 space-y-2 fade-in">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" data-react-emoji="❤️" class="chat-react-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-base flex items-center justify-center transition-transform active:scale-125">❤️</button>
+                <button type="button" data-react-emoji="👍" class="chat-react-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-base flex items-center justify-center transition-transform active:scale-125">👍</button>
+                <button type="button" data-react-emoji="😂" class="chat-react-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-base flex items-center justify-center transition-transform active:scale-125">😂</button>
+                <button type="button" data-react-emoji="🙏" class="chat-react-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-base flex items-center justify-center transition-transform active:scale-125">🙏</button>
+                <button type="button" data-react-emoji="😍" class="chat-react-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-base flex items-center justify-center transition-transform active:scale-125">😍</button>
+                <button type="button" data-react-emoji="🔥" class="chat-react-btn w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-base flex items-center justify-center transition-transform active:scale-125">🔥</button>
+              </div>
+              <button type="button" id="chat-action-close-btn" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center shrink-0">✕</button>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" id="chat-action-reply-btn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1">
+                <span>↩️</span><span>Reply (रिप्लाई)</span>
+              </button>
+              <button type="button" id="chat-action-copy-btn" class="px-3 py-1.5 rounded-lg bg-stone-700 hover:bg-stone-600 text-white text-xs font-semibold inline-flex items-center gap-1">
+                <span>📋</span><span>Copy</span>
+              </button>
+              <button type="button" id="chat-action-delete-btn" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1">
+                <span>🗑️</span><span>Delete for Everyone</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- WhatsApp-Style Reply Quote Preview Bar -->
+          <div id="chat-reply-preview" class="hidden px-3.5 py-2 bg-emerald-50 border-t border-emerald-200 flex items-center justify-between gap-2 shrink-0">
+            <div class="min-w-0 border-l-4 border-emerald-600 pl-2.5">
+              <div id="chat-reply-preview-author" class="text-[11px] font-bold text-emerald-800 truncate">Replying</div>
+              <div id="chat-reply-preview-text" class="text-xs text-stone-600 truncate">...</div>
+            </div>
+            <button type="button" id="chat-reply-cancel-btn" class="w-7 h-7 rounded-full bg-white border border-stone-200 text-stone-600 hover:text-stone-900 text-xs font-bold flex items-center justify-center shrink-0">✕</button>
+          </div>
+
+          <!-- Categorized Emoji & Emotion Picker Tray -->
+          <div id="chat-emoji-picker" class="hidden bg-white border-t border-stone-200 shrink-0 shadow-lg">
+            <div class="flex items-center justify-between px-3 py-1.5 border-b border-stone-100 bg-stone-50">
+              <div class="flex items-center gap-1">
+                <button type="button" data-emoji-cat="smileys" class="emoji-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-700 text-white">😊 Emotions</button>
+                <button type="button" data-emoji-cat="wishes" class="emoji-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:bg-stone-200">🙏 Wishes</button>
+                <button type="button" data-emoji-cat="shaadi" class="emoji-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:bg-stone-200">💍 Shaadi</button>
+              </div>
+              <button type="button" id="chat-emoji-close-btn" class="text-xs font-bold text-stone-500 hover:text-stone-900 px-2 py-0.5">✕</button>
+            </div>
+            <div id="chat-emoji-grid" class="grid grid-cols-8 sm:grid-cols-10 gap-1 p-2.5 max-h-40 overflow-y-auto text-xl"></div>
+          </div>
+
+          <form id="chat-form" class="p-2.5 sm:p-3.5 bg-white border-t border-stone-200 flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" id="chat-emoji-btn" disabled title="Emoji & Expressions" class="shrink-0 w-10 h-10 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 flex items-center justify-center text-lg transition-colors disabled:opacity-40">😊</button>
             <input id="chat-image-input" type="file" accept="image/*" class="hidden" />
             <button type="button" id="chat-image-btn" disabled title="Upload Photo" class="shrink-0 w-10 h-10 rounded-xl bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-terracotta-800 border border-stone-200 flex items-center justify-center transition-colors disabled:opacity-40">
               <i data-lucide="image-plus" class="w-5 h-5"></i>
             </button>
-            <input id="chat-input" type="text" placeholder="Type a message or send photo..." disabled class="flex-1 px-4 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm disabled:bg-stone-100 disabled:text-stone-400" />
+            <input id="chat-input" type="text" placeholder="Type a message..." disabled class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm disabled:bg-stone-100 disabled:text-stone-400" />
             <button type="submit" id="chat-send-btn" disabled class="px-4 py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 disabled:bg-stone-300 text-white font-semibold text-sm transition-colors flex items-center gap-1.5">
               <i data-lucide="send" class="w-4 h-4"></i>
               <span class="hidden sm:inline">Send</span>
@@ -2391,6 +2458,8 @@
         document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
         const target = document.getElementById(`view-${viewName}`);
         if (target) target.classList.remove('hidden');
+        document.body.classList.toggle('chat-mode-active', viewName === 'chat');
+        try { window.scrollTo(0, 0); } catch (_) {}
 
         document.querySelectorAll('.nav-tab').forEach(btn => {
           const active = btn.dataset.view === viewName;
@@ -3858,6 +3927,8 @@
           sendBtn.disabled = true;
           const _imgBtn0 = document.getElementById('chat-image-btn');
           if (_imgBtn0) _imgBtn0.disabled = true;
+          const _emoBtn0 = document.getElementById('chat-emoji-btn');
+          if (_emoBtn0) _emoBtn0.disabled = true;
           const _delAllBtn0 = document.getElementById('btn-chat-delete-all');
           if (_delAllBtn0) _delAllBtn0.classList.add('hidden');
           quickBar.classList.add('hidden');
@@ -3871,6 +3942,8 @@
         sendBtn.disabled = false;
         const _imgBtn = document.getElementById('chat-image-btn');
         if (_imgBtn) _imgBtn.disabled = false;
+        const _emoBtn = document.getElementById('chat-emoji-btn');
+        if (_emoBtn) _emoBtn.disabled = false;
         quickBar.classList.remove('hidden');
         viewProfileBtn.classList.remove('hidden');
         viewProfileBtn.dataset.profileId = partner.id;
@@ -3910,12 +3983,22 @@
       function renderChatMessages(partner) {
         const container = document.getElementById('chat-messages');
         const msgs = getOrInitMessages(partner);
+        const selIdx = (state.selectedChatMsg && state.selectedChatMsg.partnerId === partner.id) ? state.selectedChatMsg.idx : -1;
 
         container.innerHTML = msgs.map((m, mIdx) => {
           const isMe = m.sender === 'me';
-          const delAction = isMe
-            ? `<button type="button" data-del-everyone-id="${escapeHtml(m.docId || '')}" data-del-everyone-idx="${mIdx}" class="chat-del-everyone-btn text-[10px] text-rose-600 hover:text-rose-800 font-semibold underline ml-1" title="Delete for everyone">Delete for Everyone</button>`
-            : '';
+          const isSel = mIdx === selIdx;
+          const selRing = isSel ? 'ring-2 ring-terracotta-600 ring-offset-1' : '';
+          const replyQuoteHtml = (m.replyTo && m.replyTo.text) ? `
+            <div class="mb-1.5 px-2.5 py-1.5 rounded-lg bg-black/5 border-l-4 ${isMe ? 'border-emerald-700' : 'border-terracotta-600'} text-[11px]">
+              <div class="font-bold ${isMe ? 'text-emerald-800' : 'text-terracotta-800'} truncate">${escapeHtml(m.replyTo.author || 'Message')}</div>
+              <div class="text-stone-600 truncate">${escapeHtml(m.replyTo.text)}</div>
+            </div>
+          ` : '';
+          const reactionPill = m.reaction ? `
+            <span class="absolute -bottom-2.5 ${isMe ? 'left-2' : 'right-2'} px-1.5 py-0.5 rounded-full bg-white border border-stone-200 shadow-sm text-xs leading-none">${escapeHtml(m.reaction)}</span>
+          ` : '';
+          const bubbleAttrs = `data-msg-idx="${mIdx}" data-msg-id="${escapeHtml(m.docId || '')}" data-msg-me="${isMe ? '1' : '0'}"`;
 
           if (m.type === 'deleted' || m.deletedForEveryone) {
             return `
@@ -3930,16 +4013,17 @@
 
           if (m.type === 'image' && m.imageData) {
             return `
-              <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-                <div class="max-w-[78%] sm:max-w-xs rounded-2xl p-1.5 shadow-sm border ${
+              <div class="flex ${isMe ? 'justify-end' : 'justify-start'} ${m.reaction ? 'mb-2.5' : ''}">
+                <div ${bubbleAttrs} class="chat-msg-bubble relative max-w-[78%] sm:max-w-xs rounded-2xl p-1.5 shadow-sm border cursor-pointer transition-all ${selRing} ${
                   isMe ? 'bg-[#D9FDD3] border-emerald-200 rounded-br-sm' : 'bg-white border-stone-200 rounded-bl-sm'
                 }">
+                  ${replyQuoteHtml}
                   <img src="${m.imageData}" alt="Shared photo" class="chat-zoom-img w-full max-h-64 object-cover rounded-xl cursor-pointer hover:opacity-95 transition-opacity" />
                   ${m.text ? `<div class="px-2 pt-1.5 text-xs text-stone-800 break-words">${escapeHtml(m.text)}</div>` : ''}
-                  <div class="flex items-center justify-end gap-2 px-1.5 pt-1">
+                  <div class="flex items-center justify-end gap-1.5 px-1.5 pt-1">
                     <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' <span class="text-sky-600 font-bold">&check;&check;</span>' : ''}</span>
-                    ${delAction}
                   </div>
+                  ${reactionPill}
                 </div>
               </div>
             `;
@@ -3948,8 +4032,8 @@
           if (m.type === 'profile_card' && m.profile) {
             const pr = m.profile;
             return `
-              <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-                <div class="max-w-xs sm:max-w-sm rounded-2xl border border-terracotta-200 bg-white shadow-sm overflow-hidden">
+              <div class="flex ${isMe ? 'justify-end' : 'justify-start'} ${m.reaction ? 'mb-2.5' : ''}">
+                <div ${bubbleAttrs} class="chat-msg-bubble relative max-w-xs sm:max-w-sm rounded-2xl border border-terracotta-200 bg-white shadow-sm overflow-hidden cursor-pointer ${selRing}">
                   <div class="bg-gradient-to-r from-terracotta-700 to-amber-600 px-4 py-2.5 text-white flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider">Shared Profile Card</span>
                     <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full">${escapeHtml(pr.role)}</span>
@@ -3966,11 +4050,9 @@
                     <div><span class="text-stone-500">Education:</span> <span class="font-medium text-stone-900">${escapeHtml(pr.education)}</span></div>
                     <div><span class="text-stone-500">Profession:</span> <span class="font-medium text-stone-900">${escapeHtml(pr.profession)}</span></div>
                     <p class="italic text-stone-600 pt-1 border-t border-stone-100">"${escapeHtml(pr.bio)}"</p>
-                    <div class="flex items-center justify-end gap-2 text-[10px] text-stone-400">
-                      <span>${escapeHtml(m.time || '')}</span>
-                      ${delAction}
-                    </div>
+                    <div class="text-right text-[10px] text-stone-400">${escapeHtml(m.time || '')}</div>
                   </div>
+                  ${reactionPill}
                 </div>
               </div>
             `;
@@ -3979,8 +4061,8 @@
           if (m.type === 'reel_card' && m.reel) {
             const rl = m.reel;
             return `
-              <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-                <div class="max-w-xs rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden">
+              <div class="flex ${isMe ? 'justify-end' : 'justify-start'} ${m.reaction ? 'mb-2.5' : ''}">
+                <div ${bubbleAttrs} class="chat-msg-bubble relative max-w-xs rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden cursor-pointer ${selRing}">
                   <div class="px-3.5 py-2 bg-stone-900 text-amber-100 text-[11px] font-semibold flex items-center justify-between">
                     <span>Shared Community Reel</span>
                     <span>${escapeHtml(rl.topic || 'Community')}</span>
@@ -3992,25 +4074,26 @@
                       <span class="text-[11px] text-stone-400">By ${escapeHtml(rl.authorName)}</span>
                       <button type="button" data-open-reel="${escapeHtml(rl.id)}" class="home-reel-story text-xs font-semibold text-terracotta-700 hover:underline">Watch Reel</button>
                     </div>
-                    ${isMe ? `<div class="text-right pt-1">${delAction}</div>` : ''}
                   </div>
+                  ${reactionPill}
                 </div>
               </div>
             `;
           }
 
           return `
-            <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-              <div class="max-w-[84%] sm:max-w-md rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-xs border ${
+            <div class="flex ${isMe ? 'justify-end' : 'justify-start'} ${m.reaction ? 'mb-2.5' : ''}">
+              <div ${bubbleAttrs} class="chat-msg-bubble relative max-w-[84%] sm:max-w-md rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-xs border cursor-pointer transition-all ${selRing} ${
                 isMe
                   ? 'bg-[#D9FDD3] text-stone-900 border-emerald-200/80 rounded-br-sm'
                   : 'bg-white text-stone-800 border-stone-200/80 rounded-bl-sm'
               }">
+                ${replyQuoteHtml}
                 <div class="break-words whitespace-pre-wrap">${escapeHtml(m.text)}</div>
-                <div class="flex items-center justify-end gap-2 mt-1">
+                <div class="flex items-center justify-end gap-1.5 mt-0.5">
                   <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' <span class="text-sky-600 font-bold">&check;&check;</span>' : ''}</span>
-                  ${delAction}
                 </div>
+                ${reactionPill}
               </div>
             </div>
           `;
@@ -4084,7 +4167,16 @@
         }
 
         const lastSentMsg = msgs[msgs.length - 1];
-        if (lastSentMsg) { playSendSound(); broadcastTypingState(false); sendMessageToCloud(partner, lastSentMsg); }
+        if (lastSentMsg && state.replyingToMsg) {
+          lastSentMsg.replyTo = { ...state.replyingToMsg };
+          clearChatReplyPreview();
+        }
+        if (lastSentMsg) {
+          lastSentMsg.createdAtMs = lastSentMsg.createdAtMs || Date.now();
+          playSendSound();
+          broadcastTypingState(false);
+          sendMessageToCloud(partner, lastSentMsg);
+        }
         saveState();
         renderChatView();
 
@@ -4913,7 +5005,7 @@
             .limit(150)
             .onSnapshot((snap) => {
               if (snap.empty) {
-                if (_roomHadCloudData) {
+                if (_roomHadCloudData || partner.isCloud) {
                   state.chats[partner.id] = [];
                   if (state.currentView === 'chat' && state.activeChatPartnerId === partner.id) {
                     renderChatMessages(partner);
@@ -4933,6 +5025,8 @@
                   text: d.text || '',
                   imageData: d.imageData || '',
                   deletedForEveryone: !!d.deletedForEveryone,
+                  replyTo: d.replyTo || null,
+                  reaction: d.reaction || '',
                   profile: d.profile || null,
                   reel: d.reel || null,
                   time: d.time || '',
@@ -5053,6 +5147,12 @@
             p.photo = await compressImageForCloud(p.photo || '', 160, 0.65);
             cleanMsg.profile = p;
           }
+          if (msgObj.replyTo && msgObj.replyTo.text) {
+            cleanMsg.replyTo = {
+              author: String(msgObj.replyTo.author || 'Message').slice(0, 60),
+              text: String(msgObj.replyTo.text || '').slice(0, 140)
+            };
+          }
           if (msgObj.type === 'image' && msgObj.imageData) {
             cleanMsg.imageData = await compressImageForCloud(msgObj.imageData, 720, 0.72);
           }
@@ -5112,78 +5212,113 @@
       }
 
 
-      async function deleteMessageForEveryone(partner, msgId, localIndex) {
+      function deleteMessageForEveryone(partner, msgId, localIndex) {
         if (!partner) return;
-        const ok = window.confirm('Delete this message / photo for EVERYONE (both sides)?\nक्या यह मैसेज/फोटो दोनों तरफ से डिलीट करें?');
-        if (!ok) return;
-        const msgs = state.chats[partner.id] || [];
-        const target = (msgId && msgs.find(m => m.docId === msgId)) || msgs[localIndex];
-        if (target) {
-          target.type = 'deleted';
-          target.deletedForEveryone = true;
-          target.text = '🚫 This message was deleted';
-          target.imageData = '';
-          target.profile = null;
-          target.reel = null;
-        }
-        saveState();
-        renderChatMessages(partner);
-        if (db && msgId) {
-          try {
-            const roomId = getChatRoomId(getMyChatId(), partner.id);
-            await db.collection('chats').doc(roomId).collection('messages').doc(msgId).set({
-              type: 'deleted',
-              deletedForEveryone: true,
-              text: '🚫 This message was deleted',
-              imageData: '',
-              profile: null,
-              reel: null
-            }, { merge: true });
-            await db.collection('chats').doc(roomId).set({
-              lastText: '🚫 Message deleted'
-            }, { merge: true });
-          } catch (err) {
-            console.warn('Delete for everyone sync error:', err && err.message);
+        openConfirmModal(
+          'Delete for Everyone?',
+          'यह मैसेज / फोटो दोनों तरफ से हमेशा के लिए डिलीट हो जाएगा।',
+          async () => {
+            const msgs = state.chats[partner.id] || [];
+            let targetIdx = -1;
+            if (msgId) {
+              targetIdx = msgs.findIndex(m => m.docId === msgId);
+            }
+            if (targetIdx < 0 && Number.isInteger(localIndex) && localIndex >= 0 && localIndex < msgs.length) {
+              targetIdx = localIndex;
+            }
+            const removedMsg = targetIdx >= 0 ? msgs[targetIdx] : null;
+            const resolvedDocId = msgId || (removedMsg && removedMsg.docId) || '';
+            if (targetIdx >= 0) {
+              msgs.splice(targetIdx, 1);
+            }
+            state.chats[partner.id] = msgs;
+
+            // Update or remove Inbox entry immediately
+            const remainingLast = msgs.length ? msgs[msgs.length - 1] : null;
+            const summaryLast = remainingLast
+              ? (remainingLast.type === 'image' ? '📷 Photo' : (remainingLast.type === 'profile_card' ? 'Shared Profile Card' : (remainingLast.text || '')))
+              : '';
+            if (!remainingLast) {
+              if (state.inboxRooms) delete state.inboxRooms[partner.id];
+              delete state.chats[partner.id];
+            } else if (state.inboxRooms && state.inboxRooms[partner.id]) {
+              state.inboxRooms[partner.id].lastText = summaryLast.slice(0, 120);
+            }
+            saveState();
+            renderChatView();
+
+            // Permanently DELETE from Firestore (uses .delete() which is 100% allowed by Firestore rules!)
+            if (db) {
+              try {
+                const roomId = getChatRoomId(getMyChatId(), partner.id);
+                const msgsCol = db.collection('chats').doc(roomId).collection('messages');
+                if (resolvedDocId) {
+                  await msgsCol.doc(resolvedDocId).delete();
+                } else if (removedMsg && removedMsg.createdAtMs) {
+                  const snap = await msgsCol.where('createdAtMs', '==', removedMsg.createdAtMs).get();
+                  for (const d of (snap.docs || [])) {
+                    await d.ref.delete();
+                  }
+                }
+                if (!remainingLast) {
+                  await db.collection('chats').doc(roomId).delete().catch(() => {});
+                } else {
+                  await db.collection('chats').doc(roomId).set({
+                    lastText: summaryLast.slice(0, 120)
+                  }, { merge: true }).catch(() => {});
+                }
+              } catch (err) {
+                console.warn('Delete for everyone Firestore error:', err && err.message);
+              }
+            }
+            showToast('मैसेज दोनों तरफ से डिलीट हो गया।', 'success');
           }
-        }
-        showToast('Deleted for everyone (दोनों तरफ से डिलीट हो गया)।', 'success');
+        );
       }
 
-      async function deleteFullChatBothSides(partnerId) {
+      function deleteFullChatBothSides(partnerId) {
         if (!partnerId) return;
         const partner = findAnyProfileById(partnerId) || { id: partnerId, name: 'this member' };
-        const ok = window.confirm(`Delete ENTIRE chat with ${partner.name} from BOTH sides?\nक्या ${partner.name} के साथ पूरी चैट दोनों तरफ से हमेशा के लिए डिलीट करें?`);
-        if (!ok) return;
-        // Clear local state immediately for snappy UX
-        if (state.chats) delete state.chats[partnerId];
-        if (state.inboxRooms) delete state.inboxRooms[partnerId];
-        if (state.unreadCounts) delete state.unreadCounts[partnerId];
-        if (state.unreadPartnerIds) delete state.unreadPartnerIds[partnerId];
-        if (state.activeChatPartnerId === partnerId) {
-          state.activeChatPartnerId = null;
-          state.mobileChatOpen = false;
-        }
-        saveState();
-        updateTotalUnreadBadges();
-        renderChatView();
-        // Delete all messages + room doc in Firestore so it disappears from BOTH sides in real time
-        if (db) {
-          try {
+        openConfirmModal(
+          'Delete Full Chat (Both Sides)?',
+          `${partner.name} के साथ पूरी चैट और सभी मैसेज दोनों तरफ के इनबॉक्स से हमेशा के लिए डिलीट हो जाएंगे।`,
+          async () => {
             const roomId = getChatRoomId(getMyChatId(), partnerId);
-            const snap = await db.collection('chats').doc(roomId).collection('messages').get();
-            const batchSize = 400;
-            const docs = snap.docs || [];
-            for (let i = 0; i < docs.length; i += batchSize) {
-              const batch = db.batch();
-              docs.slice(i, i + batchSize).forEach(d => batch.delete(d.ref));
-              await batch.commit();
+            // Stop room listener first so old snapshot doesn't re-populate
+            if (state.subscribedChatRoomId === roomId) {
+              if (state.activeChatUnsub) { try { state.activeChatUnsub(); } catch (_) {} state.activeChatUnsub = null; }
+              if (state.activeTypingUnsub) { try { state.activeTypingUnsub(); } catch (_) {} state.activeTypingUnsub = null; }
+              state.subscribedChatRoomId = null;
             }
-            await db.collection('chats').doc(roomId).delete();
-          } catch (err) {
-            console.warn('Full chat delete sync error:', err && err.message);
+            if (state.chats) delete state.chats[partnerId];
+            if (state.inboxRooms) delete state.inboxRooms[partnerId];
+            if (state.unreadCounts) delete state.unreadCounts[partnerId];
+            if (state.unreadPartnerIds) delete state.unreadPartnerIds[partnerId];
+            if (state.activeChatPartnerId === partnerId) {
+              state.activeChatPartnerId = null;
+              state.mobileChatOpen = false;
+            }
+            saveState();
+            updateTotalUnreadBadges();
+            renderChatView();
+
+            if (db) {
+              try {
+                const snap = await db.collection('chats').doc(roomId).collection('messages').get();
+                const docs = snap.docs || [];
+                for (let i = 0; i < docs.length; i += 400) {
+                  const batch = db.batch();
+                  docs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+                  await batch.commit();
+                }
+                await db.collection('chats').doc(roomId).delete();
+              } catch (err) {
+                console.warn('Full chat delete Firestore error:', err && err.message);
+              }
+            }
+            showToast('पूरी चैट दोनों तरफ से डिलीट हो गई।', 'success');
           }
-        }
-        showToast('Entire chat deleted from both sides (पूरी चैट दोनों तरफ से डिलीट हो गई)।', 'success');
+        );
       }
 
       async function forceLiveCloudRefresh(silent = true) {
@@ -5959,27 +6094,184 @@
           };
           reader.readAsDataURL(file);
         });
-        // Delete for Everyone + Image Lightbox Zoom inside #chat-messages
-        document.getElementById('chat-messages')?.addEventListener('click', (e) => {
-          const delEv = e.target.closest('.chat-del-everyone-btn');
-          if (delEv) {
-            const msgId = delEv.dataset.delEveryoneId || '';
-            const idx = Number(delEv.dataset.delEveryoneIdx);
-            const partner = findAnyProfileById(state.activeChatPartnerId);
-            if (partner) deleteMessageForEveryone(partner, msgId, idx);
-            return;
+        // Emoji & Expression Picker Data + Logic
+        const CHAT_EMOJIS = {
+          smileys: ['😀','😃','😄','😁','😆','😂','🤣','😊','😇','🙂','😉','😌','😍','🥰','😘','😋','😛','😜','🤪','😎','🤩','🥳','😏','😒','😔','😟','😕','🥺','😢','😭','😤','😠','🤯','😳','🤗','🤔','🤭','🤫','😴','🤒'],
+          wishes: ['🙏','👋','👌','✌️','🤞','👍','👎','👏','🙌','🤝','💪','💐','🌹','🌺','🌸','🌼','🌻','🪷','🪔','🕉️','🎊','🎉','✨','🌟','🔥','❤️','🧡','💛','💚','💙','💜','💖','💗','💞','💕','💓','❣️','💯','⭐','🌈'],
+          shaadi: ['💍','💒','👰','🤵','💑','👨‍👩‍👧‍👦','🏠','🚗','🎓','💼','📞','💬','🎁','🎂','🍰','🍬','🍫','☕','🍵','🥘','🎵','🎶','🥁','💃','🕺','📸','📍','🇮🇳','🕊️','💐']
+        };
+        let _activeEmojiCat = 'smileys';
+        function renderEmojiGrid(cat) {
+          _activeEmojiCat = cat || 'smileys';
+          document.querySelectorAll('.emoji-cat-btn').forEach(b => {
+            const act = b.dataset.emojiCat === _activeEmojiCat;
+            b.className = act
+              ? 'emoji-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-700 text-white'
+              : 'emoji-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:bg-stone-200';
+          });
+          const grid = document.getElementById('chat-emoji-grid');
+          if (!grid) return;
+          grid.innerHTML = (CHAT_EMOJIS[_activeEmojiCat] || CHAT_EMOJIS.smileys).map(em =>
+            `<button type="button" data-pick-emoji="${em}" class="pick-emoji-btn p-1 rounded-lg hover:bg-amber-100 active:scale-125 transition-transform flex items-center justify-center">${em}</button>`
+          ).join('');
+        }
+        renderEmojiGrid('smileys');
+
+        document.getElementById('chat-emoji-btn')?.addEventListener('click', () => {
+          const picker = document.getElementById('chat-emoji-picker');
+          if (!picker) return;
+          const willShow = picker.classList.contains('hidden');
+          picker.classList.toggle('hidden', !willShow);
+          if (willShow) closeChatMsgActionBar();
+        });
+        document.getElementById('chat-emoji-close-btn')?.addEventListener('click', () => {
+          document.getElementById('chat-emoji-picker')?.classList.add('hidden');
+        });
+        document.querySelectorAll('.emoji-cat-btn').forEach(btn => {
+          btn.addEventListener('click', () => renderEmojiGrid(btn.dataset.emojiCat));
+        });
+        document.getElementById('chat-emoji-grid')?.addEventListener('click', (e) => {
+          const b = e.target.closest('.pick-emoji-btn');
+          if (!b) return;
+          const inp = document.getElementById('chat-input');
+          if (!inp || inp.disabled) return;
+          const em = b.dataset.pickEmoji || '';
+          const start = inp.selectionStart ?? inp.value.length;
+          const end = inp.selectionEnd ?? inp.value.length;
+          inp.value = inp.value.slice(0, start) + em + inp.value.slice(end);
+          inp.focus();
+          try { inp.setSelectionRange(start + em.length, start + em.length); } catch (_) {}
+        });
+
+        function closeChatMsgActionBar() {
+          state.selectedChatMsg = null;
+          document.getElementById('chat-msg-action-bar')?.classList.add('hidden');
+          const p = findAnyProfileById(state.activeChatPartnerId);
+          if (p && state.currentView === 'chat') {
+            document.querySelectorAll('#chat-messages .chat-msg-bubble').forEach(el => {
+              el.classList.remove('ring-2', 'ring-terracotta-600', 'ring-offset-1');
+            });
           }
+        }
+        function clearChatReplyPreview() {
+          state.replyingToMsg = null;
+          document.getElementById('chat-reply-preview')?.classList.add('hidden');
+        }
+        window.clearChatReplyPreview = clearChatReplyPreview;
+
+        document.getElementById('chat-action-close-btn')?.addEventListener('click', closeChatMsgActionBar);
+        document.getElementById('chat-reply-cancel-btn')?.addEventListener('click', clearChatReplyPreview);
+
+        document.querySelectorAll('.chat-react-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const sel = state.selectedChatMsg;
+            if (!sel) return;
+            const partner = findAnyProfileById(sel.partnerId);
+            if (!partner) return;
+            const msgs = state.chats[partner.id] || [];
+            const msg = msgs[sel.idx];
+            if (!msg) return;
+            const emo = btn.dataset.reactEmoji || '❤️';
+            msg.reaction = (msg.reaction === emo) ? '' : emo;
+            saveState();
+            closeChatMsgActionBar();
+            renderChatMessages(partner);
+            // Sync reaction locally (and best-effort cloud if allowed)
+            if (db && msg.docId) {
+              try {
+                const roomId = getChatRoomId(getMyChatId(), partner.id);
+                await db.collection('chats').doc(roomId).collection('messages').doc(msg.docId).set({ reaction: msg.reaction }, { merge: true }).catch(() => {});
+              } catch (_) {}
+            }
+          });
+        });
+
+        document.getElementById('chat-action-reply-btn')?.addEventListener('click', () => {
+          const sel = state.selectedChatMsg;
+          if (!sel) return;
+          const partner = findAnyProfileById(sel.partnerId);
+          const msgs = (partner && state.chats[partner.id]) || [];
+          const msg = msgs[sel.idx];
+          if (!msg) return;
+          const author = msg.sender === 'me' ? 'You' : (partner ? partner.name : 'Member');
+          const previewText = msg.type === 'image' ? '📷 Photo' : (msg.type === 'profile_card' ? '🪪 Shared Profile Card' : (msg.text || 'Message'));
+          state.replyingToMsg = { author, text: previewText.slice(0, 140) };
+          const bar = document.getElementById('chat-reply-preview');
+          const aEl = document.getElementById('chat-reply-preview-author');
+          const tEl = document.getElementById('chat-reply-preview-text');
+          if (aEl) aEl.textContent = `Replying to ${author}`;
+          if (tEl) tEl.textContent = previewText;
+          if (bar) bar.classList.remove('hidden');
+          closeChatMsgActionBar();
+          document.getElementById('chat-input')?.focus();
+        });
+
+        document.getElementById('chat-action-copy-btn')?.addEventListener('click', async () => {
+          const sel = state.selectedChatMsg;
+          if (!sel) return;
+          const msgs = state.chats[sel.partnerId] || [];
+          const msg = msgs[sel.idx];
+          if (msg && msg.text) {
+            try {
+              await navigator.clipboard.writeText(msg.text);
+              showToast('Message copied!', 'success');
+            } catch (_) { showToast('Copy not supported.', 'info'); }
+          }
+          closeChatMsgActionBar();
+        });
+
+        document.getElementById('chat-action-delete-btn')?.addEventListener('click', () => {
+          const sel = state.selectedChatMsg;
+          if (!sel) return;
+          const partner = findAnyProfileById(sel.partnerId);
+          closeChatMsgActionBar();
+          if (partner) deleteMessageForEveryone(partner, sel.docId || '', sel.idx);
+        });
+
+        // Tap any message bubble to open WhatsApp-style Action Bar (React / Reply / Copy / Delete)
+        document.getElementById('chat-messages')?.addEventListener('click', (e) => {
           const zoomImg = e.target.closest('.chat-zoom-img');
-          if (zoomImg) {
-            const pm = document.getElementById('chat-photo-modal');
-            const pi = document.getElementById('chat-photo-modal-img');
-            if (pm && pi) {
-              pi.src = zoomImg.src;
-              pm.classList.remove('hidden');
-              pm.classList.add('flex');
+          if (zoomImg && !e.shiftKey) {
+            // If image bubble is already selected, let tap open lightbox; otherwise select bubble OR if clicking image directly, show action bar + zoom
+            const bubble = e.target.closest('.chat-msg-bubble');
+            if (bubble && state.selectedChatMsg && state.selectedChatMsg.idx === Number(bubble.dataset.msgIdx)) {
+              const pm = document.getElementById('chat-photo-modal');
+              const pi = document.getElementById('chat-photo-modal-img');
+              if (pm && pi) {
+                pi.src = zoomImg.src;
+                pm.classList.remove('hidden');
+                pm.classList.add('flex');
+              }
+              return;
             }
           }
+          const bubble = e.target.closest('.chat-msg-bubble');
+          if (bubble) {
+            const idx = Number(bubble.dataset.msgIdx);
+            const docId = bubble.dataset.msgId || '';
+            const isMe = bubble.dataset.msgMe === '1';
+            const partnerId = state.activeChatPartnerId;
+            if (!partnerId) return;
+            // Toggle off if tapping the exact same already-selected message
+            if (state.selectedChatMsg && state.selectedChatMsg.partnerId === partnerId && state.selectedChatMsg.idx === idx) {
+              closeChatMsgActionBar();
+              return;
+            }
+            state.selectedChatMsg = { partnerId, idx, docId, isMe };
+            document.getElementById('chat-emoji-picker')?.classList.add('hidden');
+            const bar = document.getElementById('chat-msg-action-bar');
+            const delBtn = document.getElementById('chat-action-delete-btn');
+            if (delBtn) delBtn.classList.toggle('hidden', !isMe);
+            if (bar) bar.classList.remove('hidden');
+            document.querySelectorAll('#chat-messages .chat-msg-bubble').forEach(el => {
+              el.classList.remove('ring-2', 'ring-terracotta-600', 'ring-offset-1');
+            });
+            bubble.classList.add('ring-2', 'ring-terracotta-600', 'ring-offset-1');
+          } else {
+            closeChatMsgActionBar();
+          }
         });
+        // Message actions & lightbox handled above
         document.getElementById('chat-photo-modal-close')?.addEventListener('click', () => {
           const pm = document.getElementById('chat-photo-modal');
           if (pm) { pm.classList.add('hidden'); pm.classList.remove('flex'); }

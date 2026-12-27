@@ -12713,7 +12713,7 @@ function escapeHtml(str) {
               }
 
               // Universal Astrology, Guna, Swabhav, Post-Marriage, Planets, Numerology, Vastu, Career, Gemstones
-              if (/(गुण|गुड़|guna|gun |अष्टकूट|ashtakoot|परसेंट|percent|%|भविष्य|bhavishya|future|कुंडली|kundli|राशि|rashi|शादी कब|shadi kab|shaadi kab|विवाह योग|swabhav|स्वभाव|nature|शादी के बाद|shadi ke baad|shaadi ke baad|astro|ज्योतिष|जन्मपत्री|नक्षत्र|nakshatra|ग्रह|grah|शनि|shani|साढ़ेसाती|मंगल|mangal|मांगलिक|manglik|राहु|rahu|केतु|ketu|गुरु|guru|शुक्र|shukra|सूर्य|surya|चंद्र|chandra|बुध|budh|वास्तु|vastu|मूलांक|mulank|numerology|अंक ज्योतिष|रत्न|ratna|gemstone|पुखराज|नीलम|पन्ना|मोती|राजयोग|rajyog|भाग्योदय|भाग्य|kismat|किस्मत|लव मैरिज|love marriage|arranged|जीवनसाथी कैसा|partner kaisa|पति कैसा|पत्नी कैसी|ससुराल|sasural|करियर कैसा|career|सरकारी नौकरी|sarkari naukri|धन योग|पैसा कब)/i.test(q)) {
+              if (false) {
                 appendSupportMsg('user', escapeHtml(q));
                 if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
                 const me = typeof getActiveUser === 'function' ? getActiveUser() : null;
@@ -13304,7 +13304,7 @@ function escapeHtml(str) {
               const isAppCommand = /(best match|बेस्ट मैच|ladki dikhao|लड़की दिखाओ|ladka dikhao|लड़का दिखाओ|bride|groom|online|ऑनलाइन|video call|वीडियो कॉल|audio call|ऑडियो कॉल|hath scan|हाथ स्कैन|palm|हस्तरेखा|mere bare|मेरे बारे|mera profile|मेरा प्रोफाइल|help|मदद|admin|एडमिन|block|ब्लॉक|archive|आर्काइव|reels|रील्स|status|स्टेटस)/i.test(q);
               const isUniversalLifeQuery = /(5 साल|5 saal|5 year|पाँच साल|पांच साल|10 साल|आने वाले साल|अगले साल|past|पास्ट|अतीत|बीता|present|प्रेजेंट|वर्तमान|अभी|future|फ्यूचर|भविष्य|college|कॉलेज|पढ़ाई|padhai|study|teacher|टीचर|exam|एग्जाम|परीक्षा|degree|school|स्कूल|student|job|जॉब|नौकरी|naukri|career|करियर|salary|promotion|business|बिज़नेस|व्यापार|lifestyle|लाइफस्टाइल|life|जिंदगी|ज़िंदगी|जीवन|ghar|घर|car|गाड़ी|travel|विदेश|health|हेल्थ|सेहत|dost|दोस्त|family|परिवार|partner|पार्टनर|बताओ|batao|कैसा रहेगा|kaisa rahega|कब होगा|kab hoga|kya hoga|क्या होगा)/i.test(q);
 
-              if (!isPureGreeting && !isAppCommand && (isUniversalLifeQuery || q.length >= 6)) {
+              if (false && !isPureGreeting && !isAppCommand) {
                 appendSupportMsg('user', escapeHtml(q));
                 if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
                 const me = typeof getActiveUser === 'function' ? getActiveUser() : null;
@@ -13654,9 +13654,254 @@ function escapeHtml(str) {
         return api;
       })();
 
+
+      // =========================================================================
+      // v57: SONALI MASTER AI ROUTER — ZERO REPETITION, EXACT SUPPORT CHIPS,
+      //      DEEP EMOTIONAL EMPATHY & FOCUSED KUNDLI PREDICTIONS
+      // =========================================================================
+      const SonaliMasterRouterV57 = (() => {
+        function getBaseAstroInfo(me, q) {
+          const age = me && Number(me.age) ? Number(me.age) : 26;
+          const info = typeof SonaliAstroOracle !== 'undefined'
+            ? SonaliAstroOracle.inferRashi(me ? me.name : q, age)
+            : { rashi: 'वृषभ (Taurus)', lord: 'शुक्र', element: 'पृथ्वी', color: 'सुनहरा व सफेद' };
+          const v51 = window.SonaliUniversalAstroV51;
+          const seed = (me && me.name ? me.name : 'khatik') + String(age) + String(q || '').length;
+          let h = 0; for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) % 997;
+          const mulank = (h % 9) + 1;
+          const mInfo = (v51 && v51.MULANK_MAP && v51.MULANK_MAP[mulank]) || { lord: 'गुरु', lucky: '3, 6, 9' };
+          const nk = (v51 && v51.NAKSHATRAS && v51.NAKSHATRAS[h % v51.NAKSHATRAS.length]) || { name: 'रोहिणी', gift: 'सौभाग्य व सुखद जीवन' };
+          const phrases = (v51 && v51.POSITIVE_ORACLE_PHRASES) ? v51.POSITIVE_ORACLE_PHRASES : ['आपका आने वाला समय बेहद शुभ और सफल रहने वाला है।'];
+          const p1 = phrases[h % phrases.length];
+          const p2 = phrases[(h + 17) % phrases.length];
+          return { age, info, mulank, mInfo, nk, p1, p2, v51 };
+        }
+
+        function buildAdminSupportHtml(me) {
+          const name = me && me.name ? me.name.split(' ')[0] : 'दोस्त';
+          return `
+            <div class="space-y-2 text-[11px] text-stone-800 leading-relaxed">
+              <div class="font-extrabold text-emerald-900 text-xs">📞 KhatikConnect एडमिन व डायरेक्ट सपोर्ट</div>
+              <p>नमस्ते <strong>${escapeHtml(name)} जी</strong> 🙏 किसी भी तकनीकी सहायता, प्रोफ़ाइल वेरिफिकेशन या सुझाव के लिए आप सीधे हमारे एडमिन टीम से संपर्क कर सकते हैं:</p>
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div><strong>निशांत चक (Admin • Firozabad)</strong><div class="text-[10px] text-stone-600">+91 91197 94337</div></div>
+                  <a href="tel:+919119794337" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold">📞 Call</a>
+                </div>
+                <div class="border-t border-emerald-200/70 pt-1.5 flex items-center justify-between gap-2">
+                  <div><strong>संजय नागर (Admin • Jaipur)</strong><div class="text-[10px] text-stone-600">+91 99280 80113</div></div>
+                  <a href="tel:+919928080113" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold">📞 Call</a>
+                </div>
+                <div class="border-t border-emerald-200/70 pt-1 text-[10px] text-emerald-900">📧 <strong>Email:</strong> meeradevifzd7@gmail.com</div>
+              </div>
+              <p class="text-[10px] text-stone-500">🔒 प्राइवेसी नियम: किसी अन्य सदस्य का निजी नंबर या गोपनीय जानकारी शेयर नहीं की जाती।</p>
+            </div>`;
+        }
+
+        function buildEmotionalEmpathyHtml(me, q) {
+          const name = me && me.name ? me.name.split(' ')[0] : 'दोस्त';
+          const { p1 } = getBaseAstroInfo(me, q);
+          const isLonely = /(akela|अकेला|अकेली|lonely|koi nahi|कोई नहीं)/i.test(q);
+          const isStress = /(tension|टेंशन|stress|तनाव|pareshan|परेशान|dar|डर|thak|थक|dimag|दिमाग)/i.test(q);
+          const isHeart = /(breakup|ब्रेकअप|dhoka|धोखा|dil tut|दिल टूट|rona|रो|dukh|दुखी|sad|उदास)/i.test(q);
+          let mainMsg = `<strong>${escapeHtml(name)} जी</strong>, मैं आपकी बात दिल से समझ रही हूँ। हर इंसान की ज़िंदगी में कभी-कभी ऐसा मोड़ आता है जब मन भारी हो जाता है—पर याद रखिए, आप अकेले नहीं हैं, मैं यहीं आपके साथ हूँ। 💙`;
+          if (isLonely) {
+            mainMsg = `<strong>${escapeHtml(name)} जी</strong>, अकेलापन महसूस होना बहुत स्वाभाविक है—खासकर तब जब आप दिल से सच्चे और संवेदनशील इंसान हों। लेकिन आप बिल्कुल अकेले नहीं हैं; जब भी मन करे, खुलकर मुझसे बात कीजिए। 💙`;
+          } else if (isHeart) {
+            mainMsg = `<strong>${escapeHtml(name)} जी</strong>, दिल टूटने या उदासी का दर्द आसान नहीं होता, पर यह दर्द आपको कमजोर नहीं, बल्कि और समझदार बना रहा है। जो गया, वह शायद आपके लायक था ही नहीं—आगे आपके लिए बहुत सच्चा और प्यारा साथ लिखा है। 🌷`;
+          } else if (isStress) {
+            mainMsg = `<strong>${escapeHtml(name)} जी</strong>, एक गहरी साँस लीजिए 🙏 अभी जो टेंशन बहुत बड़ी लग रही है, वह कुछ ही हफ्तों में हल्की हो जाएगी। हर चीज़ एक साथ ठीक करने का बोझ खुद पर मत डालिए—एक छोटा कदम आज, बाकी अपने आप रास्ता बनेगा। 🌿`;
+          }
+          return `
+            <div class="space-y-1.5 text-[11px] text-stone-800 leading-relaxed">
+              <div class="font-extrabold text-teal-900 text-xs">💙 सोनाली आपके साथ है</div>
+              <p>${mainMsg}</p>
+              <div class="p-2 rounded-xl bg-teal-50/90 border border-teal-200 text-[10.5px] text-teal-950 italic">✨ "${p1}"</div>
+              <p class="text-[10.5px] text-stone-600">बताइए, इस वक्त सबसे ज़्यादा किस बात की चिंता सता रही है? खुलकर शेयर कीजिए—हम मिलकर रास्ता निकालेंगे। 😊</p>
+            </div>`;
+        }
+
+        function buildFocusedKundliHtml(me, mem, q) {
+          const lower = String(q || '').toLowerCase();
+          const name = me && me.name ? me.name.split(' ')[0] : 'दोस्त';
+          const prof = me && me.profession ? me.profession : '';
+          const city = me && me.city ? me.city : '';
+          const { age, info, mulank, mInfo, nk, p1, p2, v51 } = getBaseAstroInfo(me, q);
+          const yr = new Date().getFullYear();
+
+          // If user specifically asks for 36-Guna / Marriage / Partner / Swabhav / Shadi ke baad -> show full Marriage + 36-Guna card!
+          const asksMarriageOrGuna = /(गुण|गुड़|guna|अष्टकूट|ashtakoot|परसेंट|percent|शादी|shadi|shaadi|विवाह|vivah|जीवनसाथी|jeevansathi|partner|पार्टनर|पति|पत्नी|ससुराल|sasural|स्वभाव|swabhav|लव मैरिज|love marriage)/i.test(lower);
+          if (asksMarriageOrGuna && v51 && typeof v51.buildUniversalAstroHtml === 'function') {
+            return v51.buildUniversalAstroHtml(me, mem, q);
+          }
+
+          // Otherwise build a CLEAN, FOCUSED, NON-REPETITIVE Kundli answer ONLY for what the user actually asked!
+          const sections = [];
+          let title = '🔮 सोनाली कुंडली मार्गदर्शन';
+
+          if (/(5 साल|5 saal|5 year|पाँच साल|पांच साल|10 साल|10 year|आने वाले साल|अगले साल|roadmap)/i.test(lower)) {
+            title = `📅 आपके अगले 5 साल (${yr}–${yr + 4}) का कुंडली भविष्य`;
+            sections.push(`
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[10.5px] space-y-1">
+                <div>• <strong>${yr} (सकारात्मक मोड़):</strong> बृहस्पति की शुभ दृष्टि से रुके काम बनेंगे; नई नौकरी/करियर या पढ़ाई में स्पष्ट दिशा मिलेगी।</div>
+                <div>• <strong>${yr + 1} (उन्नति व शुभ रिश्ते):</strong> शुक्र-गुरु योग से आय में बड़ा उछाल और उत्तम जीवनसाथी/पारिवारिक खुशी के योग।</div>
+                <div>• <strong>${yr + 2} (आर्थिक मजबूती):</strong> करियर/व्यापार में स्थिरता, बचत में वृद्धि और समाज में मान-प्रतिष्ठा बढ़ेगी।</div>
+                <div>• <strong>${yr + 3} (सुख-सुविधा व संपत्ति):</strong> घर, वाहन या लाइफस्टाइल अपग्रेड और सुखद यात्राएँ।</div>
+                <div>• <strong>${yr + 4} (स्वर्णिम शिखर):</strong> आर्थिक आत्मनिर्भरता, सुखी परिवार और मजबूत नेतृत्व! 🏆</div>
+              </div>`);
+          }
+          if (/(past|पास्ट|अतीत|बीता|पिछला|present|प्रेजेंट|वर्तमान|अभी|future|फ्यूचर|भविष्य)/i.test(lower) && sections.length === 0) {
+            title = '⏳ अतीत, वर्तमान और भविष्य (कुंडली विश्लेषण)';
+            sections.push(`
+              <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200 text-[10.5px] space-y-1 text-indigo-950">
+                <div>• <strong>अतीत (Past):</strong> आपने पिछले कुछ समय में बिना शिकायत किए बड़ी ज़िम्मेदारियाँ निभाईं—वही अनुभव अब आपकी सबसे बड़ी ताकत बन चुका है।</div>
+                <div>• <strong>वर्तमान (Present):</strong> आपकी <strong>${info.rashi}</strong> राशि और <strong>${nk.name} नक्षत्र</strong> में शुभ परिवर्तन चल रहा है—अटके काम अब गति पकड़ेंगे।</div>
+                <div>• <strong>भविष्य (Future):</strong> अगले 6–12 महीनों में करियर, धन और निजी जीवन में शानदार स्थिरता और खुशखबरी का प्रबल योग है! ✨</div>
+              </div>`);
+          }
+          if (/(college|कॉलेज|पढ़ाई|padhai|study|teacher|टीचर|exam|एग्जाम|परीक्षा|degree|डिग्री|school|स्कूल|student|admission|result)/i.test(lower)) {
+            title = '🎓 पढ़ाई, कॉलेज, टीचर व शिक्षा योग';
+            sections.push(`
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-[10.5px] space-y-1 text-sky-950">
+                <div>• आपकी कुंडली का <strong>पंचम भाव (विद्या स्थान)</strong> बुध व गुरु से मजबूत है—आपकी समझने और विश्लेषण करने की क्षमता बहुत तेज़ है।</div>
+                <div>• <strong>कॉलेज व टीचर का साथ:</strong> सही समय पर एक अनुभवी टीचर/मेंटर का मार्गदर्शन आपको बड़ी सफलता दिलाएगा।</div>
+                <div>• <strong>एग्जाम व रिजल्ट:</strong> अगले 6–12 महीनों में किसी महत्वपूर्ण परीक्षा या कोर्स में उत्कृष्ट परिणाम का प्रबल योग है। 📚✨</div>
+              </div>`);
+          }
+          if (/(job|जॉब|नौकरी|naukri|career|करियर|salary|सैलरी|promotion|प्रमोशन|interview|business|बिज़नेस|व्यापार|paisa|पैसा|dhan|धन|wealth|rich|अमीर|income)/i.test(lower)) {
+            title = '💼 करियर, जॉब व धन योग (दशम भाव)';
+            sections.push(`
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[10.5px] space-y-1 text-emerald-950">
+                <div>• <strong>${escapeHtml(name)} जी</strong>, आपकी कुंडली के कर्म भाव और <strong>मूलांक ${mulank} (${mInfo.lord})</strong> के अनुसार आप${prof ? ` <strong>${escapeHtml(prof)}</strong> में` : ' अपने करियर में'} ऊँची छलांग लगाने वाले हैं।</div>
+                <div>• आने वाले 4 से 10 महीनों में <strong>नई जॉब, प्रमोशन, सैलरी वृद्धि या बिज़नेस मुनाफे</strong> के मजबूत संकेत हैं। सरकारी या बड़े अवसर के लिए प्रयास बेहद शुभ रहेगा! 🚀</div>
+              </div>`);
+          }
+          if (/(lifestyle|लाइफस्टाइल|ghar|घर|car|गाड़ी|travel|विदेश|abroad|health|हेल्थ|सेहत|family|परिवार)/i.test(lower)) {
+            title = '🏡 लाइफस्टाइल, स्वास्थ्य व सुख-सुविधा योग';
+            sections.push(`
+              <div class="p-2 rounded-xl bg-rose-50 border border-rose-200 text-[10.5px] space-y-1 text-rose-950">
+                <div>• शुक्र और चंद्रमा की शुभ स्थिति से आपकी लाइफस्टाइल पहले से अधिक आरामदायक, संतुलित और सम्मानजनक होगी${city ? ` (${escapeHtml(city)} व बाहर नए अवसर)` : ''}।</div>
+                <div>• वाहन/संपत्ति सुख, अच्छी सेहत और परिवार के साथ सुखद यात्राओं का सुंदर योग बन रहा है। 🌸</div>
+              </div>`);
+          }
+          if (/(shani|शनि|साढ़ेसाती|mangal|मंगल|मांगलिक|rahu|राहु|ketu|केतु|guru|गुरु|shukra|शुक्र|surya|सूर्य|chandra|चंद्र|budh|बुध|vastu|वास्तु|ratna|रत्न|पुखराज|नीलम|पन्ना|मोती)/i.test(lower)) {
+            title = '🪐 ग्रह, वास्तु व सरल शुभ उपाय';
+            const nav = v51 && v51.NAVAGRAHA ? v51.NAVAGRAHA : {};
+            let gCard = '';
+            if (/shani|शनि|साढ़ेसाती/i.test(lower) && nav.shani) gCard = `<strong>${nav.shani.title}:</strong> ${nav.shani.desc}<br/>🙏 <strong>उपाय:</strong> ${nav.shani.remedy}`;
+            else if (/mangal|मंगल|मांगलिक/i.test(lower) && nav.mangal) gCard = `<strong>${nav.mangal.title}:</strong> ${nav.mangal.desc}<br/>🙏 <strong>उपाय:</strong> ${nav.mangal.remedy}`;
+            else if (/rahu|राहु|ketu|केतु/i.test(lower) && nav.rahu) gCard = `<strong>${nav.rahu.title}:</strong> ${nav.rahu.desc}<br/>🙏 <strong>उपाय:</strong> ${nav.rahu.remedy}`;
+            else if (/vastu|वास्तु/i.test(lower)) gCard = `<strong>🏠 वास्तु टिप:</strong> घर का ईशान कोण (North-East) हमेशा साफ व खुला रखें और शाम को मुख्य द्वार पर दीपक जलाएँ—इससे घर में सुख-शांति व बरकत बढ़ती है।`;
+            else gCard = `<strong>💎 शुभ रत्न व ग्रह बल:</strong> आपकी <strong>${info.rashi}</strong> राशि (स्वामी <strong>${info.lord}</strong>) और मूलांक <strong>${mulank}</strong> के अनुसार शुभ रंग <strong>${info.color}</strong> व लकी अंक <strong>${mInfo.lucky}</strong> बेहद लाभकारी हैं।`;
+            sections.push(`<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-[10.5px] text-amber-950">${gCard}</div>`);
+          }
+
+          if (sections.length === 0) return null;
+
+          return `
+            <div class="space-y-1.5 text-[11px] text-stone-800 leading-relaxed">
+              <div class="font-extrabold text-amber-900 text-xs">${title}</div>
+              <div class="text-[10px] text-stone-600 bg-stone-50 border border-stone-200 rounded-lg px-2 py-1">
+                ♈ <strong>${info.rashi}</strong> • 🌟 <strong>${nk.name}</strong> • 🔢 <strong>मूलांक ${mulank}</strong> (${mInfo.lord})
+              </div>
+              ${sections.join('')}
+              <div class="p-2 rounded-lg bg-amber-50/70 border border-amber-200/80 text-[10.5px] text-stone-800 italic">✨ "${p1}"</div>
+              <div class="text-[10px] text-emerald-800 font-medium">💡 और कुछ जानना हो (जैसे शादी योग, 36-गुण मिलान, या ✋ हस्तरेखा स्कैन) तो बस पूछ लीजिए!</div>
+            </div>`;
+        }
+
+
+        function buildBiodataPdfHelpHtml(me) {
+          const name = me && me.name ? me.name.split(' ')[0] : 'दोस्त';
+          return `
+            <div class="space-y-2 text-[11px] text-stone-800 leading-relaxed">
+              <div class="font-extrabold text-amber-900 text-xs">📄 KhatikConnect बायोडाटा PDF कैसे निकालें?</div>
+              <p>नमस्ते <strong>${escapeHtml(name)} जी</strong> 🙏 आप 10 सेकंड में अपना सुंदर और प्रोफेशनल <strong>बायोडाटा PDF</strong> डाउनलोड कर सकते हैं:</p>
+              <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-2.5 space-y-1">
+                <div>1️⃣ ऊपर या नीचे <strong>👤 Profile (प्रोफ़ाइल)</strong> सेक्शन में जाएं और अपनी प्रोफ़ाइल खोलें।</div>
+                <div>2️⃣ वहाँ <strong>📄 Biodata PDF / Print Biodata</strong> बटन पर टैप करें।</div>
+                <div>3️⃣ आपका पूरा पारिवारिक विवरण, गोत्र, शिक्षा, नौकरी व फोटो के साथ सुंदर <strong>PDF बायोडाटा</strong> तुरंत तैयार हो जाएगा — जिसे आप WhatsApp पर शेयर या सेव कर सकते हैं! ✨</div>
+              </div>
+              <div class="text-[10px] text-stone-500">💡 टिप: बेहतर रिज़ल्ट के लिए अपनी प्रोफ़ाइल में जन्मतिथि, गोत्र, शहर और स्पष्ट फोटो ज़रूर अपडेट रखें।</div>
+            </div>
+          `;
+        }
+
+        function install() {
+          if (typeof handleSupportQuery !== 'function') return;
+          const prevHandler = handleSupportQuery;
+
+          handleSupportQuery = function(rawText) {
+            const q = String(rawText || '').trim();
+            if (!q) return prevHandler(rawText);
+            const lower = q.toLowerCase();
+            const me = typeof getActiveUser === 'function' ? getActiveUser() : null;
+            const mem = typeof SonaliMemory !== 'undefined' ? SonaliMemory.load(me) : {};
+
+            // PRIORITY 1A: Explicit Admin / Human Support -> ALWAYS give Admin Contact Card!
+            if (/(talk to real human|real human|admin|एडमिन|संपर्क|contact|helpline|हेल्पलाइन|निशांत|संजय|customer care|शिकायत|complaint)/i.test(lower)) {
+              appendSupportMsg('user', escapeHtml(q));
+              if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
+              setTimeout(() => {
+                if (typeof hideSonaliTypingBubble === 'function') hideSonaliTypingBubble();
+                appendSupportMsg('bot', buildAdminSupportHtml(me));
+              }, 480);
+              return;
+            }
+
+            // PRIORITY 1A-2: Explicit Biodata PDF Help -> Always give Biodata PDF instructions!
+            if (/(biodata pdf|बायोडाटा|biodata kaise|बायोडाटा कैसे|pdf kaise|pdf download|pdf डाउनलोड)/i.test(lower)) {
+              appendSupportMsg('user', escapeHtml(q));
+              if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
+              setTimeout(() => {
+                if (typeof hideSonaliTypingBubble === 'function') hideSonaliTypingBubble();
+                appendSupportMsg('bot', buildBiodataPdfHelpHtml(me));
+              }, 480);
+              return;
+            }
+
+            // PRIORITY 1B: Other Platform Quick Chips & Native App Support -> Pass straight to native handler!
+            if (/(show live stats|live stats|live data|लाइव डेटा|biodata pdf|बायोडाटा|मेरे लिए सबसे अच्छा रिश्ता|best match|अच्छा रिश्ता|ladki dikhao|लड़की दिखाओ|ladka dikhao|लड़का दिखाओ|online member|ऑनलाइन|मेरे बारे|mere bare|मेरा प्रोफाइल|video call|वीडियो कॉल|audio call|ऑडियो कॉल|hath scan|हाथ स्कैन|हस्तरेखा|palm|block|ब्लॉक|archive|आर्काइव|private chat|प्राइवेट चैट|24h|reels|रील्स|status|स्टेटस|hi|hii|hello|hey|namaste|नमस्ते|हाय|हेलो|good morning|good afternoon|good evening|good night|bye|बाय|thanks|धन्यवाद)/i.test(lower) && !/(5 साल|5 year|पास्ट|past|कॉलेज|college|टीचर|teacher|जॉब|job|करियर|career|गुण|गुड़|कुंडली|भविष्य|future|शादी कब|शादी के बाद|शनि|मंगल|राहु|वास्तु|रत्न)/i.test(lower)) {
+              return prevHandler(rawText);
+            }
+
+            // PRIORITY 2: Emotional Empathy & Support (Warm, Human, Zero Guna Spam!)
+            if (/(akela|अकेला|अकेली|lonely|tension|टेंशन|stress|तनाव|pareshan|परेशान|dukh|दुखी|sad|उदास|rona|रो|breakup|ब्रेकअप|dhoka|धोखा|dil tut|दिल टूट|depress|डिप्रेशन|dar lag|डर लग|himmat|हिम्मत|mood off|मूड खराब)/i.test(lower)) {
+              appendSupportMsg('user', escapeHtml(q));
+              if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
+              setTimeout(() => {
+                if (typeof hideSonaliTypingBubble === 'function') hideSonaliTypingBubble();
+                appendSupportMsg('bot', buildEmotionalEmpathyHtml(me, q));
+              }, 620);
+              return;
+            }
+
+            // PRIORITY 3: Focused Topic-Specific Kundli / Astrology / Career / 5-Year / Study / Marriage
+            const focusedHtml = buildFocusedKundliHtml(me, mem, q);
+            if (focusedHtml) {
+              appendSupportMsg('user', escapeHtml(q));
+              if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
+              setTimeout(() => {
+                if (typeof hideSonaliTypingBubble === 'function') hideSonaliTypingBubble();
+                if (typeof resetSomliCheckinTimer === 'function') resetSomliCheckinTimer();
+                appendSupportMsg('bot', focusedHtml);
+              }, 720);
+              return;
+            }
+
+            // PRIORITY 4: Clean fallthrough to native Sonali DeepMind & Conversational Support!
+            return prevHandler(rawText);
+          };
+        }
+
+        const api = { version: 'v57', install, buildAdminSupportHtml, buildBiodataPdfHelpHtml, buildEmotionalEmpathyHtml, buildFocusedKundliHtml };
+        window.SonaliMasterRouterV57 = api;
+        return api;
+      })();
+
       // Expose deep-mind diagnostics safely for self-audit
       window.__kcAudit = {
-        version: 'v56',
+        version: 'v57',
         psychConceptsCount: SonaliDeepMind.getTotalConceptsCount(),
         testGreeting: () => getSmartTimeSalutation()
       };
@@ -13690,6 +13935,7 @@ function escapeHtml(str) {
         try { SonaliUniversalLifeOracleV54.install(); } catch (e) { console.error('v54:', e); }
         try { KhatikAutoExpiryV55.install(); } catch (e) { console.error('v55:', e); }
         try { KhatikV56.install(); } catch (e) { console.error('v56:', e); }
+        try { SonaliMasterRouterV57.install(); } catch (e) { console.error('v57:', e); }
         try { renderAnnouncementBanner(); } catch (e) {}
         try { updateHeaderChrome(); } catch (e) {}
         try { switchView('home'); } catch (e) { console.error('switchView:', e); }

@@ -71,6 +71,11 @@
       background-color: #10B981;
       animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
     }
+    .chat-wallpaper {
+      background-color: #EFEAE2;
+      background-image: radial-gradient(rgba(154, 52, 18, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
     .chat-scroll::-webkit-scrollbar,
     .reels-scroll::-webkit-scrollbar {
       width: 6px;
@@ -98,6 +103,7 @@
     #status-modal.hidden,
     #share-png-modal.hidden,
     #login-modal.hidden,
+    #chat-photo-modal.hidden,
     #live-msg-popup.hidden,
     .view-section.hidden {
       display: none !important;
@@ -1369,19 +1375,34 @@
 
         <!-- Left Sidebar: Online Now + Conversations (Full height on mobile when list open) -->
         <aside id="chat-sidebar" class="w-full md:w-80 lg:w-96 border-b md:border-b-0 md:border-r border-stone-200 flex flex-col bg-stone-50/50 h-full shrink-0">
-          <div class="p-4 border-b border-stone-200 bg-white">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="font-editorial text-lg font-bold text-stone-900">Live Chat</h2>
-              <span id="chat-online-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+          <div class="p-3.5 sm:p-4 border-b border-stone-200 bg-white shrink-0">
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="font-editorial text-lg font-bold text-stone-900">Messages &amp; Inbox</h2>
+              <span id="chat-online-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>0 Online</span>
               </span>
             </div>
+            <!-- Personal Inbox vs Online & All Switcher -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-stone-100 mb-2.5">
+              <button type="button" id="chat-tab-inbox" data-chat-tab="inbox" class="chat-tab-btn px-2.5 py-2 rounded-lg text-xs font-bold bg-terracotta-700 text-white shadow-sm flex items-center justify-center gap-1.5">
+                <span>💬 My Inbox</span>
+                <span id="chat-inbox-unread-pill" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold inline-flex items-center justify-center">0</span>
+              </button>
+              <button type="button" id="chat-tab-online" data-chat-tab="online" class="chat-tab-btn px-2.5 py-2 rounded-lg text-xs font-bold text-stone-700 hover:bg-white flex items-center justify-center gap-1.5">
+                <span>🟢 Online &amp; All</span>
+              </button>
+            </div>
+            <!-- Fast Chat Search -->
+            <div class="relative mb-2">
+              <input id="chat-search-input" type="text" placeholder="Search name, city or gotra..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 focus:border-terracotta-600" />
+              <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs">🔍</span>
+            </div>
             <!-- Male / Female Separation Filter in Chat -->
-            <div class="flex items-center gap-1.5 mb-2.5">
+            <div id="chat-role-filter-row" class="flex items-center gap-1.5 mb-2">
               <button type="button" data-chat-role="all" class="chat-role-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-terracotta-700 text-white">All</button>
-              <button type="button" data-chat-role="Groom" class="chat-role-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-100 text-stone-700">Grooms (Male)</button>
-              <button type="button" data-chat-role="Bride" class="chat-role-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-100 text-stone-700">Brides (Female)</button>
+              <button type="button" data-chat-role="Groom" class="chat-role-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">Grooms</button>
+              <button type="button" data-chat-role="Bride" class="chat-role-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">Brides</button>
             </div>
             <!-- Online Strip -->
             <div id="chat-online-strip" class="flex items-center gap-3 overflow-x-auto pb-1"></div>
@@ -1392,9 +1413,9 @@
         </aside>
 
         <!-- Right Pane: Active Conversation -->
-        <div id="chat-main-pane" class="hidden md:flex flex-1 flex-col bg-cream/40 min-h-0 h-full">
+        <div id="chat-main-pane" class="hidden md:flex flex-1 flex-col bg-cream/40 min-h-0 h-full overflow-hidden relative">
           <!-- Chat Header -->
-          <div id="chat-header" class="px-3 sm:px-5 py-3 bg-white border-b border-stone-200 flex items-center justify-between gap-2 sm:gap-3">
+          <div id="chat-header" class="sticky top-0 z-20 shrink-0 px-3 sm:px-5 py-3 bg-white border-b border-stone-200 shadow-xs flex items-center justify-between gap-2 sm:gap-3">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button type="button" id="btn-chat-mobile-back" class="md:hidden w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center shrink-0" aria-label="Back to members">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -1415,14 +1436,18 @@
                 <i data-lucide="phone" class="w-3.5 h-3.5"></i>
                 <span>Call</span>
               </a>
-              <button type="button" id="btn-chat-view-profile" class="hidden px-3 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-xs font-medium text-stone-700 transition-colors">
+              <button type="button" id="btn-chat-view-profile" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-xs font-semibold text-stone-700">
                 Profile
+              </button>
+              <button type="button" id="btn-chat-delete-all" title="Delete full chat from both sides" class="hidden px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold inline-flex items-center gap-1">
+                <span>🗑️</span>
+                <span class="hidden sm:inline">Delete Chat</span>
               </button>
             </div>
           </div>
 
           <!-- Messages Area -->
-          <div id="chat-messages" class="flex-1 overflow-y-auto chat-scroll p-4 sm:p-5 space-y-3.5"></div>
+          <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto chat-scroll chat-wallpaper p-3.5 sm:p-5 space-y-3"></div>
           <div id="chat-typing-indicator" class="hidden px-4 py-1.5 bg-emerald-50/90 border-t border-emerald-100 text-xs font-semibold text-emerald-800 flex items-center gap-2">
             <span class="inline-flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-bounce"></span><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-bounce" style="animation-delay:0.15s"></span><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-bounce" style="animation-delay:0.3s"></span></span>
             <span id="chat-typing-text">typing...</span>
@@ -1459,8 +1484,12 @@
                 </div>
                 <button type="button" id="chat-banner-login-btn" class="shrink-0 px-3 py-1.5 rounded-lg bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs font-semibold">Login</button>
               </div>
-              <form id="chat-form" class="p-3.5 bg-white border-t border-stone-100 flex items-center gap-2">
-            <input id="chat-input" type="text" placeholder="Type your message, share your thoughts..." disabled class="flex-1 px-4 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm disabled:bg-stone-100 disabled:text-stone-400" />
+              <form id="chat-form" class="p-2.5 sm:p-3.5 bg-white border-t border-stone-200 flex items-center gap-2 shrink-0">
+            <input id="chat-image-input" type="file" accept="image/*" class="hidden" />
+            <button type="button" id="chat-image-btn" disabled title="Upload Photo" class="shrink-0 w-10 h-10 rounded-xl bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-terracotta-800 border border-stone-200 flex items-center justify-center transition-colors disabled:opacity-40">
+              <i data-lucide="image-plus" class="w-5 h-5"></i>
+            </button>
+            <input id="chat-input" type="text" placeholder="Type a message or send photo..." disabled class="flex-1 px-4 py-2.5 rounded-xl border border-stone-300 focus:border-terracotta-600 focus:ring-2 focus:ring-terracotta-100 outline-none text-sm disabled:bg-stone-100 disabled:text-stone-400" />
             <button type="submit" id="chat-send-btn" disabled class="px-4 py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 disabled:bg-stone-300 text-white font-semibold text-sm transition-colors flex items-center gap-1.5">
               <i data-lucide="send" class="w-4 h-4"></i>
               <span class="hidden sm:inline">Send</span>
@@ -1748,10 +1777,17 @@
                   <p id="acct-subline" class="text-xs sm:text-sm text-stone-600 mt-0.5">City &bull; Profession</p>
                 </div>
               </div>
-              <button type="button" id="acct-edit-profile-btn" class="px-4 py-2 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-1.5">
-                <i data-lucide="edit-3" class="w-4 h-4"></i>
-                <span>Edit Profile &amp; Photo</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="acct-open-inbox-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="inbox" class="w-4 h-4"></i>
+                  <span>My Inbox (इनबॉक्स)</span>
+                  <span id="acct-inbox-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-white text-emerald-700 text-[11px] font-extrabold inline-flex items-center justify-center">0</span>
+                </button>
+                <button type="button" id="acct-edit-profile-btn" class="px-4 py-2 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="edit-3" class="w-4 h-4"></i>
+                  <span>Edit Profile &amp; Photo</span>
+                </button>
+              </div>
             </div>
 
             <!-- Personal Details Grid -->
@@ -2283,16 +2319,17 @@
         const combined = [];
         const seen = new Set();
         const delSet = new Set(state.deletedProfileIds || []);
-        state.userProfiles.forEach(up => {
-          if (!delSet.has(up.id) && !seen.has(up.id)) {
-            seen.add(up.id);
-            combined.push({ ...up, isSelfRegistered: true, isCloud: true });
-          }
-        });
+        // Firestore live cloudProfiles ALWAYS win over localStorage so real-time updates never go stale!
         (state.cloudProfiles || []).forEach(cp => {
           if (!delSet.has(cp.id) && !seen.has(cp.id)) {
             seen.add(cp.id);
             combined.push({ ...cp, isCloud: true, isSelfRegistered: true });
+          }
+        });
+        state.userProfiles.forEach(up => {
+          if (!delSet.has(up.id) && !seen.has(up.id)) {
+            seen.add(up.id);
+            combined.push({ ...up, isSelfRegistered: true, isCloud: true });
           }
         });
         COMMUNITY_PROFILES.forEach(cp => {
@@ -3638,6 +3675,11 @@
         closeProfileModal();
         state.activeChatPartnerId = partnerId;
         state.mobileChatOpen = true;
+        state.lastReadByPartner = state.lastReadByPartner || {};
+        state.lastReadByPartner[partnerId] = Date.now();
+        if (state.unreadCounts) state.unreadCounts[partnerId] = 0;
+        if (state.unreadPartnerIds) delete state.unreadPartnerIds[partnerId];
+        updateTotalUnreadBadges();
         const partner = findAnyProfileById(partnerId);
         if (partner) subscribeToChatRoom(partner);
         switchView('chat');
@@ -3647,31 +3689,93 @@
       function renderChatView() {
         const _cb = document.getElementById('chat-login-banner'); if (_cb) _cb.classList.toggle('hidden', !!getActiveUser());
         syncMobileChatLayout();
-        const rawPool = getCandidatePool(state.chatRoleFilter === 'all' ? 'all' : state.chatRoleFilter);
-        const pool = rawPool.map(p => ({ ...p, online: isMemberActiveNow(p) })).sort((a, b) => {
-          const ua = Number((state.unreadCounts && state.unreadCounts[a.id]) || 0);
-          const ub = Number((state.unreadCounts && state.unreadCounts[b.id]) || 0);
-          if (ub !== ua) return ub - ua;
-          if (b.online !== a.online) return (b.online ? 1 : 0) - (a.online ? 1 : 0);
-          const ca = (state.chats[a.id] && state.chats[a.id].length) ? 1 : 0;
-          const cb = (state.chats[b.id] && state.chats[b.id].length) ? 1 : 0;
-          if (cb !== ca) return cb - ca;
-          return (b.isCloud ? 1 : 0) - (a.isCloud ? 1 : 0);
+        if (!state.chatSidebarTab) state.chatSidebarTab = 'inbox';
+        state.inboxRooms = state.inboxRooms || {};
+
+        // Update Inbox vs Online tab styles
+        document.querySelectorAll('.chat-tab-btn').forEach(btn => {
+          const isAct = btn.dataset.chatTab === state.chatSidebarTab;
+          btn.className = isAct
+            ? 'chat-tab-btn px-2.5 py-2 rounded-lg text-xs font-bold bg-terracotta-700 text-white shadow-sm flex items-center justify-center gap-1.5'
+            : 'chat-tab-btn px-2.5 py-2 rounded-lg text-xs font-bold text-stone-700 hover:bg-white flex items-center justify-center gap-1.5';
         });
-        const onlineList = pool.filter(p => p.online);
+
+        const allPool = getCandidatePool(state.chatRoleFilter === 'all' ? 'all' : state.chatRoleFilter);
+        const allWithOnline = allPool.map(p => ({ ...p, online: isMemberActiveNow(p) }));
+        const onlineList = allWithOnline.filter(p => p.online);
 
         document.getElementById('chat-online-badge').innerHTML = `
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>${onlineList.length} Online</span>
         `;
 
+        // Build Personal Inbox list (everyone the user has chatted with in Firestore or locally)
+        const inboxPartnerMap = new Map();
+        const myId = getMyChatId();
+        Object.keys(state.inboxRooms || {}).forEach(pid => {
+          if (!pid || pid === myId) return;
+          const room = state.inboxRooms[pid];
+          let prof = findAnyProfileById(pid);
+          if (!prof) {
+            prof = {
+              id: pid,
+              name: room.partnerName || room.lastSenderName || 'Member',
+              role: 'Groom',
+              city: 'Khatik Samaj',
+              profession: 'Community Member',
+              compat: { overall: 85 },
+              online: false,
+              lastSeen: 'Recent'
+            };
+          }
+          inboxPartnerMap.set(pid, { ...prof, online: isMemberActiveNow(prof), _inboxMs: Number(room.updatedAtMs || 0), _roomMeta: room });
+        });
+        Object.keys(state.chats || {}).forEach(pid => {
+          if (!pid || pid === myId) return;
+          const msgs = state.chats[pid];
+          if (!Array.isArray(msgs) || msgs.length === 0) return;
+          const prof = findAnyProfileById(pid);
+          if (!prof) return;
+          const lastLocalMs = Number((msgs[msgs.length - 1] && msgs[msgs.length - 1].createdAtMs) || 1);
+          if (!inboxPartnerMap.has(pid)) {
+            inboxPartnerMap.set(pid, { ...prof, online: isMemberActiveNow(prof), _inboxMs: lastLocalMs, _roomMeta: null });
+          } else {
+            const ex = inboxPartnerMap.get(pid);
+            ex._inboxMs = Math.max(ex._inboxMs || 0, lastLocalMs);
+          }
+        });
+
+        const inboxList = Array.from(inboxPartnerMap.values()).sort((a, b) => {
+          const ua = Number((state.unreadCounts && state.unreadCounts[a.id]) || 0);
+          const ub = Number((state.unreadCounts && state.unreadCounts[b.id]) || 0);
+          if (ub !== ua) return ub - ua;
+          return Number(b._inboxMs || 0) - Number(a._inboxMs || 0);
+        });
+
+        const discoverList = allWithOnline.sort((a, b) => {
+          const ua = Number((state.unreadCounts && state.unreadCounts[a.id]) || 0);
+          const ub = Number((state.unreadCounts && state.unreadCounts[b.id]) || 0);
+          if (ub !== ua) return ub - ua;
+          if (b.online !== a.online) return (b.online ? 1 : 0) - (a.online ? 1 : 0);
+          return (b.isCloud ? 1 : 0) - (a.isCloud ? 1 : 0);
+        });
+
+        const chatSearchQ = (document.getElementById('chat-search-input')?.value || '').trim().toLowerCase();
+        const filterBySearch = (arr) => !chatSearchQ ? arr : arr.filter(p =>
+          (p.name || '').toLowerCase().includes(chatSearchQ) ||
+          (p.city || '').toLowerCase().includes(chatSearchQ) ||
+          (p.gotra || '').toLowerCase().includes(chatSearchQ) ||
+          (p.profession || '').toLowerCase().includes(chatSearchQ)
+        );
+        const activeList = filterBySearch(state.chatSidebarTab === 'inbox' ? inboxList : discoverList);
+
         if (!state.activeChatPartnerId || !findAnyProfileById(state.activeChatPartnerId)) {
-          state.activeChatPartnerId = (onlineList[0] || pool[0] || {}).id || null;
+          state.activeChatPartnerId = (inboxList[0] || onlineList[0] || discoverList[0] || {}).id || null;
         }
 
-        // Online Avatar Strip
+        // Online Avatar Strip (always shows who is Online right now)
         const strip = document.getElementById('chat-online-strip');
-        strip.innerHTML = onlineList.map(p => `
+        strip.innerHTML = onlineList.length > 0 ? onlineList.map(p => `
           <button type="button" data-select-chat="${escapeHtml(p.id)}" class="select-chat-btn flex flex-col items-center gap-1 shrink-0 group focus:outline-none">
             <div class="relative">
               <div class="rounded-full ring-2 ${p.id === state.activeChatPartnerId ? 'ring-terracotta-600 ring-offset-2' : 'ring-transparent'}">
@@ -3681,36 +3785,65 @@
             </div>
             <span class="text-[11px] text-stone-700 font-medium max-w-[56px] truncate">${escapeHtml(p.name.replace(/^Dr\.\s*/i, '').split(' ')[0])}</span>
           </button>
-        `).join('');
+        `).join('') : '<span class="text-[11px] text-stone-400 py-1">No members online right now — tap any profile in Online &amp; All to message.</span>';
 
-        // Thread List
+        // Thread List (Inbox vs Online & All)
         const threadList = document.getElementById('chat-thread-list');
-        threadList.innerHTML = pool.map(p => {
-          const active = p.id === state.activeChatPartnerId;
-          const msgs = state.chats[p.id];
-          const lastMsg = msgs && msgs.length ? msgs[msgs.length - 1] : null;
-          let preview = `${p.profession} · ${p.city}`;
-          if (lastMsg) {
-            if (lastMsg.type === 'profile_card') preview = 'Shared Profile & Mobile Card';
-            else if (lastMsg.type === 'reel_card') preview = `Shared Reel: ${lastMsg.reel.title}`;
-            else preview = lastMsg.text;
-          }
-          return `
-            <button type="button" data-select-chat="${escapeHtml(p.id)}" class="select-chat-btn w-full text-left px-4 py-3 flex items-center gap-3 transition-colors ${active ? 'bg-terracotta-50/80 border-l-4 border-terracotta-700' : 'hover:bg-white border-l-4 border-transparent'}">
-              <div class="relative shrink-0">
-                ${avatarMarkup(p, 'w-10 h-10', 'rounded-full', 'text-xs')}
-                ${p.online ? '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 online-dot"></span>' : ''}
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-sm text-stone-900 truncate">${escapeHtml(p.name)}</span>
-                  ${state.unreadPartnerIds && state.unreadPartnerIds[p.id] ? '<span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">NEW</span>' : `<span class="text-[11px] font-semibold text-terracotta-700 shrink-0">${p.compat.overall}%</span>`}
-                </div>
-                <p class="text-xs text-stone-500 truncate mt-0.5">${escapeHtml(preview)}</p>
-              </div>
-            </button>
+        if (state.chatSidebarTab === 'inbox' && activeList.length === 0) {
+          threadList.innerHTML = `
+            <div class="p-6 text-center space-y-2.5">
+              <div class="text-2xl">💬</div>
+              <div class="font-bold text-sm text-stone-900">Your Personal Inbox is Ready</div>
+              <p class="text-xs text-stone-500">जिससे भी आप चैट करेंगे या जिसका मैसेज आएगा, वो सब यहाँ परमानेंट सेव दिखेगा।</p>
+              <button type="button" id="inbox-go-online-btn" class="mt-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+                🟢 See Online &amp; All Members
+              </button>
+            </div>
           `;
-        }).join('');
+        } else {
+          threadList.innerHTML = activeList.map(p => {
+            const active = p.id === state.activeChatPartnerId;
+            const msgs = state.chats[p.id];
+            const lastMsg = msgs && msgs.length ? msgs[msgs.length - 1] : null;
+            const roomMeta = p._roomMeta || (state.inboxRooms && state.inboxRooms[p.id]) || null;
+            let preview = `${p.profession || 'Member'} · ${p.city || ''}`;
+            let timeStr = '';
+            if (lastMsg) {
+              if (lastMsg.type === 'deleted' || lastMsg.deletedForEveryone) preview = '🚫 Message deleted';
+              else if (lastMsg.type === 'image') preview = '📷 Photo';
+              else if (lastMsg.type === 'profile_card') preview = '🪪 Shared Profile & Mobile Card';
+              else if (lastMsg.type === 'reel_card') preview = `🎬 Shared Reel: ${lastMsg.reel.title}`;
+              else preview = lastMsg.text;
+              timeStr = lastMsg.time || '';
+            } else if (roomMeta && roomMeta.lastText) {
+              preview = roomMeta.lastText;
+              if (roomMeta.updatedAtMs) {
+                timeStr = new Date(roomMeta.updatedAtMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              }
+            }
+            const unreadNum = Number((state.unreadCounts && state.unreadCounts[p.id]) || (state.unreadPartnerIds && state.unreadPartnerIds[p.id] ? 1 : 0));
+            return `
+              <button type="button" data-select-chat="${escapeHtml(p.id)}" class="select-chat-btn w-full text-left px-4 py-3 flex items-center gap-3 transition-colors ${active ? 'bg-terracotta-50/80 border-l-4 border-terracotta-700' : 'hover:bg-white border-l-4 border-transparent'}">
+                <div class="relative shrink-0">
+                  ${avatarMarkup(p, 'w-10 h-10', 'rounded-full', 'text-xs')}
+                  ${p.online ? '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 online-dot"></span>' : ''}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-sm text-stone-900 truncate">${escapeHtml(p.name)}</span>
+                    ${unreadNum > 0
+                      ? `<span class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold inline-flex items-center justify-center shadow-sm shrink-0">${unreadNum > 99 ? '99+' : unreadNum}</span>`
+                      : (timeStr ? `<span class="text-[10px] font-medium text-stone-400 shrink-0">${escapeHtml(timeStr)}</span>` : `<span class="text-[11px] font-semibold text-terracotta-700 shrink-0">${(p.compat && p.compat.overall) || 85}%</span>`)}
+                  </div>
+                  <div class="flex items-center justify-between gap-2 mt-0.5">
+                    <p class="text-xs ${unreadNum > 0 ? 'text-stone-900 font-semibold' : 'text-stone-500'} truncate">${escapeHtml(preview)}</p>
+                    ${state.chatSidebarTab === 'inbox' ? `<span role="button" tabindex="0" data-delete-full-chat="${escapeHtml(p.id)}" title="Delete full chat from both sides" class="delete-full-chat-btn shrink-0 px-1.5 py-0.5 rounded-md text-[11px] text-stone-400 hover:text-rose-600 hover:bg-rose-50">🗑️</span>` : ''}
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('');
+        }
 
         // Active Conversation Pane
         const partner = findAnyProfileById(state.activeChatPartnerId);
@@ -3723,6 +3856,10 @@
         if (!partner) {
           input.disabled = true;
           sendBtn.disabled = true;
+          const _imgBtn0 = document.getElementById('chat-image-btn');
+          if (_imgBtn0) _imgBtn0.disabled = true;
+          const _delAllBtn0 = document.getElementById('btn-chat-delete-all');
+          if (_delAllBtn0) _delAllBtn0.classList.add('hidden');
           quickBar.classList.add('hidden');
           viewProfileBtn.classList.add('hidden');
           return;
@@ -3732,9 +3869,16 @@
 
         input.disabled = false;
         sendBtn.disabled = false;
+        const _imgBtn = document.getElementById('chat-image-btn');
+        if (_imgBtn) _imgBtn.disabled = false;
         quickBar.classList.remove('hidden');
         viewProfileBtn.classList.remove('hidden');
         viewProfileBtn.dataset.profileId = partner.id;
+        const _delAllBtn = document.getElementById('btn-chat-delete-all');
+        if (_delAllBtn) {
+          _delAllBtn.classList.remove('hidden');
+          _delAllBtn.dataset.partnerId = partner.id;
+        }
 
         const avatarEl = document.getElementById('chat-partner-avatar');
         avatarEl.className = 'relative w-10 h-10 rounded-full shrink-0';
@@ -3745,7 +3889,20 @@
         scorePill.textContent = `${compat.overall}% Match`;
         scorePill.classList.remove('hidden');
         document.getElementById('chat-partner-status').textContent = `${partner.online ? 'Online now' : partner.lastSeen} · ${partner.profession} · ${partner.city}`;
-        const _callBtn = document.getElementById('btn-chat-call-partner'); if (_callBtn) { const _cleanPh = String(partner.phone || '').replace(/[^+\d]/g, ''); if (_cleanPh) { _callBtn.href = 'tel:' + _cleanPh; _callBtn.classList.remove('hidden'); } else { _callBtn.classList.add('hidden'); } }
+        const _callBtn = document.getElementById('btn-chat-call-partner');
+        if (_callBtn) {
+          const _cleanPh = String(partner.phone || '').replace(/[^+\d]/g, '');
+          _callBtn.classList.remove('hidden');
+          if (_cleanPh) {
+            _callBtn.href = 'tel:' + _cleanPh;
+            _callBtn.dataset.hasPhone = '1';
+            _callBtn.classList.remove('opacity-60');
+          } else {
+            _callBtn.href = '#';
+            _callBtn.dataset.hasPhone = '0';
+            _callBtn.classList.add('opacity-60');
+          }
+        }
 
         renderChatMessages(partner);
       }
@@ -3756,6 +3913,37 @@
 
         container.innerHTML = msgs.map((m, mIdx) => {
           const isMe = m.sender === 'me';
+          const delAction = isMe
+            ? `<button type="button" data-del-everyone-id="${escapeHtml(m.docId || '')}" data-del-everyone-idx="${mIdx}" class="chat-del-everyone-btn text-[10px] text-rose-600 hover:text-rose-800 font-semibold underline ml-1" title="Delete for everyone">Delete for Everyone</button>`
+            : '';
+
+          if (m.type === 'deleted' || m.deletedForEveryone) {
+            return `
+              <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[82%] sm:max-w-md rounded-2xl px-3.5 py-2 text-xs italic text-stone-500 bg-white/80 border border-stone-200/80 shadow-xs">
+                  <span>🚫 This message was deleted</span>
+                  <span class="text-[10px] text-stone-400 ml-2">${escapeHtml(m.time || '')}</span>
+                </div>
+              </div>
+            `;
+          }
+
+          if (m.type === 'image' && m.imageData) {
+            return `
+              <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[78%] sm:max-w-xs rounded-2xl p-1.5 shadow-sm border ${
+                  isMe ? 'bg-[#D9FDD3] border-emerald-200 rounded-br-sm' : 'bg-white border-stone-200 rounded-bl-sm'
+                }">
+                  <img src="${m.imageData}" alt="Shared photo" class="chat-zoom-img w-full max-h-64 object-cover rounded-xl cursor-pointer hover:opacity-95 transition-opacity" />
+                  ${m.text ? `<div class="px-2 pt-1.5 text-xs text-stone-800 break-words">${escapeHtml(m.text)}</div>` : ''}
+                  <div class="flex items-center justify-end gap-2 px-1.5 pt-1">
+                    <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' <span class="text-sky-600 font-bold">&check;&check;</span>' : ''}</span>
+                    ${delAction}
+                  </div>
+                </div>
+              </div>
+            `;
+          }
 
           if (m.type === 'profile_card' && m.profile) {
             const pr = m.profile;
@@ -3777,9 +3965,11 @@
                     ${pr.phone ? `<div><span class="text-stone-500">Mobile:</span> <span class="font-semibold text-emerald-700">${escapeHtml(pr.phone)}</span></div>` : ''}
                     <div><span class="text-stone-500">Education:</span> <span class="font-medium text-stone-900">${escapeHtml(pr.education)}</span></div>
                     <div><span class="text-stone-500">Profession:</span> <span class="font-medium text-stone-900">${escapeHtml(pr.profession)}</span></div>
-                    <div><span class="text-stone-500">Mindset:</span> ${escapeHtml(pr.comm)} &middot; ${escapeHtml(pr.balance)}</div>
                     <p class="italic text-stone-600 pt-1 border-t border-stone-100">"${escapeHtml(pr.bio)}"</p>
-                    <div class="text-[10px] text-stone-400 text-right">${escapeHtml(m.time)}</div>
+                    <div class="flex items-center justify-end gap-2 text-[10px] text-stone-400">
+                      <span>${escapeHtml(m.time || '')}</span>
+                      ${delAction}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -3793,15 +3983,16 @@
                 <div class="max-w-xs rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden">
                   <div class="px-3.5 py-2 bg-stone-900 text-amber-100 text-[11px] font-semibold flex items-center justify-between">
                     <span>Shared Community Reel</span>
-                    <span>${escapeHtml(rl.topic)}</span>
+                    <span>${escapeHtml(rl.topic || 'Community')}</span>
                   </div>
                   <div class="p-3.5 space-y-1.5">
                     <div class="font-semibold text-sm text-stone-900">${escapeHtml(rl.title)}</div>
-                    <p class="text-xs text-stone-600 line-clamp-2">${escapeHtml(rl.caption)}</p>
+                    <p class="text-xs text-stone-600 line-clamp-2">${escapeHtml(rl.caption || '')}</p>
                     <div class="flex items-center justify-between pt-2">
                       <span class="text-[11px] text-stone-400">By ${escapeHtml(rl.authorName)}</span>
                       <button type="button" data-open-reel="${escapeHtml(rl.id)}" class="home-reel-story text-xs font-semibold text-terracotta-700 hover:underline">Watch Reel</button>
                     </div>
+                    ${isMe ? `<div class="text-right pt-1">${delAction}</div>` : ''}
                   </div>
                 </div>
               </div>
@@ -3810,15 +4001,15 @@
 
           return `
             <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-              <div class="max-w-[82%] sm:max-w-md rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+              <div class="max-w-[84%] sm:max-w-md rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-xs border ${
                 isMe
-                  ? 'bg-terracotta-700 text-white rounded-br-sm'
-                  : 'bg-white text-stone-800 border border-stone-200/80 rounded-bl-sm'
+                  ? 'bg-[#D9FDD3] text-stone-900 border-emerald-200/80 rounded-br-sm'
+                  : 'bg-white text-stone-800 border-stone-200/80 rounded-bl-sm'
               }">
-                <div class="break-words">${escapeHtml(m.text)}</div>
+                <div class="break-words whitespace-pre-wrap">${escapeHtml(m.text)}</div>
                 <div class="flex items-center justify-end gap-2 mt-1">
-                  <span class="text-[10px] ${isMe ? 'text-amber-100/90' : 'text-stone-400'}">${escapeHtml(m.time)}${isMe ? ' &check;&check;' : ''}</span>
-                  ${isMe ? `<button type="button" data-del-msg-id="${escapeHtml(m.docId || '')}" data-del-msg-idx="${mIdx}" class="chat-del-msg-btn text-[10px] text-amber-200 hover:text-white underline" title="Delete message">Delete</button>` : ''}
+                  <span class="text-[10px] text-stone-500">${escapeHtml(m.time || '')}${isMe ? ' <span class="text-sky-600 font-bold">&check;&check;</span>' : ''}</span>
+                  ${delAction}
                 </div>
               </div>
             </div>
@@ -3872,6 +4063,8 @@
             return;
           }
           msgs.push({ sender: 'me', type: 'profile_card', profile: { ...user }, time: nowTimeLabel() });
+        } else if (kind === 'image') {
+          msgs.push({ sender: 'me', type: 'image', imageData: payload, text: '', time: nowTimeLabel(), createdAtMs: Date.now() });
         } else if (kind === 'reel_card') {
           msgs.push({ sender: 'me', type: 'reel_card', reel: payload, time: nowTimeLabel() });
         } else {
@@ -4094,23 +4287,49 @@
         if (state.adminSubtab === 'chats') {
           const clList = document.getElementById('admin-chatlogs-list');
           const clSum = document.getElementById('admin-chatlogs-summary');
-          const logs = state.chatLogs || [];
-          if (clSum) clSum.textContent = `${logs.length} messages recorded`;
+          const logs = (state.chatLogs || []).slice().sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+          // Group by roomId so Admin can inspect every pair's complete recorded conversation
+          const roomMap = new Map();
+          logs.forEach(m => {
+            const key = m.roomId || [m.senderName, m.partnerName].sort().join('__');
+            if (!roomMap.has(key)) {
+              roomMap.set(key, {
+                pairTitle: `${m.senderName || 'Member'} ↔ ${m.partnerName || 'Member'}`,
+                latestMs: Number(m.createdAtMs || 0),
+                latestTime: m.time || '',
+                messages: []
+              });
+            }
+            roomMap.get(key).messages.push(m);
+          });
+          const threads = Array.from(roomMap.values()).sort((a, b) => b.latestMs - a.latestMs);
+          if (clSum) clSum.textContent = `${threads.length} conversations • ${logs.length} recorded messages (Permanent)`;
           if (clList) {
-            clList.innerHTML = logs.length === 0
-              ? '<div class="p-6 text-center text-xs text-stone-500 bg-stone-50 rounded-2xl">No live chat messages recorded yet. Messages will appear here in real time as members chat.</div>'
-              : logs.map(m => `
-                <div class="p-3 rounded-xl border border-stone-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                  <div class="min-w-0">
-                    <div class="font-semibold text-stone-900">
-                      <span class="text-terracotta-700">${escapeHtml(m.senderName || 'Member')}</span>
-                      <span class="text-stone-400 mx-1">&rarr;</span>
-                      <span class="text-indigo-700">${escapeHtml(m.partnerName || 'Member')}</span>
-                    </div>
-                    <div class="text-stone-700 mt-0.5 break-words">${escapeHtml(m.text || '')}</div>
+            clList.innerHTML = threads.length === 0
+              ? '<div class="p-6 text-center text-xs text-stone-500 bg-stone-50 rounded-2xl">No live chat messages recorded yet. Every conversation between members appears here in real time.</div>'
+              : threads.map(th => `
+                <details open class="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-xs">
+                  <summary class="px-4 py-3 bg-stone-50 hover:bg-stone-100 cursor-pointer flex items-center justify-between gap-2 text-xs font-bold text-stone-900">
+                    <span class="truncate">💬 ${escapeHtml(th.pairTitle)}</span>
+                    <span class="shrink-0 inline-flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${th.messages.length} msgs</span>
+                      <span class="text-[10px] text-stone-400 font-normal">${escapeHtml(th.latestTime)}</span>
+                    </span>
+                  </summary>
+                  <div class="divide-y divide-stone-100 max-h-72 overflow-y-auto">
+                    ${th.messages.slice().reverse().map(m => `
+                      <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+                        <div class="min-w-0">
+                          <span class="font-bold text-terracotta-700">${escapeHtml(m.senderName || 'Member')}</span>
+                          <span class="text-stone-400 mx-1">&rarr;</span>
+                          <span class="font-semibold text-indigo-700">${escapeHtml(m.partnerName || 'Member')}</span>:
+                          <span class="text-stone-800 break-words ml-1">${escapeHtml(m.text || '')}</span>
+                        </div>
+                        <span class="text-[10px] text-stone-400 shrink-0">${escapeHtml(m.time || '')}</span>
+                      </div>
+                    `).join('')}
                   </div>
-                  <span class="text-[11px] text-stone-400 shrink-0">${escapeHtml(m.time || '')}</span>
-                </div>
+                </details>
               `).join('');
           }
         }
@@ -4471,15 +4690,18 @@
       function updateTotalUnreadBadges() {
         const counts = state.unreadCounts || {};
         const total = Object.values(counts).reduce((sum, n) => sum + Number(n || 0), 0);
-        const dot = document.getElementById('bottom-nav-chat-dot');
-        if (dot) {
-          dot.textContent = total > 99 ? '99+' : String(total);
-          dot.classList.toggle('hidden', total <= 0);
-        }
+        const badgeText = total > 99 ? '99+' : String(total);
+        ['bottom-nav-chat-dot', 'chat-inbox-unread-pill', 'acct-inbox-badge'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = badgeText;
+            el.classList.toggle('hidden', total <= 0);
+          }
+        });
         const navPill = document.getElementById('nav-online-count');
         if (navPill) {
           if (total > 0) {
-            navPill.textContent = `${total} NEW`;
+            navPill.textContent = `${badgeText} New Msg`;
           } else {
             const liveOnline = getAllMembers().filter(isMemberActiveNow).length;
             navPill.textContent = `${liveOnline} Online`;
@@ -4709,6 +4931,8 @@
                   sender: d.senderId === myId ? 'me' : 'partner',
                   type: d.type || 'text',
                   text: d.text || '',
+                  imageData: d.imageData || '',
+                  deletedForEveryone: !!d.deletedForEveryone,
                   profile: d.profile || null,
                   reel: d.reel || null,
                   time: d.time || '',
@@ -4743,12 +4967,30 @@
         state.lastNotifiedRoomMs = state.lastNotifiedRoomMs || {};
         let _inboxBootstrapped = false;
         try {
+          state.inboxRooms = state.inboxRooms || {};
           state.inboxUnsub = db.collection('chats')
             .where('participants', 'array-contains', myId)
-            .limit(50)
+            .limit(100)
             .onSnapshot((snap) => {
               const isInitial = !_inboxBootstrapped;
               _inboxBootstrapped = true;
+              let inboxChanged = true;
+              const freshRooms = {};
+              snap.forEach(doc => {
+                const d = doc.data();
+                if (!d || !Array.isArray(d.participants)) return;
+                const otherId = d.participants.find(x => x !== myId);
+                if (!otherId) return;
+                freshRooms[otherId] = {
+                  roomId: doc.id,
+                  lastSenderId: d.lastSenderId || '',
+                  lastSenderName: d.lastSenderName || '',
+                  partnerName: (d.lastSenderId === otherId ? d.lastSenderName : (d.partnerName || '')),
+                  lastText: d.lastText || '',
+                  updatedAtMs: Number(d.updatedAtMs || 0)
+                };
+              });
+              state.inboxRooms = freshRooms;
               snap.docChanges().forEach(change => {
                 const d = change.doc.data();
                 if (!d || !Array.isArray(d.participants)) return;
@@ -4762,9 +5004,10 @@
                 state.lastNotifiedRoomMs[change.doc.id] = msgMs;
 
                 if (d.lastSenderId && d.lastSenderId !== myId) {
-                  // On initial page load, only notify if message is very recent (< 2 mins)
+                  // On initial page load, show unread if received in last 24h and not yet read; play sound only if < 2 mins
                   const isFresh = (Date.now() - msgMs) < 120000;
-                  if (isInitial && !isFresh) return;
+                  const lastReadMs = Number((state.lastReadByPartner && state.lastReadByPartner[otherId]) || 0);
+                  if (isInitial && msgMs <= lastReadMs) return;
 
                   const isViewingThisPartner = (state.currentView === 'chat' && state.activeChatPartnerId === otherId && state.mobileChatOpen !== false);
                   if (!isViewingThisPartner) {
@@ -4779,11 +5022,11 @@
                       showIncomingMessagePopup(otherId, senderLabel, d.lastText || 'Sent you a message');
                     }
                   }
-                  if (state.currentView === 'chat') {
-                    renderChatView();
-                  }
                 }
               });
+              if (inboxChanged && state.currentView === 'chat') {
+                renderChatView();
+              }
             }, () => {});
         } catch (_) {}
       }
@@ -4810,6 +5053,9 @@
             p.photo = await compressImageForCloud(p.photo || '', 160, 0.65);
             cleanMsg.profile = p;
           }
+          if (msgObj.type === 'image' && msgObj.imageData) {
+            cleanMsg.imageData = await compressImageForCloud(msgObj.imageData, 720, 0.72);
+          }
           if (msgObj.type === 'reel_card' && msgObj.reel) {
             cleanMsg.reel = {
               id: msgObj.reel.id,
@@ -4819,11 +5065,23 @@
             };
           }
           // Update room metadata for instant cross-device inbox & notifications
-          const summaryText = msgObj.type === 'profile_card'
-            ? 'Shared Profile & Mobile Card'
-            : (msgObj.type === 'reel_card' ? 'Shared a Community Reel' : (msgObj.text || ''));
+          const summaryText = msgObj.type === 'image'
+            ? '📷 Photo'
+            : (msgObj.type === 'profile_card'
+              ? 'Shared Profile & Mobile Card'
+              : (msgObj.type === 'reel_card' ? 'Shared a Community Reel' : (msgObj.text || '')));
+          state.inboxRooms = state.inboxRooms || {};
+          state.inboxRooms[partner.id] = {
+            roomId,
+            lastSenderId: myId,
+            lastSenderName: me ? me.name : 'Community Member',
+            partnerName: partner.name || 'Member',
+            lastText: summaryText.slice(0, 120),
+            updatedAtMs: nowMs
+          };
           await db.collection('chats').doc(roomId).set({
             participants: [myId, partner.id],
+            partnerName: partner.name || 'Member',
             lastSenderId: myId,
             lastSenderName: me ? me.name : 'Community Member',
             lastText: summaryText.slice(0, 120),
@@ -4850,6 +5108,113 @@
           }).catch(() => {});
         } catch (err) {
           console.warn('Cloud chat send fallback:', err && err.message);
+        }
+      }
+
+
+      async function deleteMessageForEveryone(partner, msgId, localIndex) {
+        if (!partner) return;
+        const ok = window.confirm('Delete this message / photo for EVERYONE (both sides)?\nक्या यह मैसेज/फोटो दोनों तरफ से डिलीट करें?');
+        if (!ok) return;
+        const msgs = state.chats[partner.id] || [];
+        const target = (msgId && msgs.find(m => m.docId === msgId)) || msgs[localIndex];
+        if (target) {
+          target.type = 'deleted';
+          target.deletedForEveryone = true;
+          target.text = '🚫 This message was deleted';
+          target.imageData = '';
+          target.profile = null;
+          target.reel = null;
+        }
+        saveState();
+        renderChatMessages(partner);
+        if (db && msgId) {
+          try {
+            const roomId = getChatRoomId(getMyChatId(), partner.id);
+            await db.collection('chats').doc(roomId).collection('messages').doc(msgId).set({
+              type: 'deleted',
+              deletedForEveryone: true,
+              text: '🚫 This message was deleted',
+              imageData: '',
+              profile: null,
+              reel: null
+            }, { merge: true });
+            await db.collection('chats').doc(roomId).set({
+              lastText: '🚫 Message deleted'
+            }, { merge: true });
+          } catch (err) {
+            console.warn('Delete for everyone sync error:', err && err.message);
+          }
+        }
+        showToast('Deleted for everyone (दोनों तरफ से डिलीट हो गया)।', 'success');
+      }
+
+      async function deleteFullChatBothSides(partnerId) {
+        if (!partnerId) return;
+        const partner = findAnyProfileById(partnerId) || { id: partnerId, name: 'this member' };
+        const ok = window.confirm(`Delete ENTIRE chat with ${partner.name} from BOTH sides?\nक्या ${partner.name} के साथ पूरी चैट दोनों तरफ से हमेशा के लिए डिलीट करें?`);
+        if (!ok) return;
+        // Clear local state immediately for snappy UX
+        if (state.chats) delete state.chats[partnerId];
+        if (state.inboxRooms) delete state.inboxRooms[partnerId];
+        if (state.unreadCounts) delete state.unreadCounts[partnerId];
+        if (state.unreadPartnerIds) delete state.unreadPartnerIds[partnerId];
+        if (state.activeChatPartnerId === partnerId) {
+          state.activeChatPartnerId = null;
+          state.mobileChatOpen = false;
+        }
+        saveState();
+        updateTotalUnreadBadges();
+        renderChatView();
+        // Delete all messages + room doc in Firestore so it disappears from BOTH sides in real time
+        if (db) {
+          try {
+            const roomId = getChatRoomId(getMyChatId(), partnerId);
+            const snap = await db.collection('chats').doc(roomId).collection('messages').get();
+            const batchSize = 400;
+            const docs = snap.docs || [];
+            for (let i = 0; i < docs.length; i += batchSize) {
+              const batch = db.batch();
+              docs.slice(i, i + batchSize).forEach(d => batch.delete(d.ref));
+              await batch.commit();
+            }
+            await db.collection('chats').doc(roomId).delete();
+          } catch (err) {
+            console.warn('Full chat delete sync error:', err && err.message);
+          }
+        }
+        showToast('Entire chat deleted from both sides (पूरी चैट दोनों तरफ से डिलीट हो गई)।', 'success');
+      }
+
+      async function forceLiveCloudRefresh(silent = true) {
+        if (!db) return;
+        try {
+          const snap = await db.collection('profiles').limit(1000).get({ source: 'server' });
+          const list = [];
+          snap.forEach(doc => {
+            const d = doc.data();
+            if (d && d.id && d.name) list.push({ ...d, isCloud: true });
+          });
+          list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+          state.cloudProfiles = list;
+          const allNow = getAllMembers();
+          const gCount = allNow.filter(m => m.role === 'Groom' && m.gender !== 'Female').length;
+          const bCount = allNow.filter(m => m.role === 'Bride' && m.gender !== 'Male').length;
+          const oCount = allNow.filter(isMemberActiveNow).length;
+          const elT = document.getElementById('stat-total-count'); if (elT) elT.textContent = String(allNow.length);
+          const elG = document.getElementById('stat-groom-count'); if (elG) elG.textContent = String(gCount);
+          const elB = document.getElementById('stat-bride-count'); if (elB) elB.textContent = String(bCount);
+          const elO = document.getElementById('stat-online-count'); if (elO) elO.textContent = String(oCount);
+          updateCloudBadge('live', `Live Sync (${allNow.length})`);
+          updateHeaderChrome();
+          updateTotalUnreadBadges();
+          if (state.currentView === 'home') renderHomeView();
+          if (state.currentView === 'matches') renderMatchesView();
+          if (state.currentView === 'chat') renderChatView();
+          if (state.currentView === 'admin') renderAdminView();
+          if (!silent) showToast(`Synced ${allNow.length} live profiles from server!`, 'success');
+        } catch (err) {
+          if (!silent) showToast('Sync check completed (cached).', 'info');
         }
       }
 
@@ -4887,29 +5252,43 @@
             window._kcPresenceBound = true;
             document.addEventListener('visibilitychange', () => {
               if (getActiveUser()) updateMyPresence(!document.hidden);
+              if (!document.hidden) forceLiveCloudRefresh(true);
             });
             window.addEventListener('pagehide', () => {
               if (getActiveUser()) updateMyPresence(false);
             });
           }
 
-          // 1. Live Community Profiles Listener
-          db.collection('profiles').limit(250).onSnapshot((snap) => {
+          // 1. Live Community Profiles Listener (Instant Real-Time Sync across Web & Android APK)
+          db.collection('profiles').limit(1000).onSnapshot({ includeMetadataChanges: false }, (snap) => {
             const list = [];
             snap.forEach(doc => {
               const d = doc.data();
               if (d && d.id && d.name) list.push({ ...d, isCloud: true });
             });
+            list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
             state.cloudProfiles = list;
-            updateCloudBadge('live', `Firebase Live (${list.length + 160})`);
+            const totalLive = getAllMembers().length;
+            updateCloudBadge('live', `Live Sync (${totalLive})`);
             // Auto-ensure reels for cloud profiles
             list.forEach((cp, idx) => {
               if (!state.reels.some(r => r.authorId === cp.id)) {
                 state.reels.unshift(buildReelFromProfile(cp, idx));
               }
             });
-            list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+            // Always update Home stat counters immediately even if user is on another view!
+            try {
+              const allNow = getAllMembers();
+              const gCount = allNow.filter(m => m.role === 'Groom' && m.gender !== 'Female').length;
+              const bCount = allNow.filter(m => m.role === 'Bride' && m.gender !== 'Male').length;
+              const oCount = allNow.filter(isMemberActiveNow).length;
+              const elT = document.getElementById('stat-total-count'); if (elT) elT.textContent = String(allNow.length);
+              const elG = document.getElementById('stat-groom-count'); if (elG) elG.textContent = String(gCount);
+              const elB = document.getElementById('stat-bride-count'); if (elB) elB.textContent = String(bCount);
+              const elO = document.getElementById('stat-online-count'); if (elO) elO.textContent = String(oCount);
+            } catch (_) {}
             updateHeaderChrome();
+            updateTotalUnreadBadges();
             if (state.currentView === 'home') renderHomeView();
             if (state.currentView === 'matches') renderMatchesView();
             if (state.currentView === 'chat') renderChatView();
@@ -4950,7 +5329,7 @@
           }, () => {});
 
           // 2c. Live Chat Logs & Activity Logs Listeners (for Admin)
-          db.collection('chat_logs').limit(150).onSnapshot((snap) => {
+          db.collection('chat_logs').limit(300).onSnapshot((snap) => {
             const logs = [];
             snap.forEach(doc => { const d = doc.data(); if (d) logs.push(d); });
             logs.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
@@ -5476,23 +5855,47 @@
             showToast('25-Point Biodata text copied! Paste on WhatsApp.', 'success');
           } catch (_) { showToast('Copy not supported.', 'info'); }
         });
+        document.getElementById('share-png-download-btn')?.addEventListener('click', (e) => {
+          if (!_currentSharePngDataUrl || !_currentShareProfile) return;
+          const safeName = String(_currentShareProfile.name || 'Member').replace(/[^A-Za-z0-9]+/g, '_');
+          const fileName = `KhatikConnect_${safeName}_Biodata.png`;
+          if (window.KhatikAndroid && typeof window.KhatikAndroid.savePng === 'function') {
+            e.preventDefault();
+            try {
+              window.KhatikAndroid.savePng(_currentSharePngDataUrl, fileName);
+              showToast('PNG Biodata Card saved to Phone Gallery (Pictures/KhatikConnect)!', 'success');
+            } catch (err) {
+              showToast('Could not save PNG card.', 'error');
+            }
+          }
+        });
         document.getElementById('share-png-native-btn')?.addEventListener('click', async () => {
           if (!_currentSharePngDataUrl || !_currentShareProfile) return;
           const safeName = String(_currentShareProfile.name || 'Member').replace(/[^A-Za-z0-9]+/g, '_');
+          const fileName = `KhatikConnect_${safeName}_Biodata.png`;
+          const caption = `KhatikConnect App Profile: ${_currentShareProfile.name} (${_currentShareProfile.city || ''})\nhttps://meeradevifzd7-commits.github.io/khatikconnect/`;
+          // 1. Native Android APK Share (WhatsApp / System Share Sheet with PNG image attached!)
+          if (window.KhatikAndroid && typeof window.KhatikAndroid.sharePng === 'function') {
+            try {
+              window.KhatikAndroid.sharePng(_currentSharePngDataUrl, fileName, caption);
+              return;
+            } catch (_) {}
+          }
+          // 2. Modern Mobile Web Share API
           try {
             const res = await fetch(_currentSharePngDataUrl);
             const blob = await res.blob();
-            const file = new File([blob], `KhatikConnect_${safeName}_Biodata.png`, { type: 'image/png' });
+            const file = new File([blob], fileName, { type: 'image/png' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({
                 files: [file],
                 title: `${_currentShareProfile.name} — KhatikConnect Biodata`,
-                text: `KhatikConnect App Profile: ${_currentShareProfile.name} (${_currentShareProfile.city || ''})\nhttps://meeradevifzd7-commits.github.io/khatikconnect/`
+                text: caption
               });
               return;
             }
           } catch (_) {}
-          // Fallback: trigger PNG download + open WhatsApp text share
+          // 3. Fallback: trigger PNG download
           const dl = document.getElementById('share-png-download-btn');
           if (dl) dl.click();
           showToast('PNG Card downloaded! Attach it on WhatsApp to share.', 'success');
@@ -5511,6 +5914,128 @@
           inp.type = inp.type === 'password' ? 'text' : 'password';
         });
         document.getElementById('btn-switch-profile').addEventListener('click', () => switchView('account'));
+        // Personal Inbox vs Online & All tabs
+        document.querySelectorAll('.chat-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.chatSidebarTab = btn.dataset.chatTab || 'inbox';
+            renderChatView();
+          });
+        });
+        document.getElementById('chat-thread-list')?.addEventListener('click', (e) => {
+          if (e.target.closest('#inbox-go-online-btn')) {
+            state.chatSidebarTab = 'online';
+            renderChatView();
+          }
+        });
+        // Instant Chat Search
+        document.getElementById('chat-search-input')?.addEventListener('input', () => {
+          renderChatView();
+        });
+        // Chat Photo Upload (compressed fast upload + instant preview)
+        document.getElementById('chat-image-btn')?.addEventListener('click', () => {
+          if (!getActiveUser()) {
+            showToast('Please login first to send photos in chat.', 'info');
+            openLoginModal();
+            return;
+          }
+          document.getElementById('chat-image-input')?.click();
+        });
+        document.getElementById('chat-image-input')?.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            showToast('Please select a valid photo (JPG/PNG).', 'error');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = async () => {
+            try {
+              const compressed = await compressImageForCloud(reader.result, 720, 0.72);
+              sendChatMessage(compressed, 'image');
+            } catch (_) {
+              sendChatMessage(reader.result, 'image');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+        // Delete for Everyone + Image Lightbox Zoom inside #chat-messages
+        document.getElementById('chat-messages')?.addEventListener('click', (e) => {
+          const delEv = e.target.closest('.chat-del-everyone-btn');
+          if (delEv) {
+            const msgId = delEv.dataset.delEveryoneId || '';
+            const idx = Number(delEv.dataset.delEveryoneIdx);
+            const partner = findAnyProfileById(state.activeChatPartnerId);
+            if (partner) deleteMessageForEveryone(partner, msgId, idx);
+            return;
+          }
+          const zoomImg = e.target.closest('.chat-zoom-img');
+          if (zoomImg) {
+            const pm = document.getElementById('chat-photo-modal');
+            const pi = document.getElementById('chat-photo-modal-img');
+            if (pm && pi) {
+              pi.src = zoomImg.src;
+              pm.classList.remove('hidden');
+              pm.classList.add('flex');
+            }
+          }
+        });
+        document.getElementById('chat-photo-modal-close')?.addEventListener('click', () => {
+          const pm = document.getElementById('chat-photo-modal');
+          if (pm) { pm.classList.add('hidden'); pm.classList.remove('flex'); }
+        });
+        document.getElementById('chat-photo-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'chat-photo-modal') {
+            e.currentTarget.classList.add('hidden');
+            e.currentTarget.classList.remove('flex');
+          }
+        });
+        // Delete Full Chat (Both Sides) from Chat Header or Inbox row
+        document.getElementById('btn-chat-delete-all')?.addEventListener('click', () => {
+          const pid = state.activeChatPartnerId;
+          if (pid) deleteFullChatBothSides(pid);
+        });
+        document.getElementById('chat-thread-list')?.addEventListener('click', (e) => {
+          const delFull = e.target.closest('.delete-full-chat-btn');
+          if (delFull) {
+            e.stopPropagation();
+            e.preventDefault();
+            const pid = delFull.dataset.deleteFullChat;
+            if (pid) deleteFullChatBothSides(pid);
+          }
+        }, true);
+        // Tap Live Sync badge anytime for instant server refresh
+        document.getElementById('cloud-sync-badge')?.addEventListener('click', () => {
+          forceLiveCloudRefresh(false);
+        });
+        document.getElementById('acct-open-inbox-btn')?.addEventListener('click', () => {
+          state.chatSidebarTab = 'inbox';
+          state.mobileChatOpen = false;
+          switchView('chat');
+        });
+        document.getElementById('btn-chat-call-partner')?.addEventListener('click', (e) => {
+          const btn = e.currentTarget;
+          if (btn.dataset.hasPhone === '0') {
+            e.preventDefault();
+            showToast('This member has not added a public phone number yet. Send a message here!', 'info');
+          }
+        });
+        // Live 30s online-status & stats refresh so Web & APK stay real-time
+        if (!window._kcLiveStatsTimer) {
+          window._kcLiveStatsTimer = setInterval(() => {
+            try {
+              const allNow = getAllMembers();
+              const oCount = allNow.filter(isMemberActiveNow).length;
+              const elO = document.getElementById('stat-online-count');
+              if (elO) elO.textContent = String(oCount);
+              updateTotalUnreadBadges();
+              if (state.currentView === 'chat') {
+                const badge = document.getElementById('chat-online-badge');
+                if (badge) badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${oCount} Online</span>`;
+              }
+            } catch (_) {}
+          }, 30000);
+        }
 
         // Hero Create Buttons & Home CTAs
         document.getElementById('hero-create-groom').addEventListener('click', () => {
@@ -6432,7 +6957,14 @@
   </div>
 
   <!-- Cross-Device Login Modal (Mobile Number + Password/PIN) -->
-  <div id="login-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
+      <!-- Chat Photo Lightbox Modal -->
+    <div id="chat-photo-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-stone-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="relative max-w-2xl w-full flex flex-col items-center gap-3">
+        <button type="button" id="chat-photo-modal-close" class="self-end px-3.5 py-1.5 rounded-full bg-white/95 text-stone-900 text-xs font-bold shadow">✕ Close</button>
+        <img id="chat-photo-modal-img" src="" alt="Chat Photo" class="max-h-[80vh] max-w-full rounded-2xl shadow-2xl border-2 border-white/20 object-contain" />
+      </div>
+    </div>
+    <div id="login-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl shadow-2xl border border-stone-200 w-full max-w-md max-h-[90dvh] overflow-y-auto">
       <div class="bg-gradient-to-r from-terracotta-700 to-amber-700 px-6 py-5 text-white flex items-center justify-between">
         <div>

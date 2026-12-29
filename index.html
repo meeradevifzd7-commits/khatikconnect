@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="kc-app-version" content="v67">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#9A3412" />
@@ -369,6 +370,34 @@
     }
 
   </style>
+
+  <style id="kc-v67-print-style">
+    @media print {
+      body > *:not(#kc-clean-report-modal) { display: none !important; }
+      #kc-clean-report-modal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #kc-clean-report-modal .no-print { display: none !important; }
+      #kc-clean-report-scroll {
+        overflow: visible !important;
+        max-height: none !important;
+        height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-100 selection:text-terracotta-800">
 
@@ -2509,19 +2538,55 @@
       <video id="vc-remote-video" autoplay playsinline class="hidden fixed inset-0 w-full h-full object-cover z-0"></video>
       <video id="vc-local-video" autoplay muted playsinline class="hidden fixed top-14 right-3 w-24 h-36 rounded-2xl object-cover border-2 border-white/80 shadow-xl z-20 bg-black"></video>
 
-      <!-- Incoming Ringing Controls -->
-      <div id="vc-incoming-controls" class="hidden relative z-20 flex items-center justify-center gap-8 mb-6">
-        <button type="button" id="vc-decline-btn" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-2xl flex items-center justify-center shadow-xl active:scale-95">✕</button>
-        <button type="button" id="vc-accept-btn" class="w-16 h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-2xl flex items-center justify-center shadow-xl active:scale-95">📞</button>
+      <!-- Incoming Ringing Controls (v66 Crisp SVG Icons) -->
+      <div id="vc-incoming-controls" class="hidden relative z-20 flex items-center justify-center gap-12 mb-6">
+        <div class="flex flex-col items-center gap-1.5">
+          <button type="button" id="vc-decline-btn" aria-label="Decline Call" title="Decline Call" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center shadow-2xl ring-4 ring-rose-500/30 active:scale-95 transition-transform">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+          </button>
+          <span class="text-[11px] font-semibold text-rose-200">Decline</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <button type="button" id="vc-accept-btn" aria-label="Accept Call" title="Accept Call" class="w-16 h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xl ring-4 ring-emerald-400/40 animate-pulse active:scale-95 transition-transform">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          </button>
+          <span class="text-[11px] font-semibold text-emerald-200">Accept</span>
+        </div>
       </div>
 
-      <!-- Active / Outgoing Controls -->
-      <div id="vc-active-controls" class="relative z-20 flex flex-col items-center gap-4 mb-4">
-        <div class="flex items-center justify-center gap-6">
-          <button type="button" id="vc-mute-btn" class="w-14 h-14 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl flex items-center justify-center shadow-md" title="Mute / Unmute">🎙️</button>
-          <button type="button" id="vc-cam-btn" class="hidden w-14 h-14 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl flex items-center justify-center shadow-md" title="Camera On / Off">📷</button>
-          <button type="button" id="vc-flip-cam-btn" title="Flip Camera" class="hidden w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg flex items-center justify-center">🔄</button>
-          <button type="button" id="vc-end-btn" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-2xl flex items-center justify-center shadow-xl active:scale-95" title="End Call">📵</button>
+      <!-- Active / Outgoing Controls (v66 Crisp SVG Icons + Labels) -->
+      <div id="vc-active-controls" class="relative z-20 flex flex-col items-center gap-4 mb-4 w-full max-w-sm">
+        <div class="flex items-center justify-center gap-4 sm:gap-5 px-4 py-3 rounded-3xl bg-black/35 backdrop-blur-md border border-white/10">
+          <div class="flex flex-col items-center gap-1">
+            <button type="button" id="vc-mute-btn" class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shadow-md active:scale-95 transition-all" title="Mute / Unmute" aria-label="Mute or Unmute">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <span id="vc-mute-lbl" class="text-[10px] font-semibold text-white/80">Mute</span>
+          </div>
+          <div id="vc-cam-wrap" class="flex flex-col items-center gap-1">
+            <button type="button" id="vc-cam-btn" class="hidden w-[52px] h-[52px] rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shadow-md active:scale-95 transition-all" title="Camera On / Off" aria-label="Camera On or Off">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </button>
+            <span id="vc-cam-lbl" class="hidden text-[10px] font-semibold text-white/80">Camera</span>
+          </div>
+          <div id="vc-flip-wrap" class="flex flex-col items-center gap-1">
+            <button type="button" id="vc-flip-cam-btn" title="Flip Camera" aria-label="Flip Camera" class="hidden w-[52px] h-[52px] rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shadow-md active:scale-95 transition-all">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <span id="vc-flip-lbl" class="hidden text-[10px] font-semibold text-white/80">Flip</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <button type="button" id="vc-speaker-btn" class="w-[52px] h-[52px] rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shadow-md active:scale-95 transition-all" title="Speaker On / Off" aria-label="Speaker">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <span id="vc-speaker-lbl" class="text-[10px] font-semibold text-white/80">Speaker</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <button type="button" id="vc-end-btn" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center shadow-2xl ring-4 ring-rose-500/30 active:scale-95 transition-transform" title="End Call" aria-label="End Call">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+            </button>
+            <span class="text-[10px] font-semibold text-rose-200">End</span>
+          </div>
         </div>
         <a id="vc-fallback-sim-btn" href="tel:" class="hidden text-[11px] text-emerald-200 underline hover:text-white">📱 Partner offline? Tap for Normal SIM Call</a>
       </div>
@@ -2582,7 +2647,7 @@
     </button>
 
     <!-- Sonali (खटिक सदस्य) Realistic Human Companion + Memory + Encrypted Privacy Modal -->
-    <div id="kc-support-modal" class="hidden fixed bottom-16 right-2 sm:bottom-5 sm:right-5 z-50 w-[86vw] max-w-[308px] h-[56dvh] max-h-[410px] rounded-2xl shadow-2xl border border-emerald-200/90 bg-white flex flex-col overflow-hidden fade-in">
+    <div id="kc-support-modal" class="hidden fixed bottom-16 right-2 sm:bottom-5 sm:right-5 z-50 w-[80vw] max-w-[288px] h-[48dvh] max-h-[360px] rounded-2xl shadow-2xl border border-emerald-200/90 bg-white flex flex-col overflow-hidden fade-in">
       <!-- Compact Side-Corner Header -->
       <div class="px-2.5 py-2 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white flex items-center justify-between gap-1.5 shrink-0">
         <button type="button" id="kc-sonali-profile-btn" class="flex items-center gap-2 min-w-0 text-left">
@@ -3565,7 +3630,7 @@ function escapeHtml(str) {
           return {
             ...p,
             online: activeNow,
-            lastSeen: activeNow ? 'Online now' : (p.isSelfRegistered ? 'Offline' : 'Community Profile'),
+            lastSeen: (typeof window.formatLastSeenV66 === 'function') ? window.formatLastSeenV66(p, activeNow) : (activeNow ? 'Online' : 'Offline'),
             compat: computeCompatibility(user, p)
           };
         });
@@ -5115,15 +5180,26 @@ function escapeHtml(str) {
         } else if (state.chatSidebarTab === 'calls') {
           let callLogs = [];
           try { callLogs = JSON.parse(localStorage.getItem('kc_call_logs') || '[]'); } catch (e) { callLogs = []; }
-          const recentHtml = callLogs.length > 0 ? callLogs.slice(0, 6).map(c => `
-            <div class="px-3.5 py-2.5 bg-white flex items-center justify-between gap-2.5">
+          const recentHtml = callLogs.length > 0 ? callLogs.slice(0, 12).map(c => {
+            const dir = c.direction || 'outgoing';
+            const isVid = c.callType === 'video';
+            const isMissed = dir === 'missed';
+            const colorCls = isMissed ? 'text-rose-600' : (dir === 'incoming' ? 'text-emerald-700' : 'text-sky-700');
+            const arrow = isMissed ? '↙ Missed' : (dir === 'incoming' ? '↘ Incoming' : '↗ Outgoing');
+            const typeLbl = isVid ? 'Video Call' : 'Voice Call';
+            const durLbl = c.duration ? ' • ' + c.duration : '';
+            return `
+            <div class="px-3.5 py-2.5 bg-white hover:bg-stone-50 flex items-center justify-between gap-2.5">
               <div class="min-w-0 flex-1">
-                <div class="font-bold text-xs text-stone-900 truncate">${escapeHtml(c.name || 'Member')}</div>
-                <div class="text-[10px] text-emerald-700 font-medium">↗️ Outgoing &bull; ${escapeHtml(c.time || 'Recent')}</div>
+                <div class="font-bold text-xs ${isMissed ? 'text-rose-700' : 'text-stone-900'} truncate">${escapeHtml(c.name || 'Member')}</div>
+                <div class="text-[10.5px] ${colorCls} font-semibold">${arrow} ${typeLbl}${escapeHtml(durLbl)} &bull; ${escapeHtml(c.time || 'Recent')}</div>
               </div>
-              <a href="tel:${escapeHtml(c.phone || '')}" data-log-call-id="${escapeHtml(c.id || '')}" data-log-call-name="${escapeHtml(c.name || '')}" data-log-call-phone="${escapeHtml(c.phone || '')}" class="wa-call-dial-btn w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#00A884] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg></a>
-            </div>
-          `).join('') : '<div class="px-4 py-3 text-[11px] text-stone-500 bg-white">अभी कोई कॉल हिस्ट्री नहीं है—नीचे किसी भी सदस्य को सीधे कॉल करें।</div>';
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-internet-call-id="${escapeHtml(c.id || '')}" class="wa-internet-call-btn w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#00A884] flex items-center justify-center" title="Voice Call"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg></button>
+                <button type="button" data-internet-video-id="${escapeHtml(c.id || '')}" class="wa-internet-video-btn w-8 h-8 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-700 flex items-center justify-center" title="Video Call"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5l4 4v-11l-4 4z"/></svg></button>
+              </div>
+            </div>`;
+          }).join('') : '<div class="px-4 py-3 text-[11px] text-stone-500 bg-white">No call history yet — tap any member below to place an audio or video call.</div>';
 
           const callList = filterBySearch(discoverList).slice(0, 40).map(p => {
             const canCall = p.phone && p.phonePrivacy !== 'hidden' && p.phonePrivacy !== 'private';
@@ -6826,7 +6902,7 @@ function escapeHtml(str) {
           const list = [];
           snap.forEach(doc => {
             const d = doc.data();
-            if (d && d.id && d.name) list.push({ ...d, isCloud: true });
+            const _pid = (d && d.id) || doc.id; const _pname = (d && (d.name || d.fullName)) || ''; if (_pid && _pname) list.push({ ...d, id: _pid, name: _pname, isCloud: true });
           });
           list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
           state.cloudProfiles = list;
@@ -6897,7 +6973,7 @@ function escapeHtml(str) {
             const list = [];
             snap.forEach(doc => {
               const d = doc.data();
-              if (d && d.id && d.name) list.push({ ...d, isCloud: true });
+              const _pid = (d && d.id) || doc.id; const _pname = (d && (d.name || d.fullName)) || ''; if (_pid && _pname) list.push({ ...d, id: _pid, name: _pname, isCloud: true });
             });
             list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
             state.cloudProfiles = list;
@@ -8068,13 +8144,7 @@ function escapeHtml(str) {
           state.mobileChatOpen = false;
           switchView('chat');
         });
-        document.getElementById('btn-chat-call-partner')?.addEventListener('click', (e) => {
-          const btn = e.currentTarget;
-          if (btn.dataset.hasPhone === '0') {
-            e.preventDefault();
-            showToast('This member has not added a public phone number yet. Send a message here!', 'info');
-          }
-        });
+        // v65: btn-chat-call-partner uses live WebRTC HD Audio Call (no public phone number needed)
         // Live 30s online-status & stats refresh so Web & APK stay real-time
         if (!window._kcLiveStatsTimer) {
           window._kcLiveStatsTimer = setInterval(() => {
@@ -15124,6 +15194,7 @@ function escapeHtml(str) {
         }
 
         const api = {
+          renderNorthIndianSvg,
           version: ENGINE_VERSION,
           ephemeris: EPHEMERIS_MODEL,
           install,
@@ -18027,6 +18098,1421 @@ function escapeHtml(str) {
         return CONFIG;
       })();
       window.KhatikLangConfigV64 = KhatikLangConfigV64;
+
+      // =========================================================================
+      // v65: ROCK-SOLID WEBRTC AUDIO & VIDEO CALL ENGINE + TRUE OTA AUTO-UPDATER
+      // =========================================================================
+      const KhatikCallEngineV65 = (() => {
+        let globalIncomingUnsub = null;
+        let watchedUserId = null;
+        let watchPollTimer = null;
+        let ringInterval = null;
+        let ringTimeout = null;
+
+        function stopRingingTimers() {
+          if (ringInterval) { clearInterval(ringInterval); ringInterval = null; }
+          if (ringTimeout) { clearTimeout(ringTimeout); ringTimeout = null; }
+        }
+
+        function startRingingTone(isIncoming) {
+          stopRingingTimers();
+          if (isIncoming && typeof KhatikSoundFX !== 'undefined' && KhatikSoundFX.playTunnChime) {
+            try { KhatikSoundFX.playTunnChime(); } catch (_) {}
+            ringInterval = setInterval(() => {
+              try { KhatikSoundFX.playTunnChime(); } catch (_) {}
+            }, 3400);
+          }
+        }
+
+        async function acquireMediaStream(mode) {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error('NO_MEDIA_API');
+          }
+          const audioCfg = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+          if (mode !== 'video') {
+            return await navigator.mediaDevices.getUserMedia({ audio: audioCfg, video: false });
+          }
+          try {
+            return await navigator.mediaDevices.getUserMedia({
+              audio: audioCfg,
+              video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }
+            });
+          } catch (firstErr) {
+            // Retry with basic constraints in case specific resolution/facingMode is unsupported
+            return await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+          }
+        }
+
+        function install() {
+          if (!window.KhatikVoiceCall) return;
+          const vc = window.KhatikVoiceCall;
+
+          vc._callRoomUnsub = null;
+
+          vc._detachCallRoomListener = function() {
+            if (this._callRoomUnsub) {
+              try { this._callRoomUnsub(); } catch (_) {}
+              this._callRoomUnsub = null;
+            }
+          };
+
+          vc._attachCallRoomListener = function(roomId) {
+            this._detachCallRoomListener();
+            if (!roomId || typeof db === 'undefined' || !db) return;
+            try {
+              this._callRoomUnsub = db.collection('chats').doc(roomId).onSnapshot((doc) => {
+                if (!doc.exists) return;
+                const d = doc.data();
+                if (d && d.activeCall) {
+                  this.onRoomCallUpdate(roomId, this.partner, d.activeCall);
+                }
+              }, (err) => {
+                console.warn('v65 call room listener error:', err);
+              });
+            } catch (e) {
+              console.warn('v65 attachCallRoomListener failed:', e);
+            }
+          };
+
+          // Patch cleanup so timers and room listener are ALWAYS released cleanly
+          const _origCleanup = vc.cleanup ? vc.cleanup.bind(vc) : null;
+          vc.cleanup = function(notifyRemote) {
+            stopRingingTimers();
+            this._detachCallRoomListener();
+            if (_origCleanup) _origCleanup(notifyRemote);
+          };
+
+          // Unified, bulletproof startCall for BOTH Audio & Video (works from Calls tab AND Chat header!)
+          vc.startCall = async function(partner, forcedType) {
+            const mode = forcedType === 'video' ? 'video' : 'audio';
+            if (!partner || !partner.id) {
+              showToast('Unable to identify member for calling.', 'info');
+              return;
+            }
+            if (typeof KhatikBlockSystem !== 'undefined' && KhatikBlockSystem.isBlockedBetween && KhatikBlockSystem.isBlockedBetween(partner.id)) {
+              showToast('🚫 Blocked user cannot be called.', 'info');
+              return;
+            }
+            const myId = getMyChatId();
+            const me = getActiveUser();
+            if (!myId) {
+              showToast('Please log in to make audio or video calls.', 'info');
+              return;
+            }
+            if (typeof db === 'undefined' || !db) {
+              showToast('You appear to be offline. Connect to the internet to call.', 'info');
+              return;
+            }
+            if (String(partner.id) === String(myId)) {
+              showToast('You cannot call yourself.', 'info');
+              return;
+            }
+
+            this.cleanup(false);
+            this.callType = mode;
+            this.partner = partner;
+            this.isCaller = true;
+            this.processedIce = new Set();
+            this._pendingIce = [];
+            this.roomId = getChatRoomId(myId, partner.id);
+            this.callId = (mode === 'video' ? 'vcall_' : 'call_') + Date.now();
+            try { this._logCall(partner); } catch (_) {}
+            this._showModal(partner, mode === 'video' ? '📹 Ringing (HD Video)...' : '📞 Ringing (HD Audio)...', false);
+
+            document.getElementById('vc-cam-btn')?.classList.toggle('hidden', mode !== 'video');
+            document.getElementById('vc-flip-cam-btn')?.classList.toggle('hidden', mode !== 'video');
+
+            try {
+              this.localStream = await acquireMediaStream(mode);
+              if (mode === 'video') {
+                const lv = document.getElementById('vc-local-video');
+                if (lv) {
+                  lv.srcObject = this.localStream;
+                  lv.muted = true;
+                  lv.playsInline = true;
+                  lv.setAttribute('playsinline', '');
+                  lv.classList.remove('hidden');
+                  lv.play().catch(() => {});
+                }
+              }
+            } catch (err) {
+              const msg = err && err.message === 'NO_MEDIA_API'
+                ? 'Audio/video calling requires a secure HTTPS browser or the KhatikConnect app.'
+                : (mode === 'video'
+                  ? '📷 Please allow Camera & Microphone permissions to start a video call.'
+                  : '🎤 Please allow Microphone permission to start a voice call.');
+              showToast(msg, 'info');
+              this.cleanup(false);
+              return;
+            }
+
+            try {
+              this.pc = new RTCPeerConnection(this._iceConfig);
+              this.localStream.getTracks().forEach(t => this.pc.addTrack(t, this.localStream));
+              this._wirePeerHandlers('callerIce');
+
+              // Attach direct room listener BEFORE publishing offer so answer/ICE are never missed!
+              this._attachCallRoomListener(this.roomId);
+
+              const offer = await this.pc.createOffer({
+                offerToReceiveAudio: true,
+                offerToReceiveVideo: mode === 'video'
+              });
+              await this.pc.setLocalDescription(offer);
+
+              await db.collection('chats').doc(this.roomId).set({
+                participants: [myId, partner.id],
+                activeCall: {
+                  callId: this.callId,
+                  callType: mode,
+                  callerId: myId,
+                  callerName: me ? me.name : 'Member',
+                  callerPhoto: me ? (me.photo || '') : '',
+                  calleeId: partner.id,
+                  status: 'ringing',
+                  offer: { type: offer.type, sdp: offer.sdp },
+                  answer: null,
+                  callerIce: [],
+                  calleeIce: [],
+                  createdAtMs: Date.now(),
+                  updatedAtMs: Date.now()
+                }
+              }, { merge: true });
+
+              // Auto-end if unanswered after 45 seconds
+              const activeId = this.callId;
+              ringTimeout = setTimeout(() => {
+                if (this.callId === activeId && this.pc && !this.pc.remoteDescription) {
+                  showToast('No answer — call ended.', 'info');
+                  this.endCall();
+                }
+              }, 45000);
+            } catch (err) {
+              console.error('v65 startCall failed:', err);
+              showToast('Could not place the call. Please check your internet and try again.', 'info');
+              this.cleanup(false);
+            }
+          };
+
+          vc.startVideoCall = function(partner) {
+            return this.startCall(partner, 'video');
+          };
+
+          // Unified, bulletproof acceptIncoming for BOTH Audio & Video
+          vc.acceptIncoming = async function() {
+            stopRingingTimers();
+            const data = this.incomingData;
+            if (!data || !data.offer || !this.roomId) return;
+            const mode = data.callType === 'video' ? 'video' : 'audio';
+            this.callType = mode;
+            this.isCaller = false;
+            this.processedIce = new Set();
+            this._pendingIce = [];
+
+            document.getElementById('vc-incoming-controls')?.classList.add('hidden');
+            document.getElementById('vc-active-controls')?.classList.remove('hidden');
+            document.getElementById('vc-cam-btn')?.classList.toggle('hidden', mode !== 'video');
+            document.getElementById('vc-flip-cam-btn')?.classList.toggle('hidden', mode !== 'video');
+            const stEl = document.getElementById('vc-status');
+            if (stEl) stEl.textContent = mode === 'video' ? '📹 Connecting Video & Audio...' : '📞 Connecting Audio...';
+
+            try {
+              this.localStream = await acquireMediaStream(mode);
+              if (mode === 'video') {
+                const lv = document.getElementById('vc-local-video');
+                if (lv) {
+                  lv.srcObject = this.localStream;
+                  lv.muted = true;
+                  lv.playsInline = true;
+                  lv.setAttribute('playsinline', '');
+                  lv.classList.remove('hidden');
+                  lv.play().catch(() => {});
+                }
+              }
+            } catch (err) {
+              showToast(mode === 'video'
+                ? '📷 Please allow Camera & Microphone permissions to answer this video call.'
+                : '🎤 Please allow Microphone permission to answer this voice call.', 'info');
+              this.endCall();
+              return;
+            }
+
+            try {
+              this.pc = new RTCPeerConnection(this._iceConfig);
+              this.localStream.getTracks().forEach(t => this.pc.addTrack(t, this.localStream));
+              this._wirePeerHandlers('calleeIce');
+              this._attachCallRoomListener(this.roomId);
+
+              await this.pc.setRemoteDescription(new RTCSessionDescription(data.offer));
+              await this._flushPendingIce();
+              if (Array.isArray(data.callerIce)) {
+                for (const c of data.callerIce) await this._addOrQueueIce(c);
+              }
+
+              const answer = await this.pc.createAnswer();
+              await this.pc.setLocalDescription(answer);
+
+              await db.collection('chats').doc(this.roomId).set({
+                activeCall: {
+                  status: 'answered',
+                  answer: { type: answer.type, sdp: answer.sdp },
+                  updatedAtMs: Date.now()
+                }
+              }, { merge: true });
+            } catch (err) {
+              console.error('v65 acceptIncoming failed:', err);
+              showToast('Could not connect the call. Please try again.', 'info');
+              this.endCall();
+            }
+          };
+
+          // CRITICAL FIX: Accept BOTH (roomId, partner, callData) AND (roomId, callData)!
+          vc.onRoomCallUpdate = async function(roomId, partnerOrCallData, maybeCallData) {
+            const callData = (maybeCallData && maybeCallData.callId)
+              ? maybeCallData
+              : ((partnerOrCallData && partnerOrCallData.callId) ? partnerOrCallData : null);
+            const partnerHint = (maybeCallData && maybeCallData.callId) ? partnerOrCallData : null;
+
+            if (!callData || !callData.callId) return;
+
+            // Remote ended call
+            if (callData.status === 'ended' && this.callId === callData.callId) {
+              stopRingingTimers();
+              showToast('Call ended.', 'info');
+              this.cleanup(false);
+              return;
+            }
+
+            const myId = getMyChatId();
+            if (!myId) return;
+
+            // Incoming call for me!
+            if (callData.status === 'ringing' && String(callData.calleeId) === String(myId) && this.callId !== callData.callId) {
+              if (Date.now() - (callData.createdAtMs || 0) > 65000) return;
+              if (typeof KhatikBlockSystem !== 'undefined' && KhatikBlockSystem.isBlockedBetween && KhatikBlockSystem.isBlockedBetween(callData.callerId)) {
+                return;
+              }
+              this.roomId = roomId;
+              this.callId = callData.callId;
+              this.callType = callData.callType === 'video' ? 'video' : 'audio';
+              this.isCaller = false;
+              this.incomingData = callData;
+              this.partner = partnerHint || findAnyProfileById(callData.callerId) || {
+                id: callData.callerId,
+                name: callData.callerName || 'Member',
+                photo: callData.callerPhoto || ''
+              };
+              this._attachCallRoomListener(roomId);
+              startRingingTone(true);
+              this._showModal(
+                this.partner,
+                callData.callType === 'video' ? '📹 Incoming HD Video Call...' : '📞 Incoming HD Voice Call...',
+                true
+              );
+              return;
+            }
+
+            // Caller receives callee's SDP answer
+            if (this.isCaller && this.callId === callData.callId && callData.answer && this.pc && !this.pc.remoteDescription) {
+              stopRingingTimers();
+              try {
+                await this.pc.setRemoteDescription(new RTCSessionDescription(callData.answer));
+                await this._flushPendingIce();
+              } catch (e) {
+                console.warn('v65 setRemoteDescription(answer) error:', e);
+              }
+            }
+
+            // Exchange remote ICE candidates safely via queue
+            if (this.callId === callData.callId && this.pc) {
+              const remoteIce = this.isCaller ? callData.calleeIce : callData.callerIce;
+              if (Array.isArray(remoteIce)) {
+                for (const c of remoteIce) await this._addOrQueueIce(c);
+              }
+            }
+          };
+
+          // Global real-time incoming call listener (works from ANY view in the app!)
+          function syncGlobalIncomingWatcher() {
+            const myId = typeof getMyChatId === 'function' ? getMyChatId() : null;
+            if (!myId || typeof db === 'undefined' || !db) {
+              if (globalIncomingUnsub) {
+                try { globalIncomingUnsub(); } catch (_) {}
+                globalIncomingUnsub = null;
+                watchedUserId = null;
+              }
+              return;
+            }
+            if (watchedUserId === myId && globalIncomingUnsub) return;
+            if (globalIncomingUnsub) {
+              try { globalIncomingUnsub(); } catch (_) {}
+              globalIncomingUnsub = null;
+            }
+            watchedUserId = myId;
+            try {
+              globalIncomingUnsub = db.collection('chats')
+                .where('activeCall.calleeId', '==', myId)
+                .onSnapshot((snap) => {
+                  snap.docChanges().forEach((chg) => {
+                    if (chg.type === 'added' || chg.type === 'modified') {
+                      const d = chg.doc.data();
+                      if (d && d.activeCall && window.KhatikVoiceCall) {
+                        window.KhatikVoiceCall.onRoomCallUpdate(chg.doc.id, null, d.activeCall);
+                      }
+                    }
+                  });
+                }, (err) => {
+                  console.warn('v65 global incoming call watcher error:', err);
+                });
+            } catch (e) {
+              console.warn('v65 failed to attach global incoming call watcher:', e);
+            }
+          }
+
+          syncGlobalIncomingWatcher();
+          if (watchPollTimer) clearInterval(watchPollTimer);
+          watchPollTimer = setInterval(syncGlobalIncomingWatcher, 4000);
+        }
+
+        return { version: 'v65-webrtc-calls-fixed', install };
+      })();
+      window.KhatikCallEngineV65 = KhatikCallEngineV65;
+
+      // =========================================================================
+      // v65: TRUE OTA AUTO-UPDATER (GitHub Pages -> Android APK & Web Auto-Sync)
+      // Checks live GitHub Pages version on launch, app resume, online & 5m timer
+      // =========================================================================
+      const KhatikOTAUpdaterV65 = (() => {
+        const CURRENT_VERSION = (document.querySelector('meta[name="kc-app-version"]')?.getAttribute('content') || 'v65').trim();
+        let checking = false;
+        let lastCheckMs = 0;
+
+        async function checkNow(manual) {
+          if (checking) return false;
+          // Skip OTA network fetch on local file:// testing
+          if (!/^https?:$/i.test(window.location.protocol)) return false;
+          if (!navigator.onLine) return false;
+          const now = Date.now();
+          if (!manual && (now - lastCheckMs < 20000)) return false;
+          lastCheckMs = now;
+          checking = true;
+
+          try {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const res = await fetch(`${baseUrl}?ota_chk=${now}`, {
+              method: 'GET',
+              cache: 'no-store',
+              headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
+            });
+            if (!res.ok) return false;
+            const text = await res.text();
+            const m = text.match(/<meta\s+name=["']kc-app-version["']\s+content=["']([^"']+)["']/i);
+            const remoteVer = m ? m[1].trim() : '';
+
+            if (remoteVer && remoteVer !== CURRENT_VERSION) {
+              try {
+                if (typeof showToast === 'function') {
+                  showToast(`✨ New KhatikConnect update (${remoteVer}) available — updating automatically...`, 'info');
+                }
+              } catch (_) {}
+
+              // Clear any stale Service Workers or CacheStorage before cache-busted reload
+              try {
+                if ('caches' in window) {
+                  const keys = await caches.keys();
+                  await Promise.all(keys.map(k => caches.delete(k)));
+                }
+                if ('serviceWorker' in navigator) {
+                  const regs = await navigator.serviceWorker.getRegistrations();
+                  await Promise.all(regs.map(r => r.unregister()));
+                }
+              } catch (_) {}
+
+              setTimeout(() => {
+                window.location.replace(`${baseUrl}?ota=${Date.now()}`);
+              }, 900);
+              return true;
+            } else if (manual && typeof showToast === 'function') {
+              showToast(`✅ KhatikConnect is up to date (${CURRENT_VERSION}).`, 'info');
+            }
+          } catch (_) {
+          } finally {
+            checking = false;
+          }
+          return false;
+        }
+
+        function install() {
+          // Check shortly after boot, on app resume (Android WebView onResume / tab switch), on reconnect, and every 5 min
+          setTimeout(() => checkNow(false), 3500);
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') checkNow(false);
+          });
+          window.addEventListener('focus', () => checkNow(false));
+          window.addEventListener('online', () => checkNow(false));
+          setInterval(() => checkNow(false), 5 * 60 * 1000);
+        }
+
+        return { version: CURRENT_VERSION, checkNow, install };
+      })();
+      window.KhatikOTAUpdaterV65 = KhatikOTAUpdaterV65;
+      try { KhatikCallEngineV65.install(); } catch (e) { console.error('v65 calls:', e); }
+      try { KhatikOTAUpdaterV65.install(); } catch (e) { console.error('v65 ota:', e); }
+
+      // =========================================================================
+      // v66: REAL-TIME LAST SEEN PRESENCE + TUN-TUN NOTIFICATIONS + PRO CALLS
+      // =========================================================================
+      function formatLastSeenV66(p, forceOnline) {
+        if (!p) return 'Offline';
+        const isLive = typeof forceOnline === 'boolean'
+          ? forceOnline
+          : (typeof isMemberActiveNow === 'function' ? isMemberActiveNow(p) : false);
+        if (isLive) return 'Online';
+        const ts = Number(p.lastActiveMs || p.lastSeenMs || p.updatedAtMs || 0);
+        if (!ts || isNaN(ts) || ts < 1000000000000) {
+          return p.isSelfRegistered ? 'Last seen recently' : 'Community Profile';
+        }
+        const diffMs = Math.max(0, Date.now() - ts);
+        const mins = Math.floor(diffMs / 60000);
+        if (mins < 2) return 'Online';
+        if (mins < 60) return `Last seen ${mins} min ago`;
+        const d = new Date(ts);
+        const now = new Date();
+        const timeStr = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        const sameDay = d.toDateString() === now.toDateString();
+        if (sameDay) return `Last seen today at ${timeStr}`;
+        const yest = new Date(now.getTime() - 86400000);
+        if (d.toDateString() === yest.toDateString()) return `Last seen yesterday at ${timeStr}`;
+        const dateStr = d.toLocaleDateString([], { day: 'numeric', month: 'short' });
+        return `Last seen ${dateStr} at ${timeStr}`;
+      }
+      window.formatLastSeenV66 = formatLastSeenV66;
+
+      const KhatikNotifyV66 = (() => {
+        let audioUnlocked = false;
+        let headsUpTimer = null;
+        let msgWatcherUnsub = null;
+        let msgWatchedUid = null;
+        const pageBootMs = Date.now();
+        const notifiedIds = new Set();
+
+        function unlockAudio() {
+          if (audioUnlocked) return;
+          try {
+            const ctx = typeof getUnlockedAudioCtx === 'function' ? getUnlockedAudioCtx() : null;
+            if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+            audioUnlocked = true;
+          } catch (_) {}
+        }
+
+        function playTone(freq, startOffset, duration, gainVal, type) {
+          try {
+            const ctx = typeof getUnlockedAudioCtx === 'function' ? getUnlockedAudioCtx() : null;
+            if (!ctx) return;
+            const t0 = ctx.currentTime + startOffset;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.exponentialRampToValueAtTime(gainVal || 0.22, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + duration + 0.02);
+          } catch (_) {}
+        }
+
+        function playTunTun(kind) {
+          unlockAudio();
+          try {
+            if (kind === 'message') {
+              // Crisp WhatsApp-like "Tun-Tun" double chime
+              playTone(659.25, 0.00, 0.14, 0.24, 'triangle'); // E5
+              playTone(880.00, 0.14, 0.18, 0.26, 'triangle'); // A5
+              if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+            } else if (kind === 'call') {
+              // Melodic incoming call ringtone
+              playTone(783.99, 0.00, 0.18, 0.26, 'sine');     // G5
+              playTone(987.77, 0.18, 0.18, 0.26, 'sine');     // B5
+              playTone(1174.66, 0.36, 0.28, 0.28, 'sine');    // D6
+              playTone(987.77, 0.68, 0.22, 0.22, 'sine');     // B5
+              if (navigator.vibrate) navigator.vibrate([300, 180, 300]);
+            } else if (kind === 'missed') {
+              // Distinct gentle missed call alert
+              playTone(880.00, 0.00, 0.16, 0.22, 'triangle'); // A5
+              playTone(587.33, 0.18, 0.24, 0.20, 'triangle'); // D5
+              if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+            } else if (kind === 'ringback') {
+              // Subtle outgoing phone ringback tone for caller
+              playTone(440, 0.00, 0.75, 0.09, 'sine');
+              playTone(480, 0.00, 0.75, 0.09, 'sine');
+            }
+          } catch (_) {}
+        }
+
+        function ensureHeadsUpBanner() {
+          let el = document.getElementById('kc-v66-heads-up');
+          if (el) return el;
+          el = document.createElement('div');
+          el.id = 'kc-v66-heads-up';
+          el.className = 'hidden fixed top-3 left-1/2 -translate-x-1/2 z-[95] w-[94vw] max-w-md bg-stone-900/95 text-white rounded-2xl shadow-2xl border border-emerald-400/40 px-3.5 py-2.5 flex items-center gap-3 cursor-pointer backdrop-blur-md';
+          document.body.appendChild(el);
+          return el;
+        }
+
+        function showTopAlert({ title, body, badge, soundKind, onClick, tag }) {
+          if (soundKind) playTunTun(soundKind);
+
+          // 1. In-App Top Heads-Up Notification Banner (works in WebView & Browser!)
+          const el = ensureHeadsUpBanner();
+          el.innerHTML = `
+            <div class="w-10 h-10 rounded-full bg-emerald-600/90 flex items-center justify-center text-lg shrink-0 shadow">${badge || '🔔'}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-extrabold text-white truncate">${escapeHtml(title || 'KhatikConnect')}</div>
+              <div class="text-[11px] text-emerald-100/90 truncate">${escapeHtml(body || '')}</div>
+            </div>
+            <button type="button" id="kc-hu-close" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold shrink-0">✕</button>
+          `;
+          el.classList.remove('hidden');
+          el.onclick = (e) => {
+            if (e.target && e.target.id === 'kc-hu-close') {
+              el.classList.add('hidden');
+              return;
+            }
+            el.classList.add('hidden');
+            if (typeof onClick === 'function') onClick();
+          };
+          clearTimeout(headsUpTimer);
+          headsUpTimer = setTimeout(() => el.classList.add('hidden'), 6500);
+
+          // 2. Native OS / Browser Top-Bar Notification (works even when app/tab is in background!)
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              const n = new Notification(title || 'KhatikConnect', {
+                body: body || '',
+                tag: tag || ('kc_' + Date.now()),
+                renotify: true,
+                silent: false
+              });
+              n.onclick = () => {
+                try { window.focus(); } catch (_) {}
+                if (typeof onClick === 'function') onClick();
+                n.close();
+              };
+            }
+          } catch (_) {}
+        }
+
+        function requestPermissionIfNeeded() {
+          try {
+            if ('Notification' in window && Notification.permission === 'default') {
+              Notification.requestPermission().catch(() => {});
+            }
+          } catch (_) {}
+        }
+
+        function syncIncomingMessageNotifier() {
+          const myId = typeof getMyChatId === 'function' ? getMyChatId() : null;
+          if (!myId || typeof db === 'undefined' || !db) return;
+          if (msgWatchedUid === myId && msgWatcherUnsub) return;
+          if (msgWatcherUnsub) { try { msgWatcherUnsub(); } catch (_) {} msgWatcherUnsub = null; }
+          msgWatchedUid = myId;
+
+          try {
+            msgWatcherUnsub = db.collection('chats')
+              .where('participants', 'array-contains', myId)
+              .onSnapshot((snap) => {
+                snap.docChanges().forEach((chg) => {
+                  const d = chg.doc.data();
+                  if (!d) return;
+                  // Also forward activeCall from participants listener as backup path!
+                  if (d.activeCall && window.KhatikVoiceCall) {
+                    window.KhatikVoiceCall.onRoomCallUpdate(chg.doc.id, null, d.activeCall);
+                  }
+                  // Trigger Tun-Tun + Top Notification for brand-new incoming messages from others
+                  const updatedMs = Number(d.updatedAtMs || d.lastMessageAtMs || 0);
+                  const lastSender = d.lastSenderId || '';
+                  const lastText = d.lastMessage || d.lastText || '';
+                  if (!lastText || !lastSender || String(lastSender) === String(myId)) return;
+                  if (updatedMs <= pageBootMs) return;
+                  const dedupKey = `${chg.doc.id}_${updatedMs}`;
+                  if (notifiedIds.has(dedupKey)) return;
+                  notifiedIds.add(dedupKey);
+                  if (notifiedIds.size > 120) notifiedIds.clear();
+
+                  const senderProf = (typeof findAnyProfileById === 'function') ? findAnyProfileById(lastSender) : null;
+                  const senderName = (senderProf && senderProf.name) || d.lastSenderName || 'New Message';
+                  const isSameOpenChat = (document.visibilityState === 'visible' && state.currentView === 'chat' && String(state.activeChatPartnerId) === String(lastSender));
+                  if (isSameOpenChat) {
+                    playTunTun('message');
+                  } else {
+                    showTopAlert({
+                      title: senderName,
+                      body: lastText,
+                      badge: '💬',
+                      soundKind: 'message',
+                      tag: 'kc_msg_' + lastSender,
+                      onClick: () => {
+                        if (typeof switchView === 'function') switchView('chat');
+                        if (senderProf && typeof openChatWith === 'function') openChatWith(senderProf);
+                      }
+                    });
+                  }
+                });
+              }, () => {});
+          } catch (_) {}
+        }
+
+        function install() {
+          ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+            document.addEventListener(ev, () => {
+              unlockAudio();
+              requestPermissionIfNeeded();
+            }, { once: true, passive: true });
+          });
+
+          // Subtle enable-alerts button inside Chat view if Notification permission is still 'default'
+          setTimeout(() => {
+            try {
+              if ('Notification' in window && Notification.permission === 'default') {
+                const chatHdr = document.getElementById('chat-online-badge')?.parentElement;
+                if (chatHdr && !document.getElementById('kc-v66-enable-notif')) {
+                  const btn = document.createElement('button');
+                  btn.id = 'kc-v66-enable-notif';
+                  btn.type = 'button';
+                  btn.className = 'px-2 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 text-[10px] font-bold border border-amber-300';
+                  btn.textContent = '🔔 Enable Alerts';
+                  btn.onclick = async () => {
+                    try {
+                      const p = await Notification.requestPermission();
+                      if (p === 'granted') {
+                        btn.remove();
+                        showTopAlert({ title: 'Alerts Enabled', body: 'You will now receive message, call & missed call alerts!', badge: '🔔', soundKind: 'message' });
+                      }
+                    } catch (_) {}
+                  };
+                  chatHdr.appendChild(btn);
+                }
+              }
+            } catch (_) {}
+          }, 1500);
+
+          syncIncomingMessageNotifier();
+          setInterval(syncIncomingMessageNotifier, 5000);
+        }
+
+        return { version: 'v66-notify-tuntun', playTunTun, showTopAlert, unlockAudio, install };
+      })();
+      window.KhatikNotifyV66 = KhatikNotifyV66;
+
+      // =========================================================================
+      // v66: REAL-TIME PRESENCE HEARTBEAT & LIVE LAST SEEN REFRESH
+      // =========================================================================
+      const KhatikPresenceV66 = (() => {
+        function sendHeartbeat(isLeaving) {
+          try {
+            const me = typeof getActiveUser === 'function' ? getActiveUser() : null;
+            if (!me || !me.id || typeof db === 'undefined' || !db) return;
+            const now = Date.now();
+            me.lastActiveMs = now;
+            me.online = !isLeaving;
+            me.lastSeen = isLeaving ? formatLastSeenV66(me, false) : 'Online';
+            db.collection('profiles').doc(me.id).set({
+              lastActiveMs: now,
+              online: !isLeaving,
+              lastSeen: me.lastSeen
+            }, { merge: true }).catch(() => {});
+          } catch (_) {}
+        }
+
+        function refreshVisibleLastSeen() {
+          try {
+            if (state.currentView === 'chat' && state.activeChatPartnerId) {
+              const p = typeof findAnyProfileById === 'function' ? findAnyProfileById(state.activeChatPartnerId) : null;
+              const stEl = document.getElementById('chat-partner-status');
+              if (p && stEl && !p.isSaved) {
+                const liveText = formatLastSeenV66(p);
+                const extra = [p.profession, p.city].filter(Boolean).join(' · ');
+                stEl.textContent = extra ? `${liveText} · ${extra}` : liveText;
+                stEl.classList.toggle('text-emerald-600', liveText === 'Online');
+                stEl.classList.toggle('font-semibold', liveText === 'Online');
+              }
+            }
+          } catch (_) {}
+        }
+
+        function install() {
+          sendHeartbeat(false);
+          setInterval(() => {
+            if (document.visibilityState === 'visible') sendHeartbeat(false);
+            refreshVisibleLastSeen();
+          }, 25000);
+          document.addEventListener('visibilitychange', () => {
+            sendHeartbeat(document.visibilityState !== 'visible');
+            if (document.visibilityState === 'visible') refreshVisibleLastSeen();
+          });
+          window.addEventListener('pagehide', () => sendHeartbeat(true));
+        }
+
+        return { version: 'v66-presence-lastseen', sendHeartbeat, refreshVisibleLastSeen, install };
+      })();
+      window.KhatikPresenceV66 = KhatikPresenceV66;
+
+      // =========================================================================
+      // v66: ENHANCED CALL ENGINE (SVG ICONS, BOTH-SIDED MISSED/CALL LOGS,
+      // TOP-LEVEL activeCalleeId, AUTO ICE RESTART, RINGBACK & TUN-TUN ALERTS)
+      // =========================================================================
+      const KhatikCallProV66 = (() => {
+        const SVG_MIC_ON = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
+        const SVG_MIC_OFF = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
+        const SVG_CAM_ON = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>';
+        const SVG_CAM_OFF = '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+        let topLevelWatcherUnsub = null;
+        let topWatchedUid = null;
+        let ringbackTimer = null;
+        let incomingRingTimer = null;
+
+        function stopV66AudioTimers() {
+          if (ringbackTimer) { clearInterval(ringbackTimer); ringbackTimer = null; }
+          if (incomingRingTimer) { clearInterval(incomingRingTimer); incomingRingTimer = null; }
+        }
+
+        function saveCallLogEntry({ partner, direction, callType, duration }) {
+          if (!partner) return;
+          try {
+            const logs = JSON.parse(localStorage.getItem('kc_call_logs') || '[]');
+            logs.unshift({
+              id: partner.id || '',
+              name: partner.name || 'Member',
+              phone: (partner.phone && partner.phonePrivacy !== 'hidden') ? partner.phone : '',
+              direction: direction || 'outgoing', // 'outgoing' | 'incoming' | 'missed'
+              callType: callType === 'video' ? 'video' : 'audio',
+              duration: duration || '',
+              time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              ts: Date.now()
+            });
+            localStorage.setItem('kc_call_logs', JSON.stringify(logs.slice(0, 30)));
+            if (state.currentView === 'chat' && state.chatSidebarTab === 'calls' && typeof renderChatView === 'function') {
+              renderChatView();
+            }
+          } catch (_) {}
+        }
+
+        function postCallEventToChat(roomId, text) {
+          try {
+            const myId = typeof getMyChatId === 'function' ? getMyChatId() : null;
+            if (!roomId || !myId || typeof db === 'undefined' || !db) return;
+            const now = Date.now();
+            db.collection('chats').doc(roomId).collection('messages').add({
+              senderId: myId,
+              text: text,
+              type: 'call_log',
+              createdAtMs: now,
+              timestamp: now
+            }).catch(() => {});
+          } catch (_) {}
+        }
+
+        function install() {
+          if (!window.KhatikVoiceCall) return;
+          const vc = window.KhatikVoiceCall;
+
+          // Expanded STUN + TURN servers (Cloudflare + Google + Mozilla + OpenRelay UDP/TCP/TLS)
+          vc._iceConfig = {
+            iceCandidatePoolSize: 10,
+            iceTransportPolicy: 'all',
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun1.l.google.com:19302' },
+              { urls: 'stun:stun2.l.google.com:19302' },
+              { urls: 'stun:stun.cloudflare.com:3478' },
+              { urls: 'stun:stun.services.mozilla.com' },
+              { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+              { urls: 'turn:openrelay.metered.ca:80?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' },
+              { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+              { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' },
+              { urls: 'turns:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+            ]
+          };
+
+          vc.speakerOn = true;
+          vc.wasAnswered = false;
+
+          // Update SVG Mute toggle
+          vc.toggleMute = function() {
+            this.muted = !this.muted;
+            if (this.localStream) {
+              this.localStream.getAudioTracks().forEach(t => { t.enabled = !this.muted; });
+            }
+            const btn = document.getElementById('vc-mute-btn');
+            const lbl = document.getElementById('vc-mute-lbl');
+            if (btn) {
+              btn.innerHTML = this.muted ? SVG_MIC_OFF : SVG_MIC_ON;
+              btn.classList.toggle('bg-white', this.muted);
+              btn.classList.toggle('text-stone-900', this.muted);
+              btn.classList.toggle('bg-white/15', !this.muted);
+              btn.classList.toggle('text-white', !this.muted);
+            }
+            if (lbl) lbl.textContent = this.muted ? 'Muted' : 'Mute';
+          };
+
+          // Update SVG Camera toggle
+          vc.toggleCamera = function() {
+            if (!this.localStream) return;
+            const tracks = this.localStream.getVideoTracks();
+            if (!tracks.length) return;
+            const nextEnabled = !tracks[0].enabled;
+            tracks.forEach(t => { t.enabled = nextEnabled; });
+            const btn = document.getElementById('vc-cam-btn');
+            const lbl = document.getElementById('vc-cam-lbl');
+            if (btn) {
+              btn.innerHTML = nextEnabled ? SVG_CAM_ON : SVG_CAM_OFF;
+              btn.classList.toggle('bg-white', !nextEnabled);
+              btn.classList.toggle('text-stone-900', !nextEnabled);
+              btn.classList.toggle('bg-white/15', nextEnabled);
+              btn.classList.toggle('text-white', nextEnabled);
+            }
+            if (lbl) lbl.textContent = nextEnabled ? 'Camera' : 'Cam Off';
+          };
+
+          // Speaker toggle button
+          document.getElementById('vc-speaker-btn')?.addEventListener('click', () => {
+            vc.speakerOn = !vc.speakerOn;
+            const ra = document.getElementById('vc-remote-audio');
+            const rv = document.getElementById('vc-remote-video');
+            if (ra) ra.volume = vc.speakerOn ? 1.0 : 0.35;
+            if (rv) rv.volume = vc.speakerOn ? 1.0 : 0.35;
+            const btn = document.getElementById('vc-speaker-btn');
+            const lbl = document.getElementById('vc-speaker-lbl');
+            if (btn) {
+              btn.classList.toggle('bg-white', !vc.speakerOn);
+              btn.classList.toggle('text-stone-900', !vc.speakerOn);
+              btn.classList.toggle('bg-white/15', vc.speakerOn);
+              btn.classList.toggle('text-white', vc.speakerOn);
+            }
+            if (lbl) lbl.textContent = vc.speakerOn ? 'Speaker' : 'Low Vol';
+          });
+
+          // Wrap _showModal to also toggle Camera/Flip labels cleanly
+          const _origShowModal = vc._showModal.bind(vc);
+          vc._showModal = function(partner, statusText, isIncoming) {
+            _origShowModal(partner, statusText, isIncoming);
+            const isVid = this.callType === 'video';
+            document.getElementById('vc-cam-btn')?.classList.toggle('hidden', !isVid);
+            document.getElementById('vc-cam-lbl')?.classList.toggle('hidden', !isVid);
+            document.getElementById('vc-flip-cam-btn')?.classList.toggle('hidden', !isVid);
+            document.getElementById('vc-flip-lbl')?.classList.toggle('hidden', !isVid);
+            // Reset mute/cam SVG icons on fresh call open
+            const mBtn = document.getElementById('vc-mute-btn');
+            if (mBtn) { mBtn.innerHTML = SVG_MIC_ON; mBtn.classList.remove('bg-white', 'text-stone-900'); mBtn.classList.add('bg-white/15', 'text-white'); }
+            const mLbl = document.getElementById('vc-mute-lbl');
+            if (mLbl) mLbl.textContent = 'Mute';
+          };
+
+          // Wrap startCall to write top-level activeCalleeId + start ringback tone + log Outgoing call
+          const _v65StartCall = vc.startCall.bind(vc);
+          vc.startCall = async function(partner, forcedType) {
+            this.wasAnswered = false;
+            KhatikNotifyV66.unlockAudio();
+            await _v65StartCall(partner, forcedType);
+            if (this.callId && this.roomId && partner && partner.id && typeof db !== 'undefined' && db) {
+              // Write top-level activeCalleeId for 100% instant Firestore query indexing
+              db.collection('chats').doc(this.roomId).set({
+                activeCalleeId: partner.id,
+                activeCallUpdatedMs: Date.now()
+              }, { merge: true }).catch(() => {});
+
+              // Play subtle outgoing ringback tone until answered
+              stopV66AudioTimers();
+              KhatikNotifyV66.playTunTun('ringback');
+              ringbackTimer = setInterval(() => {
+                if (this.callId && !this.wasAnswered) KhatikNotifyV66.playTunTun('ringback');
+                else stopV66AudioTimers();
+              }, 3200);
+
+              saveCallLogEntry({ partner, direction: 'outgoing', callType: this.callType });
+            }
+          };
+
+          // Wrap acceptIncoming to stop ringtone + mark answered + log Incoming call
+          const _v65Accept = vc.acceptIncoming.bind(vc);
+          vc.acceptIncoming = async function() {
+            stopV66AudioTimers();
+            this.wasAnswered = true;
+            if (this.partner) {
+              saveCallLogEntry({ partner: this.partner, direction: 'incoming', callType: this.callType });
+            }
+            await _v65Accept();
+          };
+
+          // Wrap endCall so unanswered outgoing calls emit status='missed' (triggering Missed Call alert on Receiver!)
+          vc.endCall = function() {
+            stopV66AudioTimers();
+            const wasMissed = this.isCaller && !this.wasAnswered && this.callId && this.roomId;
+            const callType = this.callType || 'audio';
+            const rId = this.roomId;
+            const cId = this.callId;
+            const durationSec = this.wasAnswered && this.startMs ? Math.max(1, Math.floor((Date.now() - this.startMs) / 1000)) : 0;
+            const durStr = durationSec ? `${String(Math.floor(durationSec / 60)).padStart(2, '0')}:${String(durationSec % 60).padStart(2, '0')}` : '';
+
+            if (rId && cId && typeof db !== 'undefined' && db) {
+              const finalStatus = wasMissed ? 'missed' : 'ended';
+              db.collection('chats').doc(rId).set({
+                activeCalleeId: null,
+                activeCall: {
+                  callId: cId,
+                  callType,
+                  status: finalStatus,
+                  duration: durStr,
+                  updatedAtMs: Date.now()
+                }
+              }, { merge: true }).catch(() => {});
+
+              if (wasMissed) {
+                postCallEventToChat(rId, callType === 'video' ? '📵 Missed Video Call' : '📵 Missed Voice Call');
+              } else if (durStr) {
+                postCallEventToChat(rId, `${callType === 'video' ? '📹 Video Call' : '📞 Voice Call'} • ${durStr}`);
+              }
+            }
+            this.cleanup(false);
+          };
+
+          // Wrap onRoomCallUpdate to fire Top Notifications + Tun-Tun Ringtone + Missed Call Notification + Auto ICE Restart!
+          const _v65OnRoomUpdate = vc.onRoomCallUpdate.bind(vc);
+          vc.onRoomCallUpdate = async function(roomId, partnerOrCallData, maybeCallData) {
+            const callData = (maybeCallData && maybeCallData.callId)
+              ? maybeCallData
+              : ((partnerOrCallData && partnerOrCallData.callId) ? partnerOrCallData : null);
+            const myId = typeof getMyChatId === 'function' ? getMyChatId() : null;
+
+            if (callData && callData.callId && myId) {
+              // 1. Incoming Ringing -> Fire Top-Bar Notification + Tun-Tun Ringtone!
+              if (callData.status === 'ringing' && String(callData.calleeId) === String(myId) && this.callId !== callData.callId) {
+                if (Date.now() - (callData.createdAtMs || 0) <= 65000) {
+                  const isVid = callData.callType === 'video';
+                  const cname = callData.callerName || 'Member';
+                  KhatikNotifyV66.showTopAlert({
+                    title: isVid ? `📹 Incoming Video Call — ${cname}` : `📞 Incoming Voice Call — ${cname}`,
+                    body: 'Tap to answer or decline',
+                    badge: isVid ? '📹' : '📞',
+                    soundKind: 'call',
+                    tag: 'kc_call_' + callData.callId
+                  });
+                  stopV66AudioTimers();
+                  incomingRingTimer = setInterval(() => {
+                    if (this.callId === callData.callId && !this.wasAnswered) KhatikNotifyV66.playTunTun('call');
+                    else stopV66AudioTimers();
+                  }, 2800);
+                }
+              }
+
+              // 2. Caller received answer -> stop ringback tone!
+              if (this.isCaller && this.callId === callData.callId && callData.answer) {
+                this.wasAnswered = true;
+                stopV66AudioTimers();
+              }
+
+              // 3. Missed Call received on Callee side -> Fire Missed Call Notification + Red Call Log!
+              if (callData.status === 'missed' && String(callData.calleeId) === String(myId)) {
+                stopV66AudioTimers();
+                const isVid = callData.callType === 'video';
+                const callerPartner = (typeof findAnyProfileById === 'function' && findAnyProfileById(callData.callerId)) || {
+                  id: callData.callerId,
+                  name: callData.callerName || 'Member'
+                };
+                saveCallLogEntry({ partner: callerPartner, direction: 'missed', callType: callData.callType });
+                KhatikNotifyV66.showTopAlert({
+                  title: isVid ? '📵 Missed Video Call' : '📵 Missed Voice Call',
+                  body: `From ${callerPartner.name} — tap to view Calls`,
+                  badge: '📵',
+                  soundKind: 'missed',
+                  tag: 'kc_missed_' + callData.callId,
+                  onClick: () => {
+                    state.chatSidebarTab = 'calls';
+                    if (typeof switchView === 'function') switchView('chat');
+                  }
+                });
+                if (this.callId === callData.callId) this.cleanup(false);
+                return;
+              }
+            }
+
+            await _v65OnRoomUpdate(roomId, partnerOrCallData, maybeCallData);
+          };
+
+          // Top-level activeCalleeId watcher (zero nested-map index issues!)
+          function syncTopLevelCallWatcher() {
+            const myId = typeof getMyChatId === 'function' ? getMyChatId() : null;
+            if (!myId || typeof db === 'undefined' || !db) return;
+            if (topWatchedUid === myId && topLevelWatcherUnsub) return;
+            if (topLevelWatcherUnsub) { try { topLevelWatcherUnsub(); } catch (_) {} topLevelWatcherUnsub = null; }
+            topWatchedUid = myId;
+            try {
+              topLevelWatcherUnsub = db.collection('chats')
+                .where('activeCalleeId', '==', myId)
+                .onSnapshot((snap) => {
+                  snap.docChanges().forEach((chg) => {
+                    if (chg.type === 'added' || chg.type === 'modified') {
+                      const d = chg.doc.data();
+                      if (d && d.activeCall && window.KhatikVoiceCall) {
+                        window.KhatikVoiceCall.onRoomCallUpdate(chg.doc.id, null, d.activeCall);
+                      }
+                    }
+                  });
+                }, () => {});
+            } catch (_) {}
+          }
+
+          syncTopLevelCallWatcher();
+          setInterval(syncTopLevelCallWatcher, 4500);
+        }
+
+        return { version: 'v66-calls-pro', saveCallLogEntry, install };
+      })();
+      window.KhatikCallProV66 = KhatikCallProV66;
+
+      try { KhatikNotifyV66.install(); } catch (e) { console.error('v66 notify:', e); }
+      try { KhatikPresenceV66.install(); } catch (e) { console.error('v66 presence:', e); }
+      try { KhatikCallProV66.install(); } catch (e) { console.error('v66 calls:', e); }
+
+      // =========================================================================
+      // v67: COMPLETE SONALI KUNDLI + COMPACT TOOLS HUB + CLEAN ISOLATED PDF
+      //      + HARDWARE BACK NAVIGATION + REAL-TIME LIVE MEMBER SYNC
+      // =========================================================================
+      const KhatikV67Upgrade = (() => {
+        // --- A. Universal Back-Button Modal Stack (Never get stuck on mobile!) ---
+        const openModals = [];
+        function registerModalOpen(id, closeFn) {
+          if (!id) return;
+          const idx = openModals.findIndex(m => m.id === id);
+          if (idx >= 0) openModals.splice(idx, 1);
+          openModals.push({ id, closeFn });
+          try { history.pushState({ kcModal: id }, ''); } catch (_) {}
+        }
+        function registerModalClose(id) {
+          const idx = openModals.findIndex(m => m.id === id);
+          if (idx >= 0) openModals.splice(idx, 1);
+        }
+        window.addEventListener('popstate', () => {
+          if (openModals.length > 0) {
+            const top = openModals.pop();
+            try { if (typeof top.closeFn === 'function') top.closeFn(true); } catch (_) {}
+          }
+        });
+
+        // --- B. Parse Custom DOB/Time from User Query (e.g., "15/08/1998 10:30 AM Agra") ---
+        function parseCustomBirthFromText(q, baseUser) {
+          const s = String(q || '');
+          const dm = s.match(/(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})/);
+          if (!dm) return null;
+          const day = Math.min(31, Math.max(1, parseInt(dm[1], 10)));
+          const month = Math.min(12, Math.max(1, parseInt(dm[2], 10)));
+          const year = Math.min(2025, Math.max(1940, parseInt(dm[3], 10)));
+          let dobStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const tm = s.match(/(\d{1,2}):(\d{2})\s*(am|pm)?/i);
+          let birthTime = tm ? `${tm[1]}:${tm[2]}${tm[3] ? ' ' + tm[3].toUpperCase() : ''}` : (baseUser && baseUser.birthTime) || '12:00 PM';
+          return {
+            ...(baseUser || {}),
+            id: (baseUser && baseUser.id) || 'custom_kundli',
+            name: (baseUser && baseUser.name) || 'Member',
+            dob: dobStr,
+            birthTime
+          };
+        }
+
+        // --- C. Clean Full-Screen Isolated Kundli Report Modal (Prints ONLY the Report!) ---
+        function ensureCleanReportModal() {
+          let m = document.getElementById('kc-clean-report-modal');
+          if (m) return m;
+          m = document.createElement('div');
+          m.id = 'kc-clean-report-modal';
+          m.className = 'hidden fixed inset-0 z-[92] bg-stone-900/80 flex flex-col items-center justify-center p-0 sm:p-4';
+          m.innerHTML = `
+            <div class="bg-white w-full max-w-2xl h-full sm:h-auto sm:max-h-[92vh] sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+              <div class="no-print bg-gradient-to-r from-purple-900 to-amber-800 text-white px-3 py-2.5 flex items-center justify-between gap-2 shrink-0">
+                <button type="button" id="kc-cr-back" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold flex items-center gap-1">← Back</button>
+                <div class="font-extrabold text-xs truncate">🔮 Vedic Kundli Report</div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="kc-cr-print" class="px-2.5 py-1 rounded-lg bg-amber-400 text-amber-950 font-bold text-[11px]">🖨️ Print / PDF</button>
+                  <button type="button" id="kc-cr-dl" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold" title="Download HTML">⬇️</button>
+                </div>
+              </div>
+              <div id="kc-clean-report-scroll" class="flex-1 overflow-y-auto p-3.5 sm:p-5 bg-white text-stone-900 text-xs leading-relaxed"></div>
+            </div>
+          `;
+          document.body.appendChild(m);
+          const closeModal = (fromPop) => {
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            registerModalClose('kc-clean-report-modal');
+          };
+          m.querySelector('#kc-cr-back').onclick = () => closeModal(false);
+          m.querySelector('#kc-cr-print').onclick = () => {
+            try { window.print(); } catch (_) {
+              showToast('Use the ⬇️ button to save the report file.', 'info');
+            }
+          };
+          m._closeFn = closeModal;
+          return m;
+        }
+
+        function buildCleanReportBody(rec) {
+          const bp = rec.profile;
+          const k = rec.kundli;
+          const d = rec.dasha;
+          const p = rec.panchang;
+          const fmtD = (dt) => dt ? `${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}` : '-';
+          const svgChart = (window.SonaliVedicEngineV58 && window.SonaliVedicEngineV58.renderNorthIndianSvg)
+            ? window.SonaliVedicEngineV58.renderNorthIndianSvg(k, 'Lagna Kundli (D1)')
+            : '';
+          const planetRows = Object.values(k.planets).map(pl =>
+            `<tr class="border-t border-stone-200"><td class="py-1 px-1.5 font-bold">${pl.name || pl.hi}${pl.retro && pl.name!=='Rahu' && pl.name!=='Ketu' ? ' (R)' : ''}</td><td class="py-1 px-1.5">${pl.rashiEn || pl.rashiHi} (${pl.dms})</td><td class="py-1 px-1.5">H${pl.house}</td><td class="py-1 px-1.5">${pl.nkEn || pl.nkHi} (P${pl.pada})</td><td class="py-1 px-1.5">${pl.dignity || '-'}</td></tr>`
+          ).join('');
+          const mahaRows = (d.mahas || []).slice(0, 7).map(m =>
+            `<tr class="border-t border-stone-200"><td class="py-1 px-1.5 font-bold">${m.lord || m.hi} (${m.yrs} yrs)</td><td class="py-1 px-1.5">${fmtD(m.start)}</td><td class="py-1 px-1.5">${fmtD(m.end)}</td></tr>`
+          ).join('');
+          const yogas = (rec.yogas || []).slice(0, 6).map(y => `<li><b>${escapeHtml(y.name)}:</b> ${escapeHtml(y.effect || y.rule || '')}</li>`).join('');
+          const doshas = (rec.doshas || []).map(ds => `<li><b>${escapeHtml(ds.name)} (${escapeHtml(ds.status)}):</b> ${escapeHtml(ds.detail || '')}</li>`).join('');
+
+          return `
+            <div class="max-w-xl mx-auto space-y-3.5 border border-amber-300 rounded-xl p-3.5 sm:p-5 bg-white">
+              <div class="text-center border-b border-amber-200 pb-2.5">
+                <h1 class="text-base sm:text-lg font-extrabold text-amber-900">🔮 KhatikConnect Complete Vedic Kundli Report</h1>
+                <div class="text-[11px] text-stone-600 mt-0.5">
+                  Name: <b>${escapeHtml(bp.fullName === 'दोस्त' ? 'Member' : bp.fullName)}</b> • DOB: <b>${bp.day}/${bp.month}/${bp.year}</b> • Place: <b>${escapeHtml(bp.placeLabel)}</b> • Lahiri Ayanamsa: ${k.ayanamsa.toFixed(2)}°
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                <div class="max-w-[230px] mx-auto w-full">${svgChart}</div>
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-1 text-[11px]">
+                  <div><b>Ascendant (Lagna):</b> ${k.lagnaEn || k.lagnaHi} (${k.lagnaLord || k.lagnaLordHi})</div>
+                  <div><b>Moon Sign (Rashi):</b> ${k.planets.Moon.rashiEn || k.planets.Moon.rashiHi}</div>
+                  <div><b>Sun Sign:</b> ${k.planets.Sun.rashiEn || k.planets.Sun.rashiHi}</div>
+                  <div><b>Birth Nakshatra:</b> ${k.planets.Moon.nkEn || k.planets.Moon.nkHi} (Pada ${k.planets.Moon.pada})</div>
+                  <div><b>Current Mahadasha:</b> ${d.currentMaha ? (d.currentMaha.lord || d.currentMaha.hi) : '-'} ${d.currentAntar ? '/ ' + (d.currentAntar.lord || d.currentAntar.hi) : ''}</div>
+                  ${rec.jaimini ? `<div><b>Jaimini Karakas:</b> AK ${rec.jaimini.ak.name || rec.jaimini.ak.hi} • DK ${rec.jaimini.dk.name || rec.jaimini.dk.hi}</div>` : ''}
+                  ${rec.numerology ? `<div><b>Numerology:</b> Mulank ${rec.numerology.mulank} • Bhagyank ${rec.numerology.bhagyank}</div>` : ''}
+                </div>
+              </div>
+
+              <div>
+                <h2 class="font-extrabold text-purple-900 text-xs border-b border-stone-200 pb-1 mb-1.5">1. Navagraha Planetary Positions (Nirayana)</h2>
+                <div class="overflow-x-auto"><table class="w-full text-[10.5px] text-left border border-stone-200"><thead><tr class="bg-amber-50 text-amber-950"><th class="py-1 px-1.5">Planet</th><th class="py-1 px-1.5">Sign &amp; Deg</th><th class="py-1 px-1.5">House</th><th class="py-1 px-1.5">Nakshatra</th><th class="py-1 px-1.5">Dignity</th></tr></thead><tbody>${planetRows}</tbody></table></div>
+              </div>
+
+              <div>
+                <h2 class="font-extrabold text-purple-900 text-xs border-b border-stone-200 pb-1 mb-1.5">2. Vimshottari Mahadasha Timeline</h2>
+                <table class="w-full text-[10.5px] text-left border border-stone-200"><thead><tr class="bg-purple-50 text-purple-950"><th class="py-1 px-1.5">Mahadasha</th><th class="py-1 px-1.5">Start</th><th class="py-1 px-1.5">End</th></tr></thead><tbody>${mahaRows}</tbody></table>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-2.5">
+                  <div class="font-extrabold text-emerald-900 text-[11px] mb-1">3. Key Yogas</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-[10.5px]">${yogas || '<li>Balanced chart configuration</li>'}</ul>
+                </div>
+                <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-2.5">
+                  <div class="font-extrabold text-rose-900 text-[11px] mb-1">4. Classical Dosha Check</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-[10.5px]">${doshas || '<li>No major affliction detected</li>'}</ul>
+                </div>
+              </div>
+
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-2 text-[10.5px]">
+                <b>Today's Panchang (${escapeHtml(p.dateStr)}):</b> Tithi: ${p.tithi} • Nakshatra: ${p.nakshatra} • Abhijit: ${p.abhijit} • Rahu Kaal: ${p.rahuKaal}
+              </div>
+              <div class="text-[9.5px] text-stone-500 text-center">Generated offline by KhatikConnect Vedic Astrology Engine • Traditional Guidance</div>
+            </div>
+          `;
+        }
+
+        function openCleanKundliReport(customUser) {
+          if (!window.SonaliAstroPipelineV60) return false;
+          const u = customUser || (typeof getActiveUser === 'function' ? getActiveUser() : null);
+          const rec = window.SonaliAstroPipelineV60.getVerifiedAstroRecord(u);
+          const modal = ensureCleanReportModal();
+          const bodyHtml = buildCleanReportBody(rec);
+          modal.querySelector('#kc-clean-report-scroll').innerHTML = bodyHtml;
+          modal.querySelector('#kc-cr-dl').onclick = () => {
+            try {
+              const standalone = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>KhatikConnect Kundli Report</title><style>body{font-family:system-ui,sans-serif;padding:16px;color:#1c1917;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #d6d3d1;padding:5px;text-align:left;font-size:12px;}th{background:#fef3c7;}</style></head><body>${bodyHtml}</body></html>`;
+              const blob = new Blob([standalone], { type: 'text/html;charset=utf-8' });
+              const a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = `KhatikConnect_Kundli_${(rec.profile.firstName || 'Report').replace(/\W+/g, '_')}.html`;
+              document.body.appendChild(a);
+              a.click();
+              setTimeout(() => a.remove(), 300);
+            } catch (_) {}
+          };
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          registerModalOpen('kc-clean-report-modal', modal._closeFn);
+          return true;
+        }
+
+        // --- D. Upgrade Sonali AI to Build COMPLETE Visual Kundli Inline in Chat ---
+        function installCompleteSonaliKundli() {
+          if (typeof handleSupportQuery !== 'function' || !window.SonaliAstroPipelineV60) return;
+          // Override openKundliPdfReport to always use our clean isolated print/PDF viewer!
+          window.SonaliAstroPipelineV60.openKundliPdfReport = openCleanKundliReport;
+
+          // Also wrap openDashboard with Back-button support
+          const origOpenDash = window.SonaliAstroPipelineV60.openDashboard;
+          window.SonaliAstroPipelineV60.openDashboard = function(tab) {
+            const r = origOpenDash(tab);
+            const dm = document.getElementById('kc-astro-dashboard-modal');
+            if (dm) {
+              registerModalOpen('kc-astro-dashboard-modal', () => {
+                dm.classList.add('hidden');
+                dm.classList.remove('flex');
+              });
+            }
+            return r;
+          };
+
+          const prevHandler = handleSupportQuery;
+          handleSupportQuery = function(rawText) {
+            const q = String(rawText || '').trim();
+            if (!q) return prevHandler(rawText);
+            const lower = q.toLowerCase();
+
+            // Protect core non-Kundli actions
+            const isProtected = /(talk to real human|real human|admin|एडमिन|संपर्क|helpline|निशांत|संजय|show live stats|live stats|live data|लाइव डेटा|biodata pdf|बायोडाटा|मेरे लिए सबसे अच्छा रिश्ता|best match|अच्छा रिश्ता)/i.test(lower);
+            if (isProtected) return prevHandler(rawText);
+
+            // Detect Complete Kundli / Birth Chart generation request (Hindi, Hinglish, English, or custom DOB)
+            const wantsCompleteKundli = /(कुंडली बना|मेरी कुंडली|जन्म कुंडली|संपूर्ण कुंडली|कुंडली दिखा|कुंडली बता|kundli bana|meri kundli|my kundli|make.*kundli|generate.*kundli|complete kundli|janam kundli|birth chart|kundli report|कुंडली रिपोर्ट|कुंडली pdf|kundli pdf)/i.test(lower);
+
+            if (wantsCompleteKundli) {
+              const baseUser = typeof getActiveUser === 'function' ? getActiveUser() : null;
+              const customUser = parseCustomBirthFromText(q, baseUser);
+              const targetUser = customUser || baseUser;
+              const rec = window.SonaliAstroPipelineV60.getVerifiedAstroRecord(targetUser);
+              const isHindi = /[\u0900-\u097F]|\b(meri|banao|dikhao|batao|janam|kaise)\b/i.test(q);
+              const k = rec.kundli;
+              const d = rec.dasha;
+              const svg = (window.SonaliVedicEngineV58 && window.SonaliVedicEngineV58.renderNorthIndianSvg)
+                ? window.SonaliVedicEngineV58.renderNorthIndianSvg(k, 'Lagna Kundli (D1)') : '';
+              const planetSummary = Object.values(k.planets).map(pl =>
+                `<tr><td class="py-0.5 pr-1 font-bold">${isHindi ? pl.hi : (pl.name || pl.hi)}</td><td class="py-0.5 pr-1">${isHindi ? pl.rashiHi : (pl.rashiEn || pl.rashiHi)}</td><td class="py-0.5">H${pl.house}</td></tr>`
+              ).join('');
+              const topYogas = (rec.yogas || []).slice(0, 3).map(y => `• <b>${escapeHtml(y.name)}</b>`).join('<br>');
+              const topDosha = (rec.doshas || []).slice(0, 2).map(ds => `• <b>${escapeHtml(ds.name)}:</b> ${escapeHtml(ds.status)}`).join('<br>');
+              const dispName = rec.profile.fullName === 'दोस्त' ? (isHindi ? 'आपकी' : 'Your') : escapeHtml(rec.profile.fullName);
+
+              appendSupportMsg('user', escapeHtml(q));
+              if (typeof showSonaliTypingBubble === 'function') showSonaliTypingBubble();
+              setTimeout(() => {
+                if (typeof hideSonaliTypingBubble === 'function') hideSonaliTypingBubble();
+                appendSupportMsg('bot', `
+                  <div class="space-y-2 text-[10.5px] text-stone-800 leading-snug">
+                    <div class="font-extrabold text-purple-900 text-xs">🔮 ${dispName} ${isHindi ? 'संपूर्ण वैदिक जन्म कुंडली' : 'Complete Vedic Kundli'}</div>
+                    <div class="text-[10px] text-stone-500">DOB: ${rec.profile.day}/${rec.profile.month}/${rec.profile.year} • ${escapeHtml(rec.profile.placeLabel)}</div>
+                    <div class="max-w-[185px] mx-auto">${svg}</div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-2 space-y-0.5">
+                      <div><b>${isHindi ? 'लग्न' : 'Lagna'}:</b> ${isHindi ? k.lagnaHi : (k.lagnaEn || k.lagnaHi)} • <b>${isHindi ? 'चंद्र राशि' : 'Moon Sign'}:</b> ${isHindi ? k.planets.Moon.rashiHi : (k.planets.Moon.rashiEn || k.planets.Moon.rashiHi)}</div>
+                      <div><b>${isHindi ? 'नक्षत्र' : 'Nakshatra'}:</b> ${isHindi ? k.planets.Moon.nkHi : (k.planets.Moon.nkEn || k.planets.Moon.nkHi)} (P${k.planets.Moon.pada})</div>
+                      <div><b>${isHindi ? 'वर्तमान महादशा' : 'Current Dasha'}:</b> ${d.currentMaha ? (isHindi ? d.currentMaha.hi : (d.currentMaha.lord || d.currentMaha.hi)) : '-'}${d.currentAntar ? ' / ' + (isHindi ? d.currentAntar.hi : (d.currentAntar.lord || d.currentAntar.hi)) : ''}</div>
+                    </div>
+                    <table class="w-full text-[9.5px] bg-white border border-stone-200 rounded-lg"><thead><tr class="bg-amber-50 text-amber-950"><th class="text-left px-1">Planet</th><th class="text-left px-1">Sign</th><th class="text-left px-1">House</th></tr></thead><tbody>${planetSummary}</tbody></table>
+                    ${topYogas ? `<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-1.5"><b>✨ Yogas:</b><br>${topYogas}</div>` : ''}
+                    ${topDosha ? `<div class="bg-amber-50 border border-amber-200 rounded-lg p-1.5"><b>🛡️ Dosha Check:</b><br>${topDosha}</div>` : ''}
+                    <div class="text-[9.5px] text-stone-500">${isHindi ? '💡 किसी और जन्मतिथि के लिए लिखें: "कुंडली बनाओ 15/08/1998 10:30 AM"' : '💡 For another date, type: "Make kundli 15/08/1998 10:30 AM"'}</div>
+                    <div class="flex flex-wrap gap-1.5 pt-0.5">
+                      <button type="button" onclick="window.SonaliAstroPipelineV60.openKundliPdfReport()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-amber-950 font-bold text-[10px]">📄 Clean PDF Report</button>
+                      <button type="button" onclick="window.SonaliAstroPipelineV60.openDashboard('kundli')" class="px-2.5 py-1.5 rounded-lg bg-purple-700 text-white font-bold text-[10px]">📊 Full Dashboard</button>
+                    </div>
+                  </div>
+                `);
+              }, 320);
+              return;
+            }
+            return prevHandler(rawText);
+          };
+        }
+
+        // --- E. Compact, Lightweight Chat Tools Hub (Replaces bulky v62 modal) ---
+        function installCompactToolsHub() {
+          if (!window.KhatikChatToolsAndScreenShareV62) return;
+          const origOpen = window.KhatikChatToolsAndScreenShareV62.openToolsHub;
+          const tabBtn = document.getElementById('chat-tab-tools');
+          if (tabBtn) {
+            tabBtn.onclick = () => window.KhatikChatToolsAndScreenShareV62.openToolsHub();
+          }
+          window.KhatikChatToolsAndScreenShareV62.openToolsHub = function() {
+            origOpen();
+            const m = document.getElementById('kc-chat-tools-hub');
+            if (!m) return;
+            const card = m.firstElementChild;
+            if (card) {
+              card.className = 'bg-white w-full max-w-[320px] max-h-[68vh] rounded-2xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden';
+            }
+            // Add compact Back button if not present
+            const closeBtn = m.querySelector('#kc-tools-close');
+            if (closeBtn && !m.querySelector('#kc-tools-back')) {
+              const hdr = closeBtn.parentElement;
+              const backBtn = document.createElement('button');
+              backBtn.id = 'kc-tools-back';
+              backBtn.type = 'button';
+              backBtn.className = 'px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold shrink-0 mr-1';
+              backBtn.textContent = '← Back';
+              backBtn.onclick = () => closeBtn.click();
+              hdr.insertBefore(backBtn, hdr.firstChild);
+            }
+            registerModalOpen('kc-chat-tools-hub', () => {
+              m.classList.add('hidden');
+              m.classList.remove('flex');
+            });
+          };
+        }
+
+        // --- F. Real-Time Live Member Count & Cloud Auto-Refresh ---
+        function installLiveStatsSync() {
+          function syncCountersNow() {
+            try {
+              const allNow = typeof getAllMembers === 'function' ? getAllMembers() : [];
+              if (!allNow.length) return;
+              const gCount = allNow.filter(m => m.role === 'Groom' && m.gender !== 'Female').length;
+              const bCount = allNow.filter(m => m.role === 'Bride' && m.gender !== 'Male').length;
+              const oCount = allNow.filter(m => typeof isMemberActiveNow === 'function' && isMemberActiveNow(m)).length;
+              const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+              setT('stat-total-count', allNow.length);
+              setT('stat-groom-count', gCount);
+              setT('stat-bride-count', bCount);
+              setT('stat-online-count', oCount);
+              setT('admin-stat-total', allNow.length);
+            } catch (_) {}
+          }
+          syncCountersNow();
+          // Refresh live from Firestore server on reconnect and every 45 seconds when visible
+          window.addEventListener('online', () => {
+            if (typeof forceLiveCloudRefresh === 'function') forceLiveCloudRefresh(true);
+          });
+          setInterval(() => {
+            if (document.visibilityState === 'visible' && navigator.onLine && typeof forceLiveCloudRefresh === 'function') {
+              forceLiveCloudRefresh(true);
+            } else {
+              syncCountersNow();
+            }
+          }, 45000);
+        }
+
+        function install() {
+          installCompleteSonaliKundli();
+          installCompactToolsHub();
+          installLiveStatsSync();
+        }
+
+        return { version: 'v67-kundli-pdf-compact-sync', openCleanKundliReport, install };
+      })();
+      window.KhatikV67Upgrade = KhatikV67Upgrade;
+      try { KhatikV67Upgrade.install(); } catch (e) { console.error('v67:', e); }
+
+
+
 
         try { renderAnnouncementBanner(); } catch (e) {}
         try { updateHeaderChrome(); } catch (e) {}

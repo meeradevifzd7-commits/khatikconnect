@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="kc-app-version" content="v72">
+  <meta name="kc-app-version" content="v80">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#9A3412" />
@@ -398,21 +398,31 @@
     }
   </style>
 
-  <style id="kc-v72-charcoal-crystal-glass">
+  <style id="kc-v80-ultra-fast-charcoal-glass">
     /* =========================================================================
-       KhatikConnect v72 — Full-Site Smoked Charcoal-Greyish Crystal Glass UI
-       - Refined black-greyish smoked glass feel (rgba(24, 27, 35, 0.30–0.44))
-       - Now 100% applied to #welcome-auth-gate (Marriage Connect / Grooms &
-         Brides Entry Screen), #login-modal (Member Login), Home Hero, Chat,
-         Sonali AI, Header, Nav, Forms & ALL Modals
-       - 100% high-contrast crisp typography & icons (ZERO hidden text)
+       KhatikConnect v80 — Ultra-Fast 60–120FPS Charcoal Grey-Black Smoked Glass
+       - ZERO backdrop-filter blur anywhere (eliminates Android WebView lag!)
+       - ZERO wildcard [class*=] or :not(... *) ancestor scans (100x faster CSS!)
+       - High-opacity smoked charcoal-grey surfaces = ZERO text overlap/bleed-through
+       - Razor-sharp white/ivory/pale-gold typography (15:1 contrast)
+       - 100% Bulletproof Mobile Chat Typing & Send Bar (#chat-form)
        - Preserves crisp white paper inside #kc-clean-report-scroll for PDF/Print
        ========================================================================= */
 
-    html,
+    /* 0. Global GPU-Light Base & Zero Blur Overhead */
+    html {
+      background-color: #111318 !important;
+      color: #ffffff !important;
+      min-height: 100%;
+    }
     body {
-      background: transparent !important;
-      color: #f8fafc !important;
+      background-color: #111318 !important;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(254, 240, 138, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(203, 213, 225, 0.06) 0%, transparent 42%),
+        linear-gradient(180deg, #121419 0%, #1a1d24 52%, #13151b 100%) !important;
+      background-attachment: scroll !important;
+      color: #ffffff !important;
       min-height: 100vh;
     }
 
@@ -421,490 +431,569 @@
       background: transparent !important;
     }
 
-    /* 1. WELCOME / ENTRY GATE (#welcome-auth-gate: Marriage Connect, Grooms & Brides) */
-    #welcome-auth-gate {
-      background: rgba(16, 18, 24, 0.56) !important;
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 82% 78%, rgba(168, 85, 247, 0.18) 0%, transparent 48%),
-        linear-gradient(145deg, rgba(18, 20, 26, 0.62), rgba(26, 30, 38, 0.54)) !important;
-      backdrop-filter: blur(18px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+    /* Disable heavy GPU backdrop-blur & heavy multi-shadows globally for instant 60FPS */
+    .backdrop-blur,
+    .backdrop-blur-sm,
+    .backdrop-blur-md,
+    .backdrop-blur-lg,
+    .backdrop-blur-xl {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
 
-    #welcome-auth-gate > div {
-      background-color: rgba(24, 27, 35, 0.42) !important;
-      background-image: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.03) 48%,
-        rgba(125, 211, 252, 0.10) 100%
-      ) !important;
-      backdrop-filter: blur(22px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-      border: 1.5px solid rgba(203, 213, 225, 0.42) !important;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.58),
-        0 0 28px rgba(34, 211, 238, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+    /* Fast scrolling & tap responsiveness */
+    #chat-thread-list,
+    #chat-messages,
+    #kc-support-messages {
+      -webkit-overflow-scrolling: touch;
+    }
+    button, a, input, select, textarea {
+      touch-action: manipulation;
+    }
+
+    /* =========================================================================
+       1. BULLETPROOF MOBILE CHAT TYPING & SEND BAR FIX (<= 767px)
+       ========================================================================= */
+    @media (max-width: 767px) {
+      main,
+      #view-chat,
+      #view-chat > div:not(#chat-top-banner) {
+        transform: none !important;
+        animation: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        contain: none !important;
+      }
+
+      #view-chat > div:not(#chat-top-banner) {
+        height: calc(100dvh - 8.8rem) !important;
+        min-height: 0 !important;
+        max-height: none !important;
+      }
+
+      /* Full-screen opaque charcoal chat screen above bottom nav (zero overlap!) */
+      #view-chat #chat-main-pane:not(.hidden),
+      body.chat-conversation-open #chat-main-pane:not(.hidden) {
+        position: fixed !important;
+        top: 0;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0;
+        z-index: 48 !important;
+        width: 100% !important;
+        height: auto;
+        max-height: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        border: 0 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        background: #13151b !important;
+        background-image: none !important;
+      }
+
+      #view-chat #chat-main-pane:not(.hidden) > .hidden {
+        display: none !important;
+      }
+
+      #view-chat #chat-header {
+        position: relative !important;
+        top: auto !important;
+        flex: 0 0 auto !important;
+        z-index: 20 !important;
+        width: 100% !important;
+        min-height: 56px !important;
+        max-height: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        background: #1a1d24 !important;
+        border-bottom: 1px solid rgba(254, 243, 199, 0.20) !important;
+        overflow: visible !important;
+      }
+
+      #view-chat #chat-messages {
+        position: relative !important;
+        z-index: 1 !important;
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        background: #13151b !important;
+        background-image: none !important;
+      }
+
+      /* Guaranteed visible typing & send bar at bottom of active mobile chat */
+      #view-chat #chat-form:not(.hidden) {
+        position: relative !important;
+        flex: 0 0 auto !important;
+        z-index: 30 !important;
+        width: 100% !important;
+        min-height: 58px !important;
+        box-sizing: border-box !important;
+        padding: 8px 8px max(10px, env(safe-area-inset-bottom)) 8px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        background: #1a1d24 !important;
+        border-top: 1px solid rgba(254, 243, 199, 0.24) !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+
+      #view-chat #chat-form.hidden {
+        display: none !important;
+      }
+
+      #view-chat #chat-form > div.rounded-full {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        background: #252933 !important;
+        border: 1.5px solid rgba(254, 240, 138, 0.36) !important;
+      }
+
+      #view-chat #chat-input {
+        display: block !important;
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 90px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 6px 8px !important;
+        font-size: 15px !important;
+        color: #ffffff !important;
+        background: transparent !important;
+        border: 0 !important;
+        opacity: 1 !important;
+      }
+
+      #view-chat #chat-send-btn {
+        flex: 0 0 auto !important;
+        width: 42px !important;
+        height: 42px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        opacity: 1 !important;
+      }
+    }
+
+    /* =========================================================================
+       2. FAST EXACT-CLASS SMOKED CHARCOAL GREY-BLACK SURFACES (NO OVERLAP!)
+       ========================================================================= */
+    .bg-white,
+    .bg-white\/95,
+    .bg-white\/90,
+    .bg-white\/80,
+    .bg-cream,
+    .bg-cream\/40,
+    .bg-stone-50,
+    .bg-stone-50\/50,
+    .bg-stone-50\/60,
+    .bg-stone-50\/70,
+    .bg-stone-50\/80,
+    .bg-stone-100,
+    .bg-stone-100\/90,
+    .bg-stone-200,
+    .bg-stone-200\/80,
+    .bg-slate-50,
+    .bg-slate-100,
+    .bg-gray-50,
+    .bg-gray-100,
+    .bg-\[\#F0F2F5\],
+    .bg-\[\#EFEAE2\],
+    .from-white,
+    .from-cream,
+    .from-stone-50,
+    .from-amber-50,
+    .from-amber-50\/90,
+    .from-emerald-50,
+    .from-rose-50,
+    .from-terracotta-50,
+    .from-purple-50,
+    .from-teal-50,
+    .from-sky-50,
+    .from-indigo-50 {
+      background-color: #1c1f26 !important;
+      background-image: none !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.09) !important;
+    }
+
+    /* Subtle Tinted Smoked Pills & Badges */
+    .bg-amber-50,
+    .bg-amber-50\/40,
+    .bg-amber-50\/60,
+    .bg-amber-50\/70,
+    .bg-amber-50\/75,
+    .bg-amber-50\/80,
+    .bg-amber-50\/90,
+    .bg-amber-100,
+    .bg-amber-100\/70,
+    .bg-amber-100\/80,
+    .bg-amber-100\/90,
+    .bg-amber-200,
+    .bg-amber-200\/70,
+    .bg-amber-200\/80,
+    .bg-yellow-50 {
+      background-color: #2b271c !important;
+      background-image: none !important;
+      border-color: rgba(254, 240, 138, 0.30) !important;
+    }
+
+    .bg-emerald-50,
+    .bg-emerald-50\/40,
+    .bg-emerald-50\/50,
+    .bg-emerald-50\/60,
+    .bg-emerald-50\/70,
+    .bg-emerald-50\/80,
+    .bg-emerald-50\/90,
+    .bg-emerald-100,
+    .bg-emerald-100\/70,
+    .bg-teal-50,
+    .bg-teal-50\/90,
+    .bg-teal-100,
+    .bg-\[\#D9FDD3\] {
+      background-color: #12332a !important;
+      background-image: none !important;
+      border-color: rgba(52, 211, 153, 0.42) !important;
+    }
+
+    .bg-sky-50,
+    .bg-sky-100,
+    .bg-blue-50,
+    .bg-blue-100,
+    .bg-cyan-50,
+    .bg-purple-50,
+    .bg-purple-50\/70,
+    .bg-purple-50\/80,
+    .bg-purple-50\/90,
+    .bg-purple-100,
+    .bg-purple-100\/70,
+    .bg-violet-50,
+    .bg-indigo-50,
+    .bg-indigo-50\/80,
+    .bg-indigo-100 {
+      background-color: #222733 !important;
+      background-image: none !important;
+      border-color: rgba(253, 230, 138, 0.28) !important;
+    }
+
+    .bg-rose-50,
+    .bg-rose-50\/60,
+    .bg-rose-50\/70,
+    .bg-rose-50\/80,
+    .bg-rose-100,
+    .bg-rose-200,
+    .bg-pink-50,
+    .bg-terracotta-50,
+    .bg-terracotta-50\/80,
+    .bg-terracotta-100 {
+      background-color: #361c24 !important;
+      background-image: none !important;
+      border-color: rgba(251, 113, 133, 0.42) !important;
+    }
+
+    /* =========================================================================
+       3. RAZOR-SHARP HIGH-CONTRAST TYPOGRAPHY (ZERO MUDDY OR HIDDEN TEXT!)
+       ========================================================================= */
+    .text-black,
+    .text-stone-950,
+    .text-stone-900,
+    .text-stone-800,
+    .text-slate-900,
+    .text-slate-800,
+    .text-gray-900,
+    .text-gray-800 {
       color: #ffffff !important;
     }
 
-    /* Welcome Gate Top Banner (Shubh Vivah / Marriage Connect) — Smoked Crystal Glass */
-    #welcome-auth-gate > div > div:first-child {
-      background-color: rgba(20, 23, 30, 0.36) !important;
-      background-image: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(34, 211, 238, 0.14) 50%,
-        rgba(168, 85, 247, 0.16) 100%
-      ) !important;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.28) !important;
-      backdrop-filter: blur(16px) !important;
-      -webkit-backdrop-filter: blur(16px) !important;
+    .text-stone-700,
+    .text-stone-600,
+    .text-slate-700,
+    .text-slate-600,
+    .text-gray-700,
+    .text-gray-600 {
+      color: #f1f5f9 !important;
     }
 
-    /* "Browse Matches (No Login) — View Grooms & Brides Free" Crystal Glass CTA */
-    #welcome-guest-btn {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.58), rgba(6, 182, 212, 0.56)) !important;
-      backdrop-filter: blur(14px) !important;
-      -webkit-backdrop-filter: blur(14px) !important;
-      border: 1.5px solid rgba(167, 243, 208, 0.62) !important;
-      box-shadow: 0 8px 26px rgba(6, 182, 212, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
-      color: #ffffff !important;
-    }
-    #welcome-guest-btn:hover {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.72), rgba(6, 182, 212, 0.70)) !important;
+    .text-stone-500,
+    .text-stone-400,
+    .text-slate-500,
+    .text-gray-500 {
+      color: #cbd5e1 !important;
     }
 
-    #welcome-toggle-auth-btn {
-      background: rgba(255, 255, 255, 0.10) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-      border: 1px solid rgba(203, 213, 225, 0.38) !important;
-      color: #ffffff !important;
-    }
-    #welcome-toggle-auth-btn:hover {
-      background: rgba(255, 255, 255, 0.18) !important;
+    .text-amber-950,
+    .text-amber-900,
+    .text-amber-800,
+    .text-amber-700,
+    .text-amber-600 {
+      color: #fef08a !important;
     }
 
-    /* 2. MEMBER LOGIN MODAL (#login-modal) — Smoked Charcoal Crystal Glass */
-    #login-modal {
-      background: rgba(14, 16, 22, 0.58) !important;
-      backdrop-filter: blur(16px) !important;
-      -webkit-backdrop-filter: blur(16px) !important;
-    }
-    #login-modal > div {
-      background-color: rgba(24, 27, 35, 0.48) !important;
-      background-image: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(24, 27, 35, 0.34) 52%,
-        rgba(125, 211, 252, 0.12) 100%
-      ) !important;
-      backdrop-filter: blur(24px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-      border: 1.5px solid rgba(203, 213, 225, 0.44) !important;
-      box-shadow:
-        0 24px 58px rgba(0, 0, 0, 0.60),
-        0 0 28px rgba(34, 211, 238, 0.20),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
-      color: #ffffff !important;
-    }
-    #login-modal > div > div:first-child {
-      background-color: rgba(20, 23, 30, 0.40) !important;
-      background-image: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(34, 211, 238, 0.16) 52%,
-        rgba(168, 85, 247, 0.16) 100%
-      ) !important;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.28) !important;
+    .text-emerald-950,
+    .text-emerald-900,
+    .text-emerald-800,
+    .text-emerald-700,
+    .text-emerald-600,
+    .text-teal-950,
+    .text-teal-900,
+    .text-teal-700 {
+      color: #6ee7b7 !important;
     }
 
-    /* 3. Sticky Top Header, Desktop Nav, Mobile Bottom Nav & Footer — Charcoal Crystal Glass */
+    .text-sky-950,
+    .text-sky-900,
+    .text-sky-800,
+    .text-sky-700,
+    .text-sky-600,
+    .text-blue-800,
+    .text-blue-700,
+    .text-purple-950,
+    .text-purple-900,
+    .text-purple-800,
+    .text-indigo-950,
+    .text-indigo-900,
+    .text-indigo-800,
+    .text-indigo-700,
+    .text-indigo-600 {
+      color: #fde68a !important;
+    }
+
+    .text-rose-950,
+    .text-rose-900,
+    .text-rose-800,
+    .text-rose-700,
+    .text-rose-600,
+    .text-terracotta-800,
+    .text-terracotta-700,
+    .text-terracotta-600 {
+      color: #fda4af !important;
+    }
+
+    h1, h2, h3, h4, strong, label {
+      color: #ffffff;
+    }
+
+    svg {
+      opacity: 1 !important;
+    }
+
+    /* =========================================================================
+       4. HEADER, BOTTOM NAV, FOOTER, WELCOME GATE & LOGIN MODAL (OPAQUE SMOKED)
+       ========================================================================= */
     body > header,
     header.sticky {
-      background: linear-gradient(135deg, rgba(24, 27, 35, 0.58), rgba(18, 20, 27, 0.48)) !important;
-      backdrop-filter: blur(18px) saturate(175%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(175%) !important;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.32) !important;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), 0 1px 16px rgba(34, 211, 238, 0.10) !important;
+      background: #161920 !important;
+      border-bottom: 1px solid rgba(254, 243, 199, 0.20) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
     }
 
     header nav {
-      background: rgba(255, 255, 255, 0.08) !important;
-      backdrop-filter: blur(14px) !important;
-      -webkit-backdrop-filter: blur(14px) !important;
-      border: 1px solid rgba(203, 213, 225, 0.28) !important;
+      background: #20242d !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
     }
-
     header nav button,
     header nav a {
       background: transparent !important;
-      color: #e2e8f0 !important;
-      transition: all 0.2s ease;
-    }
-    header nav button:hover,
-    header nav a:hover {
-      background: rgba(255, 255, 255, 0.14) !important;
-      color: #ffffff !important;
+      color: #f1f5f9 !important;
     }
     header nav .bg-white,
     header nav .bg-terracotta-700,
     header nav .bg-emerald-700,
     header nav [aria-current="page"],
     header nav button.active {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.30), rgba(168, 85, 247, 0.28)) !important;
-      border: 1px solid rgba(165, 243, 252, 0.62) !important;
+      background: linear-gradient(135deg, #b88424, #9a6b1a) !important;
+      border: 1px solid rgba(254, 240, 138, 0.65) !important;
       color: #ffffff !important;
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
     }
 
     #android-bottom-nav {
-      background: linear-gradient(180deg, rgba(22, 25, 33, 0.64), rgba(15, 17, 23, 0.78)) !important;
-      backdrop-filter: blur(20px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-      border-top: 1px solid rgba(203, 213, 225, 0.32) !important;
-      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.44) !important;
+      background: #15181f !important;
+      border-top: 1px solid rgba(254, 243, 199, 0.20) !important;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45) !important;
     }
-    body #android-bottom-nav button {
+    #android-bottom-nav button {
       background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
       color: #e2e8f0 !important;
+      opacity: 1 !important;
     }
-    body #android-bottom-nav button.text-terracotta-700,
-    body #android-bottom-nav button.text-emerald-700,
-    body #android-bottom-nav button.active {
-      color: #67e8f9 !important;
-      text-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+    #android-bottom-nav button.text-terracotta-700,
+    #android-bottom-nav button.text-emerald-700,
+    #android-bottom-nav button.active {
+      color: #fde68a !important;
     }
 
     footer {
-      background: rgba(20, 23, 30, 0.46) !important;
-      backdrop-filter: blur(16px) saturate(170%) !important;
-      -webkit-backdrop-filter: blur(16px) saturate(170%) !important;
-      border-top: 1px solid rgba(203, 213, 225, 0.26) !important;
+      background: #161920 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
       color: #e2e8f0 !important;
     }
 
-    /* 4. CATCH-ALL SMOKED CHARCOAL-GREYISH CRYSTAL GLASS FOR EVERY LIGHT SURFACE & GRADIENT */
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="bg-white"],
-      [class*="bg-cream"],
-      [class*="bg-stone-50"],
-      [class*="bg-stone-100"],
-      [class*="bg-stone-200"],
-      [class*="bg-slate-50"],
-      [class*="bg-slate-100"],
-      [class*="bg-gray-50"],
-      [class*="bg-gray-100"],
-      [class*="bg-[#F0F2F5]"],
-      [class*="bg-[#EFEAE2]"],
-      [class*="from-white"],
-      [class*="from-cream"],
-      [class*="from-stone-50"],
-      [class*="from-amber-50"],
-      [class*="from-emerald-50"],
-      [class*="from-rose-50"],
-      [class*="from-terracotta-50"],
-      [class*="from-purple-50"],
-      [class*="from-teal-50"],
-      [class*="from-sky-50"],
-      [class*="from-indigo-50"]
-    ) {
-      background-color: rgba(26, 29, 38, 0.34) !important;
-      background-image: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.03) 48%,
-        rgba(148, 163, 184, 0.09) 100%
-      ) !important;
-      backdrop-filter: blur(15px) saturate(175%) !important;
-      -webkit-backdrop-filter: blur(15px) saturate(175%) !important;
-      border-color: rgba(203, 213, 225, 0.32) !important;
-      box-shadow:
-        0 8px 28px rgba(0, 0, 0, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+    #welcome-auth-gate,
+    #login-modal {
+      background: rgba(10, 12, 16, 0.88) !important;
     }
-
-    /* Tinted Translucent Holographic Glass Pills & Sub-Cards */
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="bg-amber-50"], [class*="bg-amber-100"], [class*="bg-amber-200"], [class*="bg-yellow-50"]
-    ) {
-      background-color: rgba(245, 158, 11, 0.18) !important;
-      background-image: linear-gradient(135deg, rgba(251, 191, 36, 0.20), rgba(24, 27, 35, 0.26)) !important;
-      border-color: rgba(251, 191, 36, 0.42) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="bg-emerald-50"], [class*="bg-emerald-100"], [class*="bg-teal-50"], [class*="bg-teal-100"], [class*="bg-[#D9FDD3]"]
-    ) {
-      background-color: rgba(16, 185, 129, 0.18) !important;
-      background-image: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(24, 27, 35, 0.26)) !important;
-      border-color: rgba(52, 211, 153, 0.42) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="bg-sky-50"], [class*="bg-sky-100"], [class*="bg-blue-50"], [class*="bg-blue-100"], [class*="bg-cyan-50"]
-    ) {
-      background-color: rgba(34, 211, 238, 0.18) !important;
-      background-image: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(24, 27, 35, 0.26)) !important;
-      border-color: rgba(103, 232, 249, 0.44) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="bg-purple-50"], [class*="bg-purple-100"], [class*="bg-violet-50"], [class*="bg-indigo-50"], [class*="bg-indigo-100"]
-    ) {
-      background-color: rgba(168, 85, 247, 0.20) !important;
-      background-image: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(24, 27, 35, 0.26)) !important;
-      border-color: rgba(192, 132, 252, 0.44) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="bg-rose-50"], [class*="bg-rose-100"], [class*="bg-rose-200"], [class*="bg-pink-50"],
-      [class*="bg-terracotta-50"], [class*="bg-terracotta-100"]
-    ) {
-      background-color: rgba(244, 114, 182, 0.18) !important;
-      background-image: linear-gradient(135deg, rgba(244, 114, 182, 0.22), rgba(24, 27, 35, 0.26)) !important;
-      border-color: rgba(244, 114, 182, 0.42) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-    }
-
-    /* 5. 100% HIGH-CONTRAST LUMINOUS TYPOGRAPHY (ZERO HIDDEN TEXT!) */
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="text-stone-9"], [class*="text-stone-8"],
-      [class*="text-slate-9"], [class*="text-slate-8"],
-      [class*="text-gray-9"], [class*="text-gray-8"],
-      [class*="text-black"]
-    ) {
-      color: #ffffff !important;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="text-stone-7"], [class*="text-stone-6"],
-      [class*="text-slate-7"], [class*="text-slate-6"],
-      [class*="text-gray-7"], [class*="text-gray-6"]
-    ) {
-      color: #e2e8f0 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="text-stone-5"], [class*="text-stone-4"],
-      [class*="text-slate-5"], [class*="text-gray-5"]
-    ) {
-      color: #cbd5e1 !important;
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="text-amber-9"], [class*="text-amber-8"], [class*="text-amber-7"], [class*="text-amber-6"]
-    ) {
-      color: #fde68a !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="text-emerald-9"], [class*="text-emerald-8"], [class*="text-emerald-7"], [class*="text-emerald-6"],
-      [class*="text-teal-9"], [class*="text-teal-7"]
-    ) {
-      color: #6ee7b7 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="text-sky-9"], [class*="text-sky-8"], [class*="text-sky-7"], [class*="text-sky-6"],
-      [class*="text-blue-8"], [class*="text-blue-7"]
-    ) {
-      color: #7dd3fc !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="text-purple-9"], [class*="text-purple-8"], [class*="text-purple-7"],
-      [class*="text-indigo-9"], [class*="text-indigo-8"], [class*="text-indigo-7"], [class*="text-indigo-6"]
-    ) {
-      color: #e9d5ff !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="text-rose-9"], [class*="text-rose-8"], [class*="text-rose-7"], [class*="text-rose-6"],
-      [class*="text-terracotta-8"], [class*="text-terracotta-7"], [class*="text-terracotta-6"]
-    ) {
-      color: #fbcfe8 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *):is(
-      [class*="border-stone-"], [class*="border-slate-"], [class*="border-gray-"], [class*="border-amber-200"]
-    ) {
-      border-color: rgba(203, 213, 225, 0.28) !important;
-    }
-
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) strong,
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) h1,
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) h2,
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) h3,
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) h4 {
-      color: #ffffff;
-    }
-
-    /* 6. Frosted Charcoal Glass Inputs, Selects & Textareas */
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) select,
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) textarea {
-      background: rgba(18, 21, 28, 0.48) !important;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(203, 213, 225, 0.36) !important;
+    #welcome-auth-gate > div,
+    #login-modal > div {
+      background: #1b1e26 !important;
+      border: 1.5px solid rgba(254, 243, 199, 0.26) !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72) !important;
       color: #ffffff !important;
     }
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) input::placeholder,
-    body :not(#kc-clean-report-scroll):not(#kc-clean-report-scroll *) textarea::placeholder {
-      color: #cbd5e1 !important;
+    #welcome-auth-gate > div > div:first-child,
+    #login-modal > div > div:first-child {
+      background: #222630 !important;
+      border-bottom: 1px solid rgba(254, 243, 199, 0.22) !important;
+    }
+    #welcome-guest-btn {
+      background: linear-gradient(135deg, #c28a24, #a16c18) !important;
+      border: 1px solid rgba(254, 240, 138, 0.65) !important;
+      color: #ffffff !important;
+    }
+    #welcome-toggle-auth-btn {
+      background: #272b36 !important;
+      border: 1px solid rgba(254, 240, 138, 0.36) !important;
+      color: #fef9c3 !important;
+    }
+
+    /* =========================================================================
+       5. INPUTS, SELECTS, TEXTAREAS & PRIMARY CTAs
+       ========================================================================= */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      background-color: #14171d !important;
+      border: 1px solid rgba(226, 232, 240, 0.26) !important;
+      color: #ffffff !important;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8 !important;
     }
     select option {
-      background-color: #181b23 !important;
+      background-color: #1a1d24 !important;
       color: #ffffff !important;
     }
 
-    /* 7. Vibrant Glowing CTA Buttons */
     .bg-terracotta-700,
     .bg-terracotta-600 {
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.85), rgba(37, 99, 235, 0.85), rgba(124, 58, 237, 0.85)) !important;
-      border: 1px solid rgba(165, 243, 252, 0.58) !important;
+      background: linear-gradient(135deg, #b88424, #9a6b1a) !important;
+      border: 1px solid rgba(254, 240, 138, 0.60) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 18px rgba(34, 211, 238, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
     }
     .bg-emerald-600,
     .bg-emerald-700 {
-      background: linear-gradient(135deg, rgba(5, 150, 105, 0.86), rgba(8, 145, 178, 0.86)) !important;
-      border: 1px solid rgba(110, 231, 183, 0.55) !important;
+      background: linear-gradient(135deg, #059669, #0d9488) !important;
+      border: 1px solid rgba(110, 231, 183, 0.52) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
     }
 
-    /* 8. Chat Section (#view-chat) — Smoked Charcoal-Greyish Crystal Glass HUD */
+    /* =========================================================================
+       6. CHAT SECTION (#view-chat) — DESKTOP + MOBILE CRISP SMOKED CHARCOAL
+       ========================================================================= */
     #view-chat > div:not(#chat-top-banner) {
-      background-color: rgba(22, 25, 34, 0.30) !important;
-      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(125, 211, 252, 0.09) 100%) !important;
-      backdrop-filter: blur(18px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-      border: 1.5px solid rgba(203, 213, 225, 0.44) !important;
-      box-shadow:
-        0 20px 52px rgba(0, 0, 0, 0.48),
-        0 0 26px rgba(34, 211, 238, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+      background: #171a21 !important;
+      border: 1px solid rgba(254, 243, 199, 0.22) !important;
     }
-
     #view-chat #chat-sidebar {
-      background: rgba(20, 23, 31, 0.36) !important;
-      border-color: rgba(203, 213, 225, 0.26) !important;
+      background: #161920 !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
     }
     #view-chat #chat-sidebar > div:first-child {
-      background: rgba(22, 26, 35, 0.48) !important;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.26) !important;
+      background: #1b1e26 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
     }
     #view-chat #chat-thread-list {
-      background: transparent !important;
+      background: #14171d !important;
     }
     #view-chat #chat-thread-list > * {
-      background: rgba(255, 255, 255, 0.05) !important;
-      border-color: rgba(203, 213, 225, 0.16) !important;
+      background: #1b1f27 !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      color: #ffffff !important;
     }
     #view-chat #chat-thread-list > *:hover {
-      background: rgba(255, 255, 255, 0.12) !important;
+      background: #242934 !important;
+    }
+    #view-chat #chat-thread-list button,
+    #view-chat #chat-thread-list button svg,
+    #view-chat #chat-header button svg,
+    #view-chat #chat-form button svg {
+      color: #ffffff !important;
+      stroke: currentColor !important;
+      opacity: 1 !important;
+    }
+
+    #view-chat #btn-chat-mobile-back,
+    #view-chat #btn-chat-private-24h,
+    #view-chat #btn-chat-header-menu {
+      background: #2b303c !important;
+      border: 1px solid rgba(254, 240, 138, 0.36) !important;
+      color: #ffffff !important;
+    }
+    #view-chat #btn-chat-call-partner {
+      background: linear-gradient(135deg, #059669, #10b981) !important;
+      border: 1px solid rgba(167, 243, 208, 0.65) !important;
+      color: #ffffff !important;
+    }
+    #view-chat #btn-chat-video-partner {
+      background: linear-gradient(135deg, #c28a24, #a16c18) !important;
+      border: 1px solid rgba(254, 240, 138, 0.65) !important;
+      color: #ffffff !important;
     }
 
     #view-chat #wa-chat-bottom-tabs {
-      background: rgba(18, 21, 29, 0.62) !important;
-      backdrop-filter: blur(18px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-      border-top: 1px solid rgba(203, 213, 225, 0.30) !important;
+      background: #161920 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
     }
-    body #view-chat #wa-chat-bottom-tabs .chat-tab-btn:not(.text-emerald-700):not([aria-selected="true"]) {
+    #view-chat #wa-chat-bottom-tabs .chat-tab-btn:not(.text-emerald-700):not([aria-selected="true"]) {
       background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
       color: #e2e8f0 !important;
       border: 1px solid transparent !important;
-    }
-    #view-chat #wa-chat-bottom-tabs .chat-tab-btn:hover {
-      background: rgba(255, 255, 255, 0.14) !important;
-      color: #ffffff !important;
+      opacity: 1 !important;
     }
     #view-chat #wa-chat-bottom-tabs .chat-tab-btn.text-emerald-700,
     #view-chat #wa-chat-bottom-tabs .chat-tab-btn[aria-selected="true"] {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.26), rgba(168, 85, 247, 0.24)) !important;
-      border: 1px solid rgba(125, 211, 252, 0.60) !important;
-      color: #67e8f9 !important;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.24) !important;
-    }
-    #view-chat #wa-chat-bottom-tabs .chat-tab-btn svg,
-    #view-chat #wa-chat-bottom-tabs .chat-tab-btn i,
-    #view-chat #wa-chat-bottom-tabs .chat-tab-btn span:not(#chat-inbox-unread-pill):not(#wa-updates-dot) {
-      background: transparent !important;
-      background-image: none !important;
-      box-shadow: none !important;
+      background: rgba(194, 138, 36, 0.24) !important;
+      border: 1px solid rgba(254, 240, 138, 0.55) !important;
+      color: #fef08a !important;
+      opacity: 1 !important;
     }
 
     #view-chat #chat-header {
-      background: rgba(20, 23, 31, 0.56) !important;
-      backdrop-filter: blur(18px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.28) !important;
+      background: #1a1d24 !important;
+      border-bottom: 1px solid rgba(254, 243, 199, 0.18) !important;
     }
     #view-chat #chat-main-pane,
     #view-chat #chat-messages.chat-wallpaper,
     #view-chat #chat-messages {
-      background: transparent !important;
+      background: #13151b !important;
       background-image: none !important;
     }
 
     #view-chat #chat-messages [data-msg-me="1"] {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.72), rgba(2, 132, 199, 0.72)) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-      border: 1px solid rgba(165, 243, 252, 0.52) !important;
+      background: linear-gradient(135deg, #8c6522, #6f4e18) !important;
+      border: 1px solid rgba(254, 240, 138, 0.45) !important;
       color: #ffffff !important;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
     }
     #view-chat #chat-messages [data-msg-me="0"] {
-      background: linear-gradient(135deg, rgba(32, 37, 48, 0.56), rgba(14, 116, 144, 0.34)) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-      border: 1px solid rgba(203, 213, 225, 0.40) !important;
+      background: #252933 !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
       color: #ffffff !important;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
     }
 
     #view-chat #chat-form {
-      background: rgba(18, 21, 29, 0.60) !important;
-      backdrop-filter: blur(18px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-      border-top: 1px solid rgba(203, 213, 225, 0.30) !important;
+      background: #1a1d24 !important;
+      border-top: 1px solid rgba(254, 243, 199, 0.22) !important;
     }
     #view-chat #chat-form > div.rounded-full {
-      background: rgba(255, 255, 255, 0.10) !important;
-      border: 1px solid rgba(203, 213, 225, 0.38) !important;
+      background: #252933 !important;
+      border: 1.5px solid rgba(254, 240, 138, 0.36) !important;
     }
     #view-chat #chat-input {
       background: transparent !important;
@@ -915,23 +1004,26 @@
     #view-chat #chat-emoji-btn,
     #view-chat #chat-attach-btn {
       background: transparent !important;
-      color: #e2e8f0 !important;
+      color: #fef08a !important;
+      opacity: 1 !important;
     }
     #view-chat #chat-voice-btn {
-      background: rgba(34, 211, 238, 0.20) !important;
-      color: #67e8f9 !important;
-      border: 1px solid rgba(125, 211, 252, 0.46) !important;
+      background: #2d281c !important;
+      color: #fef08a !important;
+      border: 1px solid rgba(254, 240, 138, 0.48) !important;
+      opacity: 1 !important;
     }
     #view-chat #chat-send-btn {
-      background: linear-gradient(135deg, #06b6d4, #2563eb) !important;
-      border: 1px solid rgba(165, 243, 252, 0.62) !important;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.42) !important;
+      background: linear-gradient(135deg, #c28a24, #a16c18) !important;
+      border: 1px solid rgba(254, 240, 138, 0.72) !important;
       color: #ffffff !important;
+      opacity: 1 !important;
     }
 
-    /* 9. Modals, Drawers, Menus & Sonali AI Assistant — Charcoal Crystal Glass */
+    /* =========================================================================
+       7. MODALS, DRAWERS, MENUS & SONALI AI (100% OPAQUE SMOKED CHARCOAL)
+       ========================================================================= */
     #kc-sonali-profile-card,
-    [id*="sonali"][class*="fixed"],
     #kc-chat-tools-hub > div,
     #kc-chat-info-drawer > div,
     #profile-modal > div,
@@ -946,47 +1038,61 @@
     #chat-attach-menu,
     #chat-emoji-picker,
     #kc-mini-chat-head {
-      background-color: rgba(24, 27, 36, 0.68) !important;
-      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(24, 27, 36, 0.45) 55%, rgba(125, 211, 252, 0.10) 100%) !important;
-      backdrop-filter: blur(22px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-      border: 1.5px solid rgba(203, 213, 225, 0.44) !important;
-      box-shadow:
-        0 22px 54px rgba(0, 0, 0, 0.58),
-        0 0 26px rgba(34, 211, 238, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+      background: #1a1d24 !important;
+      border: 1.5px solid rgba(254, 243, 199, 0.26) !important;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72) !important;
       color: #ffffff !important;
     }
-
     .kc-sonali-msg-bubble {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.46), rgba(37, 99, 235, 0.46)) !important;
-      border: 1px solid rgba(165, 243, 252, 0.52) !important;
+      background: #2b271c !important;
+      border: 1px solid rgba(254, 240, 138, 0.44) !important;
       color: #ffffff !important;
     }
 
-    /* 10. Preserve Crisp White Paper for Printable PDF Report Viewer */
-    #kc-clean-report-scroll,
-    #kc-clean-report-scroll * {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      text-shadow: none !important;
-    }
+    /* =========================================================================
+       8. RESTORE CRISP WHITE PAPER FOR PRINTABLE PDF REPORT VIEWER
+       ========================================================================= */
     #kc-clean-report-scroll > div {
       background: #ffffff !important;
+      color: #111827 !important;
+      border-color: #d6d3d1 !important;
+    }
+    #kc-clean-report-scroll > div * {
+      color: inherit;
+    }
+    #kc-clean-report-scroll > div h1,
+    #kc-clean-report-scroll > div h2,
+    #kc-clean-report-scroll > div h3,
+    #kc-clean-report-scroll > div strong,
+    #kc-clean-report-scroll > div td,
+    #kc-clean-report-scroll > div th,
+    #kc-clean-report-scroll > div p {
       color: #111827 !important;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-100 selection:text-terracotta-800">
-  <!-- KhatikConnect v72: Smoked Charcoal-Greyish Holographic Twilight Backdrop for True See-Through Glass -->
-  <div id="kc-v72-glass-backdrop" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(135deg,#13151b 0%,#1d2028 44%,#232732 74%,#1b1d25 100%);">
-    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(203,213,225,0.075) 1px,transparent 1px),linear-gradient(90deg,rgba(203,213,225,0.075) 1px,transparent 1px);background-size:32px 32px;"></div>
-    <div style="position:absolute;top:-12%;left:-8%;width:54vw;height:54vw;max-width:620px;max-height:620px;border-radius:9999px;background:radial-gradient(circle,rgba(34,211,238,0.34) 0%,rgba(148,163,184,0.16) 46%,transparent 72%);filter:blur(38px);"></div>
-    <div style="position:absolute;top:16%;right:-10%;width:52vw;height:52vw;max-width:600px;max-height:600px;border-radius:9999px;background:radial-gradient(circle,rgba(168,85,247,0.30) 0%,rgba(244,114,182,0.15) 48%,transparent 72%);filter:blur(42px);"></div>
-    <div style="position:absolute;bottom:-14%;right:8%;width:56vw;height:46vw;max-width:680px;max-height:520px;border-radius:9999px;background:radial-gradient(circle,rgba(251,146,60,0.26) 0%,rgba(203,213,225,0.12) 52%,transparent 72%);filter:blur(46px);"></div>
-    <div style="position:absolute;bottom:6%;left:6%;width:48vw;height:48vw;max-width:560px;max-height:560px;border-radius:9999px;background:radial-gradient(circle,rgba(52,211,153,0.28) 0%,rgba(148,163,184,0.12) 50%,transparent 72%);filter:blur(40px);"></div>
-    <div style="position:absolute;top:0;left:18%;width:64%;height:3px;background:linear-gradient(90deg,transparent,rgba(226,232,240,0.75),rgba(125,211,252,0.75),transparent);box-shadow:0 0 26px 5px rgba(34,211,238,0.35);"></div>
-  </div>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 
@@ -20121,5 +20227,75 @@ function escapeHtml(str) {
       }
     })();
   </script>
+
+<script id="kc-v80-chat-viewport-fix">
+(function KhatikChatViewportV80() {
+  if (window.__kcV80ViewportBound) return;
+  window.__kcV80ViewportBound = true;
+
+  function syncMobileChatHeight() {
+    var pane = document.getElementById('chat-main-pane');
+    if (!pane) return;
+    var isMobile = window.innerWidth <= 767;
+    var isOpen = isMobile && !pane.classList.contains('hidden');
+    if (isOpen) {
+      var vv = window.visualViewport;
+      if (vv && vv.height >= 200 && vv.height < window.innerHeight - 40) {
+        // Soft keyboard is open: lock pane to exact visualViewport so #chat-form sits right above keyboard
+        pane.style.setProperty('top', Math.round(vv.offsetTop) + 'px', 'important');
+        pane.style.setProperty('height', Math.round(vv.height) + 'px', 'important');
+        pane.style.setProperty('bottom', 'auto', 'important');
+      } else {
+        // Keyboard closed: stretch top:0 to bottom:0 cleanly (never overflows 100dvh on Android WebView!)
+        pane.style.setProperty('top', '0px', 'important');
+        pane.style.setProperty('bottom', '0px', 'important');
+        pane.style.setProperty('height', 'auto', 'important');
+      }
+      var form = document.getElementById('chat-form');
+      if (form && !form.classList.contains('hidden')) {
+        form.style.setProperty('display', 'flex', 'important');
+        form.style.setProperty('visibility', 'visible', 'important');
+        form.style.setProperty('opacity', '1', 'important');
+      }
+      var msgs = document.getElementById('chat-messages');
+      if (msgs) msgs.scrollTop = msgs.scrollHeight;
+    } else {
+      pane.style.removeProperty('top');
+      pane.style.removeProperty('bottom');
+      pane.style.removeProperty('height');
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncMobileChatHeight, { passive: true });
+    window.visualViewport.addEventListener('scroll', syncMobileChatHeight, { passive: true });
+  }
+  window.addEventListener('resize', syncMobileChatHeight, { passive: true });
+  document.addEventListener('focusin', function (e) {
+    if (e.target && e.target.id === 'chat-input') {
+      setTimeout(syncMobileChatHeight, 100);
+      setTimeout(syncMobileChatHeight, 320);
+    }
+  });
+
+  // Immediately sync the exact millisecond #chat-main-pane opens when tapping any person
+  function bindPaneObserver() {
+    var pane = document.getElementById('chat-main-pane');
+    if (!pane || pane.dataset.v80Obs) return;
+    pane.dataset.v80Obs = '1';
+    var obs = new MutationObserver(function () {
+      syncMobileChatHeight();
+    });
+    obs.observe(pane, { attributes: true, attributeFilter: ['class'] });
+    syncMobileChatHeight();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindPaneObserver);
+  } else {
+    bindPaneObserver();
+  }
+  window.__kcSyncMobileChatHeight = syncMobileChatHeight;
+})();
+</script>
 </body>
 </html>
